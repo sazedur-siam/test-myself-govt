@@ -4,9 +4,11 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { useParams, useRouter } from "next/navigation";
 import {
   AccessTimeIcon,
+  AssignmentIcon,
   BackspaceIcon,
   BookmarkBorderIcon,
   BookmarkFilledIcon,
+  CloseIcon,
   FlagFilledIcon,
   FlagIcon,
   SendIcon,
@@ -46,6 +48,7 @@ interface AttemptMeta {
   serverNow: string;
 }
 
+const OPTION_KEYS: ("A" | "B" | "C" | "D")[] = ["A", "B", "C", "D"];
 const BN_LABELS: Record<string, string> = { A: "ক", B: "খ", C: "গ", D: "ঘ" };
 
 function formatTimer(totalSec: number): string {
@@ -73,6 +76,9 @@ export default function ExamHallPage() {
   const [submitting, setSubmitting] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
   const [error, setError] = useState("");
+  const [omrFilter, setOmrFilter] = useState<"all" | "blank" | "flagged">("all");
+  const [activeIdx, setActiveIdx] = useState<number | null>(null);
+  const [mobileOmrOpen, setMobileOmrOpen] = useState(false);
   const autoSubmittedRef = useRef(false);
 
   useEffect(() => {
@@ -123,7 +129,7 @@ export default function ExamHallPage() {
     }
   }, [attemptId, router, submitting]);
 
-  // Strict countdown timer enforced for BOTH Main Exam and Practice Test
+  // Strict countdown timer enforced for BOTH Main Exam and Timed Practice
   useEffect(() => {
     if (!attempt || attempt.status !== "in_progress") return;
     const interval = setInterval(() => {
@@ -142,8 +148,9 @@ export default function ExamHallPage() {
     return () => clearInterval(interval);
   }, [attempt, handleSubmit]);
 
-  const selectOption = useCallback(
-    async (questionId: string, key: "A" | "B" | "C" | "D" | null) => {
+  const bubbleOption = useCallback(
+    async (questionId: string, key: "A" | "B" | "C" | "D" | null, idx?: number) => {
+      if (idx !== undefined) setActiveIdx(idx);
       setQuestions((prev) =>
         prev.map((q) => (q.id === questionId ? { ...q, selectedKey: key } : q))
       );
@@ -185,13 +192,14 @@ export default function ExamHallPage() {
   };
 
   const scrollToQuestion = (idx: number) => {
+    setActiveIdx(idx);
     const el = document.getElementById(`question-card-${idx}`);
     if (el) {
       el.scrollIntoView({ behavior: "smooth", block: "center" });
     }
   };
 
-  const jumpNextUnanswered = () => {
+  const jumpNextBlank = () => {
     const idx = questions.findIndex((q) => q.selectedKey === null);
     if (idx >= 0) scrollToQuestion(idx);
   };
@@ -202,10 +210,20 @@ export default function ExamHallPage() {
     return { answered, unanswered: questions.length - answered, flagged };
   }, [questions]);
 
+  const omrRows = useMemo(() => {
+    return questions
+      .map((q, idx) => ({ q, idx }))
+      .filter(({ q }) => {
+        if (omrFilter === "blank") return q.selectedKey === null;
+        if (omrFilter === "flagged") return q.flagged;
+        return true;
+      });
+  }, [omrFilter, questions]);
+
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-[var(--bg-page)] gap-2 text-sm text-[var(--text-muted)]">
-        <SyncIcon fontSize="small" className="animate-spin" /> Preparing full exam paper...
+        <SyncIcon fontSize="small" className="animate-spin" /> Preparing exam paper &amp; OMR sheet...
       </div>
     );
   }
@@ -228,9 +246,200 @@ export default function ExamHallPage() {
   const timerDanger = secondsLeft <= 60;
   const timerWarn = secondsLeft > 60 && secondsLeft <= 300;
 
+  const renderOmrPanel = (isMobileDrawer = false) => (
+    <div
+      className={`rounded-xl bg-[var(--bg-card)] border-2 border-indigo-300 dark:border-indigo-800 border-t-4 border-t-indigo-600 shadow-xs flex flex-col ${
+        isMobileDrawer ? "h-full rounded-none border-0" : "sticky top-20 max-h-[calc(100vh-6rem)]"
+      }`}
+    >
+      {/* OMR Header */}
+      <div className="px-4 py-3.5 border-b-2 border-indigo-100 dark:border-indigo-900 bg-indigo-50/70 dark:bg-indigo-950/40 rounded-t-lg">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <AssignmentIcon sx={{ fontSize: 18 }} className="text-indigo-700 dark:text-indigo-400" />
+            <div>
+              <div className="text-xs font-extrabold tracking-wider uppercase text-indigo-900 dark:text-indigo-200">
+                OMR Answer Sheet
+              </div>
+              <div className="text-[11px] text-[var(--text-muted)]">
+                Fill circles here • Click # to jump
+              </div>
+            </div>
+          </div>
+          {isMobileDrawer ? (
+            <button
+              type="button"
+              onClick={() => setMobileOmrOpen(false)}
+              className="p-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] cursor-pointer"
+              aria-label="Close OMR sheet"
+            >
+              <CloseIcon sx={{ fontSize: 18 }} />
+            </button>
+          ) : (
+            <span className="px-2 py-0.5 rounded bg-indigo-600 text-white font-mono-code text-xs font-bold">
+              {stats.answered}/{questions.length}
+            </span>
+          )}
+        </div>
+
+        {/* Filter Pills inside OMR */}
+        <div className="mt-3 flex gap-1.5">
+          {(
+            [
+              ["all", `All (${questions.length})`],
+              ["blank", `Blank (${stats.unanswered})`],
+              ["flagged", `Flag (${stats.flagged})`],
+            ] as const
+          ).map(([fKey, fLabel]) => (
+            <button
+              key={fKey}
+              type="button"
+              onClick={() => setOmrFilter(fKey)}
+              className={`flex-1 py-1 rounded-md text-[11px] font-semibold border transition-colors cursor-pointer ${
+                omrFilter === fKey
+                  ? "bg-indigo-600 text-white border-indigo-600"
+                  : "bg-[var(--bg-card)] border-indigo-200 dark:border-indigo-800 text-[var(--text-muted)] hover:text-[var(--text-main)]"
+              }`}
+            >
+              {fLabel}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Column Headers */}
+      <div className="px-4 py-2 border-b border-[var(--border-subtle)] bg-[var(--bg-subtle)]/70 flex items-center justify-between text-[11px] font-mono-code font-bold text-[var(--text-muted)]">
+        <span className="w-10">Q#</span>
+        <div className="flex-1 grid grid-cols-4 text-center max-w-[180px]">
+          <span>A / ক</span>
+          <span>B / খ</span>
+          <span>C / গ</span>
+          <span>D / ঘ</span>
+        </div>
+        <span className="w-7 text-right">Clr</span>
+      </div>
+
+      {/* Scrollable OMR Bubble Rows */}
+      <div className="flex-1 overflow-y-auto divide-y divide-[var(--border-subtle)] px-3 py-1">
+        {omrRows.length === 0 ? (
+          <div className="py-10 text-center text-xs text-[var(--text-muted)]">
+            No {omrFilter} questions!
+          </div>
+        ) : (
+          omrRows.map(({ q, idx }) => {
+            const isActive = activeIdx === idx;
+            const useBn = q.language === "bn";
+            return (
+              <div
+                key={q.id}
+                className={`py-2 px-1.5 flex items-center justify-between gap-2 rounded-md transition-colors ${
+                  isActive
+                    ? "bg-blue-50 dark:bg-blue-950/40"
+                    : q.flagged
+                    ? "bg-amber-50/60 dark:bg-amber-950/20"
+                    : ""
+                }`}
+              >
+                {/* Question Number Jump Button */}
+                <button
+                  type="button"
+                  onClick={() => {
+                    scrollToQuestion(idx);
+                    if (isMobileDrawer) setMobileOmrOpen(false);
+                  }}
+                  className="w-10 text-left font-mono-code text-xs font-bold flex items-center gap-1 text-[var(--text-main)] hover:text-blue-600 cursor-pointer shrink-0"
+                  title={`Jump to Question ${idx + 1}`}
+                >
+                  <span>{String(idx + 1).padStart(2, "0")}</span>
+                  {q.flagged && (
+                    <span className="h-1.5 w-1.5 rounded-full bg-amber-500 inline-block" />
+                  )}
+                </button>
+
+                {/* 4 Circular OMR Bubbles */}
+                <div className="flex-1 grid grid-cols-4 place-items-center max-w-[180px] gap-1">
+                  {OPTION_KEYS.map((optKey) => {
+                    const filled = q.selectedKey === optKey;
+                    return (
+                      <button
+                        key={optKey}
+                        type="button"
+                        aria-label={`Question ${idx + 1} Option ${optKey}`}
+                        aria-pressed={filled}
+                        onClick={() => bubbleOption(q.id, optKey, idx)}
+                        className={`h-8 w-8 rounded-full border-2 text-xs font-bold transition-all flex items-center justify-center cursor-pointer select-none ${
+                          filled
+                            ? "bg-blue-700 border-blue-700 text-white shadow-xs scale-105"
+                            : "bg-[var(--bg-card)] border-slate-400 dark:border-slate-500 text-slate-700 dark:text-slate-300 hover:border-blue-600 hover:bg-blue-50 dark:hover:bg-blue-950/50"
+                        }`}
+                      >
+                        {useBn ? BN_LABELS[optKey] : optKey}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Clear Bubble Button */}
+                <div className="w-7 flex justify-end shrink-0">
+                  {q.selectedKey ? (
+                    <button
+                      type="button"
+                      onClick={() => bubbleOption(q.id, null, idx)}
+                      className="p-1 rounded text-[var(--text-muted)] hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40 cursor-pointer"
+                      title={`Clear Q${idx + 1}`}
+                    >
+                      <BackspaceIcon sx={{ fontSize: 14 }} />
+                    </button>
+                  ) : (
+                    <span className="text-[10px] text-slate-300 dark:text-slate-700">—</span>
+                  )}
+                </div>
+              </div>
+            );
+          })
+        )}
+      </div>
+
+      {/* OMR Footer + Submit */}
+      <div className="p-3.5 border-t border-[var(--border-subtle)] bg-[var(--bg-subtle)]/50 rounded-b-xl space-y-2.5">
+        <div className="grid grid-cols-3 gap-1.5 text-center text-[11px]">
+          <div className="rounded bg-[var(--bg-card)] border border-blue-200 dark:border-blue-900 py-1">
+            <div className="text-[var(--text-muted)]">Bubbled</div>
+            <div className="font-mono-code font-bold text-blue-700 dark:text-blue-400">
+              {stats.answered}
+            </div>
+          </div>
+          <div className="rounded bg-[var(--bg-card)] border border-slate-300 dark:border-slate-700 py-1">
+            <div className="text-[var(--text-muted)]">Blank</div>
+            <div className="font-mono-code font-bold">{stats.unanswered}</div>
+          </div>
+          <div className="rounded bg-[var(--bg-card)] border border-amber-200 dark:border-amber-900 py-1">
+            <div className="text-[var(--text-muted)]">Flagged</div>
+            <div className="font-mono-code font-bold text-amber-700 dark:text-amber-400">
+              {stats.flagged}
+            </div>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => {
+            setMobileOmrOpen(false);
+            setShowConfirm(true);
+          }}
+          disabled={submitting}
+          className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 rounded-lg bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 disabled:opacity-60 cursor-pointer"
+        >
+          <SendIcon sx={{ fontSize: 15 }} />
+          Submit OMR Sheet
+        </button>
+      </div>
+    </div>
+  );
+
   return (
     <div className="min-h-screen bg-[var(--bg-page)] text-[var(--text-main)] flex flex-col">
-      {/* Sticky Exam Top Bar — Timer Enforced for BOTH Main & Practice */}
+      {/* Sticky Exam Top Bar */}
       <header className="sticky top-0 z-30 border-b-2 border-blue-600 bg-[var(--bg-card)] px-4 sm:px-6 h-16 flex items-center justify-between gap-3 shadow-xs">
         <div className="min-w-0">
           <div className="text-sm sm:text-base font-bold truncate">{attempt.title}</div>
@@ -247,7 +456,7 @@ export default function ExamHallPage() {
             <span>Neg: -{attempt.negativeMarkPerWrong}</span>
             <span>•</span>
             <span className="font-mono-code font-semibold text-[var(--text-main)]">
-              {stats.answered}/{questions.length} Answered
+              OMR: {stats.answered}/{questions.length}
             </span>
           </div>
         </div>
@@ -278,41 +487,44 @@ export default function ExamHallPage() {
         </div>
       </header>
 
-      {/* Main 2-Column Workspace: All Questions Stacked on Left + Sticky Navigator on Right */}
-      <div className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 grid lg:grid-cols-[1fr_270px] gap-6 items-start">
-        <div className="space-y-5">
-          {/* Instruction Info Strip */}
-          <div className="m-card rounded-xl p-4 border-l-4 border-l-blue-600 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-muted)]">
+      {/* Main 2-Column Layout: Printed Question Paper (Left) + Virtual OMR Sheet (Right) */}
+      <div className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 pb-24 lg:pb-8 grid lg:grid-cols-[1fr_340px] gap-6 items-start">
+        {/* LEFT SIDE: Read-Only Printed Question Paper */}
+        <div className="space-y-4">
+          <div className="rounded-xl bg-[var(--bg-card)] border-2 border-blue-200 dark:border-blue-900 border-l-4 border-l-blue-600 p-4 shadow-xs flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-muted)]">
             <span>
-              All <strong>{questions.length}</strong> questions are shown below. Answers and explanations stay hidden until you click <strong>Submit</strong> (or when the timer reaches 00:00).
+              <strong>Question Paper Mode:</strong> Read questions here and fill your answer bubbles on the <strong>OMR Answer Sheet</strong> on the right. Answers remain hidden until Submit.
             </span>
             {stats.unanswered > 0 && (
               <button
                 type="button"
-                onClick={jumpNextUnanswered}
+                onClick={jumpNextBlank}
                 className="font-semibold text-blue-600 dark:text-blue-400 hover:underline cursor-pointer shrink-0"
               >
-                Jump to unanswered →
+                Next blank Q →
               </button>
             )}
           </div>
 
-          {/* All Questions Rendered At Once */}
           {questions.map((q, idx) => {
             const useBanglaOptLabels = q.language === "bn";
-            const leftBorder = q.flagged
+            const isActive = activeIdx === idx;
+            const borderCls = q.flagged
               ? "border-2 border-amber-300 dark:border-amber-800 border-l-4 border-l-amber-500"
               : q.selectedKey
               ? "border-2 border-blue-300 dark:border-blue-800 border-l-4 border-l-blue-600"
-              : "border-2 border-slate-200 dark:border-slate-700 border-l-4 border-l-indigo-500";
+              : "border-2 border-slate-200 dark:border-slate-700 border-l-4 border-l-slate-400";
 
             return (
               <article
                 key={q.id}
                 id={`question-card-${idx}`}
-                className={`rounded-xl bg-[var(--bg-card)] ${leftBorder} p-5 sm:p-6 shadow-xs scroll-mt-24`}
+                onMouseEnter={() => setActiveIdx(idx)}
+                className={`rounded-xl bg-[var(--bg-card)] ${borderCls} p-5 sm:p-6 shadow-xs scroll-mt-24 transition-colors ${
+                  isActive ? "ring-1 ring-blue-400" : ""
+                }`}
               >
-                <div className="flex flex-wrap items-center justify-between gap-2 pb-3.5 border-b border-[var(--border-subtle)]">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border-subtle)]">
                   <div className="flex flex-wrap items-center gap-2">
                     <span
                       className={`px-2.5 py-0.5 rounded font-mono-code text-xs font-bold ${
@@ -321,7 +533,7 @@ export default function ExamHallPage() {
                           : "bg-slate-200 dark:bg-slate-700 text-[var(--text-main)]"
                       }`}
                     >
-                      Q {idx + 1}
+                      Q {String(idx + 1).padStart(2, "0")}
                     </span>
                     <span className="px-2 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 text-xs font-medium">
                       {q.subjectSlug}
@@ -337,31 +549,30 @@ export default function ExamHallPage() {
                   </div>
 
                   <div className="flex items-center gap-1.5">
-                    {q.selectedKey && (
-                      <button
-                        type="button"
-                        onClick={() => selectOption(q.id, null)}
-                        className="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-[var(--border-subtle)] text-xs text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] cursor-pointer"
-                        title="Clear selection"
-                      >
-                        <BackspaceIcon sx={{ fontSize: 14 }} /> Clear
-                      </button>
+                    {q.selectedKey ? (
+                      <span className="px-2.5 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-300 dark:border-blue-800 text-blue-800 dark:text-blue-300 font-mono-code text-xs font-bold">
+                        OMR: {useBanglaOptLabels ? BN_LABELS[q.selectedKey] : q.selectedKey}
+                      </span>
+                    ) : (
+                      <span className="px-2 py-0.5 rounded-full bg-[var(--bg-subtle)] text-[var(--text-muted)] text-[11px]">
+                        Unmarked
+                      </span>
                     )}
                     <button
                       type="button"
                       onClick={() => toggleFlag(q.id, q.flagged)}
-                      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md border text-xs font-medium transition-colors cursor-pointer ${
+                      className={`inline-flex items-center gap-1 px-2 py-1 rounded-md border text-xs font-medium transition-colors cursor-pointer ${
                         q.flagged
                           ? "bg-amber-50 dark:bg-amber-950/50 border-amber-400 text-amber-800 dark:text-amber-300"
                           : "border-[var(--border-subtle)] hover:bg-[var(--bg-subtle)]"
                       }`}
+                      title="Flag question for review"
                     >
                       {q.flagged ? (
                         <FlagFilledIcon sx={{ fontSize: 15 }} />
                       ) : (
                         <FlagIcon sx={{ fontSize: 15 }} />
                       )}
-                      {q.flagged ? "Flagged" : "Flag"}
                     </button>
                     <button
                       type="button"
@@ -374,9 +585,9 @@ export default function ExamHallPage() {
                       title="Bookmark question"
                     >
                       {q.bookmarked ? (
-                        <BookmarkFilledIcon sx={{ fontSize: 17 }} />
+                        <BookmarkFilledIcon sx={{ fontSize: 16 }} />
                       ) : (
-                        <BookmarkBorderIcon sx={{ fontSize: 17 }} />
+                        <BookmarkBorderIcon sx={{ fontSize: 16 }} />
                       )}
                     </button>
                   </div>
@@ -393,49 +604,34 @@ export default function ExamHallPage() {
                   </pre>
                 )}
 
-                {/* 4 Options — 2x2 grid on larger screens for crisp full-sheet readability */}
+                {/* Read-Only Printed Question Options (Answer exclusively on right-side OMR Sheet) */}
                 <div className="mt-4 grid sm:grid-cols-2 gap-2.5">
-                  {q.options.map((opt) => {
-                    const isSelected = q.selectedKey === opt.key;
-                    return (
-                      <button
-                        key={opt.key}
-                        type="button"
-                        onClick={() => selectOption(q.id, opt.key)}
-                        className={`w-full text-left p-3.5 rounded-lg border transition-colors flex items-start gap-3 cursor-pointer ${
-                          isSelected
-                            ? "border-blue-600 bg-blue-50 dark:bg-blue-950/50 ring-1 ring-blue-600"
-                            : "border-[var(--border-subtle)] bg-[var(--bg-page)] hover:border-blue-400"
-                        }`}
-                      >
-                        <span
-                          className={`h-6 w-6 rounded shrink-0 flex items-center justify-center text-xs font-bold font-mono-code ${
-                            isSelected
-                              ? "bg-blue-600 text-white"
-                              : "bg-[var(--bg-card)] border border-[var(--border-subtle)]"
-                          }`}
-                        >
-                          {useBanglaOptLabels ? BN_LABELS[opt.key] : opt.key}
-                        </span>
-                        <div className="flex-1 text-sm sm:text-[15px]">
-                          <MarkdownRenderer content={opt.markdown} inline />
-                        </div>
-                      </button>
-                    );
-                  })}
+                  {q.options.map((opt) => (
+                    <div
+                      key={opt.key}
+                      className="p-3 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] flex items-start gap-2.5 select-text"
+                    >
+                      <span className="h-6 w-6 rounded-full shrink-0 flex items-center justify-center text-xs font-bold font-mono-code bg-[var(--bg-card)] border border-slate-300 dark:border-slate-600 text-[var(--text-main)]">
+                        {useBanglaOptLabels ? BN_LABELS[opt.key] : opt.key}
+                      </span>
+                      <div className="flex-1 text-sm sm:text-[15px] pt-0.5">
+                        <MarkdownRenderer content={opt.markdown} inline />
+                      </div>
+                    </div>
+                  ))}
                 </div>
               </article>
             );
           })}
 
-          {/* End-of-Sheet Submit Bar */}
-          <div className="m-card rounded-xl border-t-4 border-t-blue-600 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          {/* End-of-Paper Submit Card */}
+          <div className="rounded-xl bg-[var(--bg-card)] border-2 border-blue-300 dark:border-blue-800 border-t-4 border-t-blue-600 p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <div className="font-bold text-base">Finished answering?</div>
+              <div className="font-bold text-base">Ready to submit your OMR Sheet?</div>
               <p className="text-xs text-[var(--text-muted)] mt-0.5">
-                Answered <strong>{stats.answered}</strong> of{" "}
-                <strong>{questions.length}</strong> ({stats.unanswered} skipped,{" "}
-                {stats.flagged} flagged). Click Submit to view your scorecard and full explanations.
+                Bubbled <strong>{stats.answered}</strong> of{" "}
+                <strong>{questions.length}</strong> ({stats.unanswered} blank,{" "}
+                {stats.flagged} flagged).
               </p>
             </div>
             <button
@@ -445,91 +641,50 @@ export default function ExamHallPage() {
               className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 disabled:opacity-60 cursor-pointer shrink-0"
             >
               <SendIcon sx={{ fontSize: 16 }} />
-              Submit All Answers
+              Submit OMR Sheet
             </button>
           </div>
         </div>
 
-        {/* Sticky Right Column: Full-Sheet Question Navigator */}
-        <aside className="rounded-xl bg-[var(--bg-card)] border-2 border-indigo-200 dark:border-indigo-900 border-t-4 border-t-indigo-600 p-5 shadow-xs sticky top-22">
-          <div className="flex items-center justify-between mb-3">
-            <div className="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
-              Question Map
-            </div>
-            <span className="text-xs font-mono-code font-semibold text-blue-700 dark:text-blue-300">
-              {stats.answered}/{questions.length}
-            </span>
-          </div>
-          <div className="grid grid-cols-5 gap-2 max-h-[52vh] overflow-y-auto pr-1">
-            {questions.map((q, idx) => {
-              let btnStyle =
-                "bg-[var(--bg-page)] border-[var(--border-subtle)] text-[var(--text-muted)] hover:border-blue-400";
-              if (q.flagged) {
-                btnStyle =
-                  "bg-amber-100 dark:bg-amber-950/60 border-amber-500 text-amber-900 dark:text-amber-300";
-              } else if (q.selectedKey) {
-                btnStyle = "bg-blue-600 border-blue-600 text-white";
-              }
-              return (
-                <button
-                  key={q.id}
-                  type="button"
-                  onClick={() => scrollToQuestion(idx)}
-                  className={`h-9 rounded-md border text-xs font-mono-code font-semibold transition-colors cursor-pointer ${btnStyle}`}
-                >
-                  {idx + 1}
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="mt-5 pt-4 border-t border-[var(--border-subtle)] space-y-2 text-xs text-[var(--text-muted)]">
-            <div className="flex items-center justify-between">
-              <span className="flex items-center gap-2">
-                <span className="h-3 w-3 rounded-xs bg-blue-600" /> Answered
-              </span>
-              <strong className="font-mono-code text-[var(--text-main)]">
-                {stats.answered}
-              </strong>
-            </div>
-            <div className="flex items-center justify-between">
-              <span className="flex items-center gap-2">
-                <span className="h-3 w-3 rounded-xs bg-amber-400" /> Flagged
-              </span>
-              <strong className="font-mono-code text-[var(--text-main)]">
-                {stats.flagged}
-              </strong>
-            </div>
-            <div className="flex items-center justify-between">
-              <span className="flex items-center gap-2">
-                <span className="h-3 w-3 rounded-xs border border-[var(--border-subtle)]" />{" "}
-                Unanswered
-              </span>
-              <strong className="font-mono-code text-[var(--text-main)]">
-                {stats.unanswered}
-              </strong>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => setShowConfirm(true)}
-            className="mt-4 w-full inline-flex items-center justify-center gap-1.5 py-2.5 rounded-lg bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 cursor-pointer"
-          >
-            <SendIcon sx={{ fontSize: 15 }} />
-            Submit Test
-          </button>
-        </aside>
+        {/* RIGHT SIDE (Desktop): Sticky Virtual OMR Sheet */}
+        <aside className="hidden lg:block">{renderOmrPanel(false)}</aside>
       </div>
+
+      {/* Mobile Floating Bottom Bar to Open OMR Sheet Drawer */}
+      <div className="lg:hidden fixed bottom-0 inset-x-0 z-30 border-t-2 border-indigo-600 bg-[var(--bg-card)] px-4 py-3 flex items-center justify-between gap-3 shadow-lg">
+        <div className="text-xs">
+          <span className="font-bold font-mono-code text-indigo-700 dark:text-indigo-400">
+            {stats.answered}/{questions.length}
+          </span>{" "}
+          bubbled on OMR
+        </div>
+        <button
+          type="button"
+          onClick={() => setMobileOmrOpen(true)}
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-indigo-600 text-white text-xs font-semibold cursor-pointer"
+        >
+          <AssignmentIcon sx={{ fontSize: 16 }} />
+          Open OMR Sheet
+        </button>
+      </div>
+
+      {/* Mobile Slide-Over OMR Sheet Drawer */}
+      {mobileOmrOpen && (
+        <div className="lg:hidden fixed inset-0 z-50 bg-black/50 flex justify-end">
+          <div className="w-full max-w-sm h-full bg-[var(--bg-card)] shadow-2xl">
+            {renderOmrPanel(true)}
+          </div>
+        </div>
+      )}
 
       {/* Submit Confirmation Modal */}
       {showConfirm && (
         <div className="fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-4">
-          <div className="m-card w-full max-w-md rounded-xl border-t-4 border-t-blue-600 p-6">
-            <h2 className="text-lg font-bold">Submit Test Now?</h2>
+          <div className="rounded-xl bg-[var(--bg-card)] border-2 border-blue-300 dark:border-blue-800 border-t-4 border-t-blue-600 w-full max-w-md p-6 shadow-xl">
+            <h2 className="text-lg font-bold">Submit OMR Sheet Now?</h2>
             <p className="text-sm text-[var(--text-muted)] mt-2">
-              You have answered <strong>{stats.answered}</strong> out of{" "}
-              <strong>{questions.length}</strong> questions ({stats.unanswered} unanswered,{" "}
+              You have bubbled <strong>{stats.answered}</strong> out of{" "}
+              <strong>{questions.length}</strong> questions ({stats.unanswered} blank,{" "}
               {stats.flagged} flagged). Once submitted, your score and full explanations will be revealed.
             </p>
             <div className="mt-6 flex items-center justify-end gap-2.5">
