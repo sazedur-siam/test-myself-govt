@@ -18,18 +18,17 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<Theme>("light");
 
   useEffect(() => {
-    const saved = window.localStorage.getItem("tmg_theme") as Theme | null;
-    const preferred: Theme =
-      saved ||
-      (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-    setTheme(preferred);
-    document.documentElement.classList.toggle("dark", preferred === "dark");
+    // Always default to crisp Light Mode unless user explicitly chose Dark
+    const saved = window.localStorage.getItem("tmg_theme_v2") as Theme | null;
+    const initial: Theme = saved === "dark" ? "dark" : "light";
+    setTheme(initial);
+    document.documentElement.classList.toggle("dark", initial === "dark");
   }, []);
 
   const toggleTheme = () => {
     setTheme((prev) => {
       const next: Theme = prev === "light" ? "dark" : "light";
-      window.localStorage.setItem("tmg_theme", next);
+      window.localStorage.setItem("tmg_theme_v2", next);
       document.documentElement.classList.toggle("dark", next === "dark");
       return next;
     });

@@ -2,16 +2,16 @@
 
 import React, { Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import {
-  BookOpenCheck,
-  Clock,
-  Filter,
-  Loader2,
-  Play,
-  Sliders,
-  Sparkles,
-} from "lucide-react";
 import { AppShell } from "@/components/AppShell";
+import {
+  AccessTimeIcon,
+  AutoAwesomeIcon,
+  FilterListIcon,
+  PlayArrowIcon,
+  QuizIcon,
+  SyncIcon,
+  TuneIcon,
+} from "@/components/Icons";
 import {
   EXAM_PATTERNS,
   EXAM_TRACKS,
@@ -63,7 +63,6 @@ function ExamsContent() {
   const [startingId, setStartingId] = useState<string | null>(null);
   const [error, setError] = useState("");
 
-  // Custom Test Builder state
   const [customTitle, setCustomTitle] = useState("");
   const [customTrack, setCustomTrack] = useState<string>("all");
   const [selectedSubjects, setSelectedSubjects] = useState<string[]>([]);
@@ -159,55 +158,54 @@ function ExamsContent() {
         <div>
           <h1 className="text-2xl font-bold tracking-tight">Model Tests</h1>
           <p className="text-sm text-[var(--text-muted)]">
-            Take blueprint-accurate govt job tests or assemble a custom targeted drill.
+            Take preset exams or build a custom test from any subjects or your Mistake Bank.
           </p>
         </div>
 
-        <div className="inline-flex rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-1 self-start">
+        <div className="inline-flex rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] p-1 self-start">
           <button
             type="button"
             onClick={() => setTab("presets")}
-            className={`px-4 py-2 rounded-lg text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer ${
+            className={`px-3.5 py-2 rounded-md text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer ${
               tab === "presets"
-                ? "bg-emerald-700 text-white"
+                ? "bg-blue-600 text-white"
                 : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
             }`}
           >
-            <BookOpenCheck className="h-3.5 w-3.5" />
-            Preset Model Tests
+            <QuizIcon sx={{ fontSize: 16 }} />
+            Preset Tests
           </button>
           <button
             type="button"
             onClick={() => setTab("custom")}
-            className={`px-4 py-2 rounded-lg text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer ${
+            className={`px-3.5 py-2 rounded-md text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer ${
               tab === "custom"
-                ? "bg-emerald-700 text-white"
+                ? "bg-blue-600 text-white"
                 : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
             }`}
           >
-            <Sliders className="h-3.5 w-3.5" />
+            <TuneIcon sx={{ fontSize: 16 }} />
             Custom Builder
           </button>
         </div>
       </div>
 
       {error && (
-        <div className="rounded-xl border border-rose-200 dark:border-rose-900 bg-rose-50 dark:bg-rose-950/40 px-4 py-3 text-sm text-rose-700 dark:text-rose-300">
+        <div className="rounded-lg border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950/40 px-4 py-3 text-sm text-red-700 dark:text-red-300">
           {error}
         </div>
       )}
 
       {tab === "presets" ? (
         <>
-          {/* Track Filter Pills */}
           <div className="flex flex-wrap items-center gap-2">
-            <Filter className="h-4 w-4 text-[var(--text-muted)] mr-1" />
+            <FilterListIcon sx={{ fontSize: 18 }} className="text-[var(--text-muted)] mr-1" />
             <button
               type="button"
               onClick={() => setTrackFilter("all")}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
                 trackFilter === "all"
-                  ? "bg-emerald-700 text-white border-emerald-700"
+                  ? "bg-blue-600 text-white border-blue-600"
                   : "border-[var(--border-subtle)] bg-[var(--bg-card)] hover:bg-[var(--bg-subtle)]"
               }`}
             >
@@ -220,7 +218,7 @@ function ExamsContent() {
                 onClick={() => setTrackFilter(tr.slug)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
                   trackFilter === tr.slug
-                    ? "bg-emerald-700 text-white border-emerald-700"
+                    ? "bg-blue-600 text-white border-blue-600"
                     : "border-[var(--border-subtle)] bg-[var(--bg-card)] hover:bg-[var(--bg-subtle)]"
                 }`}
               >
@@ -230,13 +228,12 @@ function ExamsContent() {
           </div>
 
           {loading ? (
-            <div className="flex items-center justify-center py-16 text-[var(--text-muted)] gap-2">
-              <Loader2 className="h-5 w-5 animate-spin" /> Loading model tests...
+            <div className="flex items-center justify-center py-16 text-[var(--text-muted)] gap-2 text-sm">
+              <SyncIcon fontSize="small" className="animate-spin" /> Loading model tests...
             </div>
           ) : filteredTests.length === 0 ? (
-            <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-10 text-center text-sm text-[var(--text-muted)]">
-              No preset model tests found in this track yet. Try the Custom Builder or run{" "}
-              <code className="font-mono-code">npm run seed</code>.
+            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-10 text-center text-sm text-[var(--text-muted)]">
+              No preset model tests found in this track yet.
             </div>
           ) : (
             <div className="grid md:grid-cols-2 gap-5">
@@ -245,25 +242,25 @@ function ExamsContent() {
                 return (
                   <div
                     key={t.id}
-                    className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 flex flex-col justify-between shadow-xs"
+                    className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 flex flex-col justify-between"
                   >
                     <div>
-                      <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                        <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-[var(--bg-subtle)] text-emerald-700 dark:text-emerald-400">
+                      <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                        <span className="text-xs font-semibold px-2.5 py-0.5 rounded bg-[var(--bg-subtle)] text-[var(--text-main)]">
                           {track?.gradeRange ?? t.trackSlug}
                         </span>
                         <div className="flex items-center gap-2 text-xs font-mono-code text-[var(--text-muted)]">
                           <span>{t.questionCount} Qs</span>
                           <span>•</span>
                           <span className="inline-flex items-center gap-1">
-                            <Clock className="h-3 w-3" /> {t.durationMinutes}m
+                            <AccessTimeIcon sx={{ fontSize: 14 }} /> {t.durationMinutes}m
                           </span>
                           <span>•</span>
                           <span>Neg -{t.negativeMarkPerWrong}</span>
                         </div>
                       </div>
 
-                      <h2 className="text-lg font-bold leading-snug">{t.title}</h2>
+                      <h2 className="text-base font-bold leading-snug">{t.title}</h2>
                       {t.titleBn && (
                         <p className="text-xs text-[var(--text-muted)] font-bangla mt-0.5">
                           {t.titleBn}
@@ -274,9 +271,12 @@ function ExamsContent() {
                       </p>
 
                       {t.userStats && (
-                        <div className="mt-3 inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-[var(--bg-subtle)] text-xs">
+                        <div className="mt-3 inline-flex items-center gap-2 px-2.5 py-1 rounded bg-[var(--bg-subtle)] text-xs">
                           <span className="text-[var(--text-muted)]">
-                            Best: <strong className="font-mono-code text-[var(--text-main)]">{t.userStats.bestPercentage}%</strong>
+                            Best:{" "}
+                            <strong className="font-mono-code text-[var(--text-main)]">
+                              {t.userStats.bestPercentage}%
+                            </strong>
                           </span>
                           <span className="text-[var(--text-muted)]">•</span>
                           <span className="text-[var(--text-muted)]">
@@ -291,20 +291,20 @@ function ExamsContent() {
                         type="button"
                         onClick={() => startPreset(t.id, "exam")}
                         disabled={startingId !== null}
-                        className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-700 text-white text-xs font-semibold hover:bg-emerald-800 disabled:opacity-60 transition-colors cursor-pointer"
+                        className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 disabled:opacity-60 transition-colors cursor-pointer"
                       >
                         {startingId === `${t.id}:exam` ? (
-                          <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                          <SyncIcon sx={{ fontSize: 15 }} className="animate-spin" />
                         ) : (
-                          <Play className="h-3.5 w-3.5" />
+                          <PlayArrowIcon sx={{ fontSize: 18 }} />
                         )}
-                        Strict Exam Mode
+                        Strict Exam
                       </button>
                       <button
                         type="button"
                         onClick={() => startPreset(t.id, "practice")}
                         disabled={startingId !== null}
-                        className="px-4 py-2.5 rounded-xl border border-[var(--border-subtle)] text-xs font-semibold hover:bg-[var(--bg-subtle)] disabled:opacity-60 transition-colors cursor-pointer"
+                        className="px-4 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-xs font-semibold hover:bg-[var(--bg-subtle)] disabled:opacity-60 transition-colors cursor-pointer"
                       >
                         {startingId === `${t.id}:practice` ? "Starting..." : "Practice Mode"}
                       </button>
@@ -318,14 +318,14 @@ function ExamsContent() {
       ) : (
         <form
           onSubmit={startCustom}
-          className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 space-y-6"
+          className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 space-y-6"
         >
           <div className="flex items-center gap-2">
-            <Sparkles className="h-5 w-5 text-emerald-700 dark:text-emerald-400" />
+            <AutoAwesomeIcon fontSize="small" className="text-blue-600" />
             <div>
               <h2 className="font-bold text-base">Custom Dynamic Test Generator</h2>
               <p className="text-xs text-[var(--text-muted)]">
-                Combine any subjects, previous-year patterns, or your Mistake Bank into a timed test.
+                Combine subjects, exam patterns, or your Mistake Bank into a timed test.
               </p>
             </div>
           </div>
@@ -338,7 +338,7 @@ function ExamsContent() {
                 value={customTitle}
                 onChange={(e) => setCustomTitle(e.target.value)}
                 placeholder="e.g., DBMS + OS Rapid Drill"
-                className="w-full px-3 py-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] text-sm"
+                className="w-full px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-sm"
               />
             </div>
 
@@ -347,7 +347,7 @@ function ExamsContent() {
               <select
                 value={customTrack}
                 onChange={(e) => setCustomTrack(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] text-sm"
+                className="w-full px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-sm"
               >
                 <option value="all">All Tracks</option>
                 {EXAM_TRACKS.map((t) => (
@@ -367,7 +367,7 @@ function ExamsContent() {
                     e.target.value as "all" | "unseen" | "mistakes" | "bookmarked"
                   )
                 }
-                className="w-full px-3 py-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] text-sm"
+                className="w-full px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-sm"
               >
                 <option value="all">All Published Questions</option>
                 <option value="unseen">Only Unseen Questions</option>
@@ -381,7 +381,7 @@ function ExamsContent() {
               <select
                 value={customPattern}
                 onChange={(e) => setCustomPattern(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] text-sm"
+                className="w-full px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-sm"
               >
                 <option value="all">Any Pattern</option>
                 {EXAM_PATTERNS.map((p) => (
@@ -397,7 +397,7 @@ function ExamsContent() {
               <select
                 value={customSource}
                 onChange={(e) => setCustomSource(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] text-sm"
+                className="w-full px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-sm"
               >
                 <option value="all">Any Source</option>
                 {SOURCE_CATEGORIES.map((s) => (
@@ -413,7 +413,7 @@ function ExamsContent() {
               <select
                 value={customMode}
                 onChange={(e) => setCustomMode(e.target.value as "exam" | "practice")}
-                className="w-full px-3 py-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] text-sm"
+                className="w-full px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-sm"
               >
                 <option value="exam">Strict Exam (Timer, Answers Hidden Until Submit)</option>
                 <option value="practice">Practice Mode (Instant Explanation Reveal)</option>
@@ -421,7 +421,6 @@ function ExamsContent() {
             </div>
           </div>
 
-          {/* Numeric knobs */}
           <div className="grid grid-cols-3 gap-4">
             <div>
               <label className="block text-xs font-semibold mb-1.5">Questions</label>
@@ -431,7 +430,7 @@ function ExamsContent() {
                 max={200}
                 value={customCount}
                 onChange={(e) => setCustomCount(Number(e.target.value) || 20)}
-                className="w-full px-3 py-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] text-sm font-mono-code"
+                className="w-full px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-sm font-mono-code"
               />
             </div>
             <div>
@@ -442,7 +441,7 @@ function ExamsContent() {
                 max={240}
                 value={customDuration}
                 onChange={(e) => setCustomDuration(Number(e.target.value) || 20)}
-                className="w-full px-3 py-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] text-sm font-mono-code"
+                className="w-full px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-sm font-mono-code"
               />
             </div>
             <div>
@@ -450,7 +449,7 @@ function ExamsContent() {
               <select
                 value={customNegative}
                 onChange={(e) => setCustomNegative(Number(e.target.value))}
-                className="w-full px-3 py-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] text-sm font-mono-code"
+                className="w-full px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-sm font-mono-code"
               >
                 <option value={0}>0 (No Negative)</option>
                 <option value={0.25}>-0.25 (Bank / BUET / CO)</option>
@@ -459,20 +458,19 @@ function ExamsContent() {
             </div>
           </div>
 
-          {/* Multi-Subject Chips */}
           <div>
             <div className="flex items-center justify-between mb-2">
               <label className="text-xs font-semibold">
                 Filter Subjects{" "}
                 <span className="font-normal text-[var(--text-muted)]">
-                  (leave unselected to include all matching subjects)
+                  (leave unselected to include all)
                 </span>
               </label>
               {selectedSubjects.length > 0 && (
                 <button
                   type="button"
                   onClick={() => setSelectedSubjects([])}
-                  className="text-xs text-emerald-700 dark:text-emerald-400 hover:underline cursor-pointer"
+                  className="text-xs text-blue-600 hover:underline cursor-pointer"
                 >
                   Clear ({selectedSubjects.length})
                 </button>
@@ -488,7 +486,7 @@ function ExamsContent() {
                     onClick={() => toggleSubject(s.slug)}
                     className={`px-3 py-1.5 rounded-lg text-xs border transition-colors cursor-pointer ${
                       active
-                        ? "bg-emerald-700 text-white border-emerald-700 font-semibold"
+                        ? "bg-blue-600 text-white border-blue-600 font-semibold"
                         : "border-[var(--border-subtle)] bg-[var(--bg-page)] hover:bg-[var(--bg-subtle)]"
                     }`}
                   >
@@ -503,12 +501,12 @@ function ExamsContent() {
           <button
             type="submit"
             disabled={startingId !== null}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-700 text-white text-sm font-semibold hover:bg-emerald-800 disabled:opacity-60 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 disabled:opacity-60 transition-colors cursor-pointer"
           >
             {startingId === "custom" ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
+              <SyncIcon fontSize="small" className="animate-spin" />
             ) : (
-              <Play className="h-4 w-4" />
+              <PlayArrowIcon fontSize="small" />
             )}
             Generate &amp; Start Custom Test
           </button>

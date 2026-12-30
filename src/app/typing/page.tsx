@@ -1,8 +1,14 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { CheckCircle2, Keyboard, RotateCcw, ShieldAlert, XCircle } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
+import {
+  CancelIcon,
+  CheckCircleIcon,
+  KeyboardIcon,
+  RestartAltIcon,
+  WarningAmberIcon,
+} from "@/components/Icons";
 import { TYPING_BENCHMARKS } from "@/lib/tracks";
 
 const PASSAGES: Record<"en" | "bn", string[]> = {
@@ -31,7 +37,7 @@ interface TypingHistoryItem {
 
 export default function TypingSimulatorPage() {
   const [benchmarkId, setBenchmarkId] = useState(TYPING_BENCHMARKS[0].id);
-  const [durationSec, setDurationSec] = useState(60); // Quick 1m, 3m, or real 5m exam
+  const [durationSec, setDurationSec] = useState(60);
   const [strictNoBackspace, setStrictNoBackspace] = useState(false);
   const [passageIdx, setPassageIdx] = useState(0);
 
@@ -49,7 +55,8 @@ export default function TypingSimulatorPage() {
     [benchmarkId]
   );
 
-  const targetText = PASSAGES[benchmark.language][passageIdx % PASSAGES[benchmark.language].length];
+  const targetText =
+    PASSAGES[benchmark.language][passageIdx % PASSAGES[benchmark.language].length];
 
   const loadHistory = useCallback(() => {
     fetch("/api/typing")
@@ -75,7 +82,6 @@ export default function TypingSimulatorPage() {
       if (typed[i] !== targetText[i]) errorChars += 1;
     }
     const correctChars = Math.max(0, totalChars - errorChars);
-    // Standard 5-character word rule used in BCC & govt typing exams
     const grossWpm = Math.round(((totalChars / 5) / elapsedMin) * 10) / 10;
     const netWpm = Math.max(
       0,
@@ -163,24 +169,23 @@ export default function TypingSimulatorPage() {
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
             <h1 className="text-2xl font-bold tracking-tight flex items-center gap-2">
-              <Keyboard className="h-6 w-6 text-emerald-700 dark:text-emerald-400" />
-              BCC-Style Govt Typing Simulator
+              <KeyboardIcon className="text-blue-600" />
+              Govt Typing Simulator
             </h1>
             <p className="text-sm text-[var(--text-muted)]">
-              Calibrated for Computer Operator (30/25 WPM) &amp; Office Assistant cum Typist (20/20 WPM) practical exams.
+              Computer Operator (30/25 WPM) &amp; Office Assistant cum Typist (20/20 WPM) speed &amp; accuracy tests.
             </p>
           </div>
-          <div className="flex gap-3 text-xs font-mono-code">
-            <div className="px-3 py-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)]">
+          <div className="flex gap-2.5 text-xs font-mono-code">
+            <div className="px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)]">
               Best EN: <strong>{bestEn} WPM</strong>
             </div>
-            <div className="px-3 py-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)]">
+            <div className="px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)]">
               Best BN: <strong>{bestBn} WPM</strong>
             </div>
           </div>
         </div>
 
-        {/* Benchmark Selector */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
           {TYPING_BENCHMARKS.map((b) => {
             const active = b.id === benchmarkId;
@@ -193,14 +198,14 @@ export default function TypingSimulatorPage() {
                   setPassageIdx(0);
                   resetTest(durationSec);
                 }}
-                className={`text-left p-4 rounded-2xl border transition-colors cursor-pointer ${
+                className={`text-left p-4 rounded-xl border transition-colors cursor-pointer ${
                   active
-                    ? "border-emerald-600 bg-emerald-50/70 dark:bg-emerald-950/40"
+                    ? "border-blue-600 bg-blue-50 dark:bg-blue-950/40"
                     : "border-[var(--border-subtle)] bg-[var(--bg-card)] hover:bg-[var(--bg-subtle)]"
                 }`}
               >
                 <div className="text-xs font-bold">{b.title}</div>
-                <div className="mt-1 text-lg font-extrabold font-mono-code text-emerald-700 dark:text-emerald-400">
+                <div className="mt-1 text-lg font-bold font-mono-code text-blue-600 dark:text-blue-400">
                   {b.targetWpm} WPM
                 </div>
                 <div className="text-[11px] text-[var(--text-muted)] mt-0.5">
@@ -211,8 +216,7 @@ export default function TypingSimulatorPage() {
           })}
         </div>
 
-        {/* Controls Strip */}
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-4">
           <div className="flex flex-wrap items-center gap-3">
             <select
               value={durationSec}
@@ -223,19 +227,19 @@ export default function TypingSimulatorPage() {
               }}
               className="px-3 py-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-xs font-semibold"
             >
-              <option value={60}>1 Minute (Quick Warmup)</option>
+              <option value={60}>1 Minute (Warmup)</option>
               <option value={180}>3 Minutes (Drill)</option>
-              <option value={300}>5 Minutes (Real BCC Exam)</option>
+              <option value={300}>5 Minutes (BCC Exam)</option>
             </select>
 
-            <label className="inline-flex items-center gap-2 text-xs font-medium cursor-pointer">
+            <label className="inline-flex items-center gap-1.5 text-xs font-medium cursor-pointer">
               <input
                 type="checkbox"
                 checked={strictNoBackspace}
                 onChange={(e) => setStrictNoBackspace(e.target.checked)}
               />
-              <ShieldAlert className="h-3.5 w-3.5 text-amber-600" />
-              Strict Mode (Disable Backspace)
+              <WarningAmberIcon sx={{ fontSize: 16 }} className="text-amber-600" />
+              Strict Mode (No Backspace)
             </label>
 
             <button
@@ -252,7 +256,7 @@ export default function TypingSimulatorPage() {
 
           <div className="flex items-center gap-4 font-mono-code text-sm">
             <span>
-              Time: <strong className="text-emerald-700 dark:text-emerald-400">{secondsLeft}s</strong>
+              Time: <strong className="text-blue-600 dark:text-blue-400">{secondsLeft}s</strong>
             </span>
             <span>
               Net: <strong>{metrics.netWpm} WPM</strong>
@@ -265,23 +269,22 @@ export default function TypingSimulatorPage() {
               onClick={() => resetTest(durationSec)}
               className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-[var(--border-subtle)] text-xs font-sans font-semibold hover:bg-[var(--bg-subtle)] cursor-pointer"
             >
-              <RotateCcw className="h-3.5 w-3.5" /> Reset
+              <RestartAltIcon sx={{ fontSize: 16 }} /> Reset
             </button>
           </div>
         </div>
 
-        {/* Passage Display + Input */}
-        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 space-y-4">
-          <div className="p-4 rounded-xl bg-[var(--bg-subtle)] text-base sm:text-lg leading-loose font-bangla select-none">
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 space-y-4">
+          <div className="p-4 rounded-lg bg-[var(--bg-subtle)] text-base sm:text-lg leading-loose font-bangla select-none">
             {targetText.split("").map((ch, idx) => {
               let cls = "text-[var(--text-muted)]";
               if (idx < typed.length) {
                 cls =
                   typed[idx] === ch
-                    ? "text-emerald-700 dark:text-emerald-400"
-                    : "bg-rose-200 dark:bg-rose-900/70 text-rose-900 dark:text-rose-100 rounded-xs";
+                    ? "text-green-700 dark:text-green-400"
+                    : "bg-red-200 dark:bg-red-900/70 text-red-900 dark:text-red-100 rounded-xs";
               } else if (idx === typed.length) {
-                cls = "underline decoration-2 decoration-emerald-600 text-[var(--text-main)]";
+                cls = "underline decoration-2 decoration-blue-600 text-[var(--text-main)]";
               }
               return (
                 <span key={idx} className={cls}>
@@ -299,24 +302,24 @@ export default function TypingSimulatorPage() {
             placeholder={
               benchmark.language === "bn"
                 ? "এখানে বাংলায় টাইপ শুরু করুন (Avro / Bijoy Unicode / National)..."
-                : "Start typing the passage above — the timer starts automatically on your first keystroke..."
+                : "Start typing the passage above — the timer starts automatically..."
             }
-            className="w-full p-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] text-base font-bangla focus:outline-none focus:ring-2 focus:ring-emerald-600"
+            className="w-full p-4 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-base font-bangla focus:outline-none focus:ring-2 focus:ring-blue-600"
           />
 
           {finished && (
             <div
-              className={`rounded-xl border p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
+              className={`rounded-lg border p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
                 metrics.passed
-                  ? "border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40"
-                  : "border-rose-400 bg-rose-50 dark:bg-rose-950/40"
+                  ? "border-green-500 bg-green-50 dark:bg-green-950/40"
+                  : "border-red-400 bg-red-50 dark:bg-red-950/40"
               }`}
             >
               <div className="flex items-center gap-2.5">
                 {metrics.passed ? (
-                  <CheckCircle2 className="h-6 w-6 text-emerald-600 shrink-0" />
+                  <CheckCircleIcon className="text-green-600 shrink-0" />
                 ) : (
-                  <XCircle className="h-6 w-6 text-rose-600 shrink-0" />
+                  <CancelIcon className="text-red-600 shrink-0" />
                 )}
                 <div>
                   <div className="font-bold text-sm">
@@ -333,7 +336,7 @@ export default function TypingSimulatorPage() {
               <button
                 type="button"
                 onClick={() => resetTest(durationSec)}
-                className="px-4 py-2 rounded-xl bg-emerald-700 text-white text-xs font-semibold cursor-pointer"
+                className="px-4 py-2 rounded-lg bg-blue-600 text-white text-xs font-semibold cursor-pointer"
               >
                 Try Again
               </button>
@@ -341,9 +344,8 @@ export default function TypingSimulatorPage() {
           )}
         </div>
 
-        {/* History Table */}
         {history.length > 0 && (
-          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5">
+          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5">
             <h2 className="text-sm font-bold mb-3">Recent Typing Tests</h2>
             <div className="overflow-x-auto">
               <table className="w-full text-xs">
@@ -371,8 +373,8 @@ export default function TypingSimulatorPage() {
                         <span
                           className={`font-semibold ${
                             h.passed
-                              ? "text-emerald-700 dark:text-emerald-400"
-                              : "text-rose-600 dark:text-rose-400"
+                              ? "text-green-700 dark:text-green-400"
+                              : "text-red-600 dark:text-red-400"
                           }`}
                         >
                           {h.passed ? "PASS" : "RETRY"}

@@ -3,17 +3,19 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import {
-  Bookmark,
-  CheckCircle2,
-  ChevronLeft,
-  ChevronRight,
-  Clock,
-  Eraser,
-  Flag,
-  Loader2,
-  Send,
-  XCircle,
-} from "lucide-react";
+  AccessTimeIcon,
+  BackspaceIcon,
+  BookmarkBorderIcon,
+  BookmarkFilledIcon,
+  CancelIcon,
+  CheckCircleIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  FlagFilledIcon,
+  FlagIcon,
+  SendIcon,
+  SyncIcon,
+} from "@/components/Icons";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 
 interface ExamQuestion {
@@ -128,7 +130,6 @@ export default function ExamHallPage() {
     }
   }, [attemptId, router, submitting]);
 
-  // Countdown tick for strict exam mode
   useEffect(() => {
     if (!attempt || attempt.mode !== "exam" || attempt.status !== "in_progress") return;
     const interval = setInterval(() => {
@@ -152,7 +153,6 @@ export default function ExamHallPage() {
   const selectOption = useCallback(
     async (key: "A" | "B" | "C" | "D" | null) => {
       if (!currentQ || !attempt) return;
-      // In practice mode, once answered, prevent changing answer
       if (attempt.mode === "practice" && currentQ.correctKey) return;
 
       setQuestions((prev) =>
@@ -211,7 +211,6 @@ export default function ExamHallPage() {
     });
   };
 
-  // Keyboard shortcuts (1-4 / A-D / Arrows / F)
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (showConfirm || !currentQ) return;
@@ -245,8 +244,8 @@ export default function ExamHallPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[var(--bg-page)] gap-2 text-[var(--text-muted)]">
-        <Loader2 className="h-5 w-5 animate-spin" /> Preparing exam hall...
+      <div className="min-h-screen flex items-center justify-center bg-[var(--bg-page)] gap-2 text-sm text-[var(--text-muted)]">
+        <SyncIcon fontSize="small" className="animate-spin" /> Preparing exam hall...
       </div>
     );
   }
@@ -254,11 +253,11 @@ export default function ExamHallPage() {
   if (error || !attempt || !currentQ) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-[var(--bg-page)] p-6 text-center">
-        <p className="text-rose-600 font-semibold">{error || "Attempt unavailable"}</p>
+        <p className="text-red-600 font-semibold">{error || "Attempt unavailable"}</p>
         <button
           type="button"
           onClick={() => router.push("/exams")}
-          className="mt-4 px-4 py-2 rounded-xl bg-emerald-700 text-white text-sm font-semibold cursor-pointer"
+          className="mt-4 px-4 py-2 rounded-lg bg-blue-600 text-white text-sm font-semibold cursor-pointer"
         >
           Back to Model Tests
         </button>
@@ -272,12 +271,12 @@ export default function ExamHallPage() {
 
   return (
     <div className="min-h-screen bg-[var(--bg-page)] text-[var(--text-main)] flex flex-col">
-      {/* Sticky Exam Hall Top Bar */}
-      <header className="sticky top-0 z-30 border-b border-[var(--border-subtle)] bg-[var(--bg-card)]/95 backdrop-blur px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      {/* Clean Flat Top Bar */}
+      <header className="sticky top-0 z-30 border-b border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
         <div className="min-w-0">
           <div className="text-sm font-bold truncate">{attempt.title}</div>
-          <div className="text-[11px] text-[var(--text-muted)] flex items-center gap-2">
-            <span className="capitalize font-semibold text-emerald-700 dark:text-emerald-400">
+          <div className="text-xs text-[var(--text-muted)] flex items-center gap-2">
+            <span className="capitalize font-semibold text-blue-600 dark:text-blue-400">
               {attempt.mode} mode
             </span>
             <span>•</span>
@@ -292,15 +291,15 @@ export default function ExamHallPage() {
         <div className="flex items-center gap-3 shrink-0">
           {attempt.mode === "exam" && (
             <div
-              className={`px-3 py-1.5 rounded-xl font-mono-code text-sm font-bold flex items-center gap-1.5 border ${
+              className={`px-3 py-1.5 rounded-lg font-mono-code text-sm font-bold flex items-center gap-1.5 border ${
                 timerDanger
-                  ? "bg-rose-50 dark:bg-rose-950/60 border-rose-400 text-rose-700 dark:text-rose-300 animate-pulse"
+                  ? "bg-red-50 dark:bg-red-950/50 border-red-400 text-red-700 dark:text-red-300"
                   : timerWarn
-                  ? "bg-amber-50 dark:bg-amber-950/60 border-amber-400 text-amber-800 dark:text-amber-300"
+                  ? "bg-amber-50 dark:bg-amber-950/50 border-amber-400 text-amber-800 dark:text-amber-300"
                   : "bg-[var(--bg-subtle)] border-[var(--border-subtle)]"
               }`}
             >
-              <Clock className="h-4 w-4" />
+              <AccessTimeIcon sx={{ fontSize: 17 }} />
               {formatTimer(secondsLeft)}
             </div>
           )}
@@ -309,31 +308,30 @@ export default function ExamHallPage() {
             type="button"
             onClick={() => setShowConfirm(true)}
             disabled={submitting}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-700 text-white text-xs font-semibold hover:bg-emerald-800 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 transition-colors cursor-pointer"
           >
-            <Send className="h-3.5 w-3.5" />
+            <SendIcon sx={{ fontSize: 15 }} />
             Submit
           </button>
         </div>
       </header>
 
       {/* Main 2-Column Exam Workspace */}
-      <div className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 grid lg:grid-cols-[1fr_290px] gap-6 items-start">
-        {/* Question Card */}
-        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 sm:p-7 shadow-xs">
-          {/* Meta Strip */}
+      <div className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-7 grid lg:grid-cols-[1fr_270px] gap-6 items-start">
+        {/* Question Reading Card */}
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[var(--border-subtle)]">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="px-2.5 py-1 rounded-lg bg-emerald-700 text-white font-mono-code text-xs font-bold">
+              <span className="px-2.5 py-1 rounded-md bg-blue-600 text-white font-mono-code text-xs font-bold">
                 Q {currentIdx + 1} / {questions.length}
               </span>
-              <span className="px-2.5 py-1 rounded-lg bg-[var(--bg-subtle)] text-xs font-medium text-[var(--text-muted)]">
+              <span className="px-2.5 py-1 rounded-md bg-[var(--bg-subtle)] text-xs font-medium text-[var(--text-muted)]">
                 {currentQ.subjectSlug}
               </span>
               {currentQ.examTags?.map((tag) => (
                 <span
                   key={tag.raw}
-                  className="px-2 py-0.5 rounded-md bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 text-[11px] font-medium"
+                  className="px-2 py-0.5 rounded bg-[var(--bg-subtle)] text-[var(--text-muted)] text-xs font-medium"
                 >
                   [{tag.raw}]
                 </span>
@@ -350,7 +348,11 @@ export default function ExamHallPage() {
                     : "border-[var(--border-subtle)] hover:bg-[var(--bg-subtle)]"
                 }`}
               >
-                <Flag className="h-3.5 w-3.5" />
+                {currentQ.flagged ? (
+                  <FlagFilledIcon sx={{ fontSize: 16 }} />
+                ) : (
+                  <FlagIcon sx={{ fontSize: 16 }} />
+                )}
                 {currentQ.flagged ? "Flagged" : "Flag"}
               </button>
               <button
@@ -358,24 +360,27 @@ export default function ExamHallPage() {
                 onClick={toggleBookmark}
                 className={`p-1.5 rounded-lg border transition-colors cursor-pointer ${
                   currentQ.bookmarked
-                    ? "bg-emerald-50 dark:bg-emerald-950/50 border-emerald-500 text-emerald-700 dark:text-emerald-300"
+                    ? "bg-blue-50 dark:bg-blue-950/50 border-blue-500 text-blue-600 dark:text-blue-400"
                     : "border-[var(--border-subtle)] hover:bg-[var(--bg-subtle)]"
                 }`}
                 title="Bookmark question"
               >
-                <Bookmark className="h-4 w-4" />
+                {currentQ.bookmarked ? (
+                  <BookmarkFilledIcon sx={{ fontSize: 18 }} />
+                ) : (
+                  <BookmarkBorderIcon sx={{ fontSize: 18 }} />
+                )}
               </button>
             </div>
           </div>
 
-          {/* Stem */}
-          <div className="mt-5 text-base sm:text-lg font-semibold leading-relaxed">
+          {/* Stem — Crisp, Generous Reading Size */}
+          <div className="mt-6 text-lg font-semibold leading-relaxed">
             <MarkdownRenderer content={currentQ.stem.markdown} />
           </div>
 
-          {/* Optional Code Block */}
           {currentQ.stem.code && (
-            <pre className="mt-4 p-4 rounded-xl bg-slate-950 text-slate-100 text-xs sm:text-sm font-mono-code overflow-x-auto border border-slate-800">
+            <pre className="mt-4 p-4 rounded-lg bg-slate-900 text-slate-100 text-xs sm:text-sm font-mono-code overflow-x-auto">
               <code>{currentQ.stem.code}</code>
             </pre>
           )}
@@ -389,16 +394,16 @@ export default function ExamHallPage() {
               const isWrongSelection = revealed && isSelected && !isRight;
 
               let styleClass =
-                "border-[var(--border-subtle)] bg-[var(--bg-page)] hover:border-emerald-500";
+                "border-[var(--border-subtle)] bg-[var(--bg-page)] hover:border-blue-500";
               if (isRight) {
                 styleClass =
-                  "border-emerald-600 bg-emerald-50 dark:bg-emerald-950/40 ring-1 ring-emerald-600";
+                  "border-green-600 bg-green-50 dark:bg-green-950/40";
               } else if (isWrongSelection) {
                 styleClass =
-                  "border-rose-500 bg-rose-50 dark:bg-rose-950/40 ring-1 ring-rose-500";
+                  "border-red-500 bg-red-50 dark:bg-red-950/40";
               } else if (isSelected) {
                 styleClass =
-                  "border-emerald-600 bg-emerald-50/70 dark:bg-emerald-950/40 ring-1 ring-emerald-600";
+                  "border-blue-600 bg-blue-50 dark:bg-blue-950/40";
               }
 
               return (
@@ -406,29 +411,29 @@ export default function ExamHallPage() {
                   key={opt.key}
                   type="button"
                   onClick={() => selectOption(opt.key)}
-                  className={`w-full text-left p-3.5 sm:p-4 rounded-xl border transition-all flex items-start gap-3.5 cursor-pointer ${styleClass}`}
+                  className={`w-full text-left p-4 rounded-lg border transition-colors flex items-start gap-3.5 cursor-pointer ${styleClass}`}
                 >
                   <span
-                    className={`h-7 w-7 rounded-lg shrink-0 flex items-center justify-center text-xs font-bold font-mono-code ${
+                    className={`h-7 w-7 rounded-md shrink-0 flex items-center justify-center text-xs font-bold font-mono-code ${
                       isRight
-                        ? "bg-emerald-700 text-white"
+                        ? "bg-green-600 text-white"
                         : isWrongSelection
-                        ? "bg-rose-600 text-white"
+                        ? "bg-red-600 text-white"
                         : isSelected
-                        ? "bg-emerald-700 text-white"
+                        ? "bg-blue-600 text-white"
                         : "bg-[var(--bg-card)] border border-[var(--border-subtle)]"
                     }`}
                   >
                     {useBanglaOptLabels ? BN_LABELS[opt.key] : opt.key}
                   </span>
-                  <div className="flex-1 text-sm sm:text-base pt-0.5">
+                  <div className="flex-1 text-base pt-0.5">
                     <MarkdownRenderer content={opt.markdown} inline />
                   </div>
                   {isRight && (
-                    <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0 mt-0.5" />
+                    <CheckCircleIcon sx={{ fontSize: 20 }} className="text-green-600 shrink-0 mt-0.5" />
                   )}
                   {isWrongSelection && (
-                    <XCircle className="h-5 w-5 text-rose-600 shrink-0 mt-0.5" />
+                    <CancelIcon sx={{ fontSize: 20 }} className="text-red-600 shrink-0 mt-0.5" />
                   )}
                 </button>
               );
@@ -437,8 +442,8 @@ export default function ExamHallPage() {
 
           {/* Instant Practice Explanation */}
           {attempt.mode === "practice" && currentQ.correctKey && (
-            <div className="mt-6 rounded-xl border border-emerald-200 dark:border-emerald-900 bg-emerald-50/60 dark:bg-emerald-950/30 p-4">
-              <div className="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300 mb-2">
+            <div className="mt-6 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-4">
+              <div className="text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400 mb-2">
                 Answer: {currentQ.correctKey} • Explanation / ব্যাখ্যা
               </div>
               <div className="text-sm">
@@ -458,18 +463,18 @@ export default function ExamHallPage() {
               type="button"
               disabled={currentIdx === 0}
               onClick={() => setCurrentIdx((i) => Math.max(0, i - 1))}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-[var(--border-subtle)] text-xs font-semibold hover:bg-[var(--bg-subtle)] disabled:opacity-40 cursor-pointer"
+              className="inline-flex items-center gap-1 px-4 py-2 rounded-lg border border-[var(--border-subtle)] text-xs font-semibold hover:bg-[var(--bg-subtle)] disabled:opacity-40 cursor-pointer"
             >
-              <ChevronLeft className="h-4 w-4" /> Previous
+              <ChevronLeftIcon sx={{ fontSize: 18 }} /> Previous
             </button>
 
             {attempt.mode === "exam" && currentQ.selectedKey && (
               <button
                 type="button"
                 onClick={() => selectOption(null)}
-                className="inline-flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-medium text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] cursor-pointer"
+                className="inline-flex items-center gap-1 px-3 py-2 rounded-lg text-xs font-medium text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] cursor-pointer"
               >
-                <Eraser className="h-3.5 w-3.5" /> Clear Choice
+                <BackspaceIcon sx={{ fontSize: 15 }} /> Clear
               </button>
             )}
 
@@ -479,24 +484,24 @@ export default function ExamHallPage() {
                 onClick={() =>
                   setCurrentIdx((i) => Math.min(questions.length - 1, i + 1))
                 }
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-700 text-white text-xs font-semibold hover:bg-emerald-800 cursor-pointer"
+                className="inline-flex items-center gap-1 px-4 py-2 rounded-lg bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 cursor-pointer"
               >
-                Next <ChevronRight className="h-4 w-4" />
+                Next <ChevronRightIcon sx={{ fontSize: 18 }} />
               </button>
             ) : (
               <button
                 type="button"
                 onClick={() => setShowConfirm(true)}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-700 text-white text-xs font-semibold hover:bg-emerald-800 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 cursor-pointer"
               >
-                Finish &amp; Submit <Send className="h-3.5 w-3.5" />
+                Finish &amp; Submit <SendIcon sx={{ fontSize: 15 }} />
               </button>
             )}
           </div>
         </div>
 
         {/* Right Column: Question Palette */}
-        <aside className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 sticky top-22">
+        <aside className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 sticky top-22">
           <div className="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)] mb-3">
             Question Palette
           </div>
@@ -509,16 +514,15 @@ export default function ExamHallPage() {
                 btnStyle =
                   "bg-amber-100 dark:bg-amber-950/60 border-amber-400 text-amber-800 dark:text-amber-300";
               } else if (q.selectedKey) {
-                btnStyle =
-                  "bg-emerald-700 border-emerald-700 text-white";
+                btnStyle = "bg-blue-600 border-blue-600 text-white";
               }
               return (
                 <button
                   key={q.id}
                   type="button"
                   onClick={() => setCurrentIdx(idx)}
-                  className={`h-9 rounded-lg border text-xs font-mono-code font-semibold transition-all cursor-pointer ${btnStyle} ${
-                    isCurrent ? "ring-2 ring-offset-2 ring-emerald-500" : ""
+                  className={`h-9 rounded-md border text-xs font-mono-code font-semibold transition-all cursor-pointer ${btnStyle} ${
+                    isCurrent ? "ring-2 ring-offset-2 ring-blue-600" : ""
                   }`}
                 >
                   {idx + 1}
@@ -530,7 +534,7 @@ export default function ExamHallPage() {
           <div className="mt-5 pt-4 border-t border-[var(--border-subtle)] space-y-2 text-xs text-[var(--text-muted)]">
             <div className="flex items-center justify-between">
               <span className="flex items-center gap-2">
-                <span className="h-3 w-3 rounded bg-emerald-700" /> Answered
+                <span className="h-3 w-3 rounded-xs bg-blue-600" /> Answered
               </span>
               <strong className="font-mono-code text-[var(--text-main)]">
                 {stats.answered}
@@ -538,7 +542,7 @@ export default function ExamHallPage() {
             </div>
             <div className="flex items-center justify-between">
               <span className="flex items-center gap-2">
-                <span className="h-3 w-3 rounded bg-amber-300" /> Flagged
+                <span className="h-3 w-3 rounded-xs bg-amber-300" /> Flagged
               </span>
               <strong className="font-mono-code text-[var(--text-main)]">
                 {stats.flagged}
@@ -546,7 +550,7 @@ export default function ExamHallPage() {
             </div>
             <div className="flex items-center justify-between">
               <span className="flex items-center gap-2">
-                <span className="h-3 w-3 rounded border border-[var(--border-subtle)]" />{" "}
+                <span className="h-3 w-3 rounded-xs border border-[var(--border-subtle)]" />{" "}
                 Unanswered
               </span>
               <strong className="font-mono-code text-[var(--text-main)]">
@@ -565,8 +569,8 @@ export default function ExamHallPage() {
 
       {/* Submit Confirmation Modal */}
       {showConfirm && (
-        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="w-full max-w-md rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 shadow-xl">
+        <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
+          <div className="w-full max-w-md rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6">
             <h2 className="text-lg font-bold">Submit Exam Now?</h2>
             <p className="text-sm text-[var(--text-muted)] mt-2">
               You have answered <strong>{stats.answered}</strong> out of{" "}
@@ -577,7 +581,7 @@ export default function ExamHallPage() {
               <button
                 type="button"
                 onClick={() => setShowConfirm(false)}
-                className="px-4 py-2 rounded-xl border border-[var(--border-subtle)] text-xs font-semibold cursor-pointer"
+                className="px-4 py-2 rounded-lg border border-[var(--border-subtle)] text-xs font-semibold cursor-pointer"
               >
                 Continue Exam
               </button>
@@ -585,9 +589,9 @@ export default function ExamHallPage() {
                 type="button"
                 onClick={handleSubmit}
                 disabled={submitting}
-                className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-emerald-700 text-white text-xs font-semibold hover:bg-emerald-800 disabled:opacity-60 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-5 py-2 rounded-lg bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 disabled:opacity-60 cursor-pointer"
               >
-                {submitting && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
+                {submitting && <SyncIcon sx={{ fontSize: 15 }} className="animate-spin" />}
                 Confirm Submit
               </button>
             </div>

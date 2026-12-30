@@ -2,14 +2,14 @@
 
 import React, { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import {
-  AlertTriangle,
-  Bookmark,
-  CheckCircle2,
-  Loader2,
-  Play,
-} from "lucide-react";
 import { AppShell } from "@/components/AppShell";
+import {
+  BookmarkBorderIcon,
+  CheckCircleIcon,
+  ErrorOutlineIcon,
+  PlayArrowIcon,
+  SyncIcon,
+} from "@/components/Icons";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 
 interface ProgressItem {
@@ -104,7 +104,7 @@ export default function MistakesPage() {
           <div>
             <h1 className="text-2xl font-bold tracking-tight">Mistake Bank &amp; Bookmarks</h1>
             <p className="text-sm text-[var(--text-muted)]">
-              Wrong answers enter automatically and graduate after 2 consecutive correct re-tests.
+              Wrong answers save automatically and clear after 2 consecutive correct re-tests.
             </p>
           </div>
           {items.length >= 1 && (
@@ -112,66 +112,66 @@ export default function MistakesPage() {
               type="button"
               onClick={startRetest}
               disabled={starting}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-700 text-white text-xs font-semibold hover:bg-emerald-800 disabled:opacity-60 cursor-pointer self-start"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 disabled:opacity-60 cursor-pointer self-start"
             >
               {starting ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
+                <SyncIcon sx={{ fontSize: 16 }} className="animate-spin" />
               ) : (
-                <Play className="h-4 w-4" />
+                <PlayArrowIcon sx={{ fontSize: 18 }} />
               )}
               Re-Test {items.length} {tab === "mistakes" ? "Mistakes" : "Bookmarks"}
             </button>
           )}
         </div>
 
-        <div className="inline-flex rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-1">
+        <div className="inline-flex rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] p-1">
           <button
             type="button"
             onClick={() => setTab("mistakes")}
-            className={`px-4 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5 cursor-pointer ${
+            className={`px-4 py-2 rounded-md text-xs font-semibold flex items-center gap-1.5 cursor-pointer ${
               tab === "mistakes"
-                ? "bg-emerald-700 text-white"
+                ? "bg-blue-600 text-white"
                 : "text-[var(--text-muted)]"
             }`}
           >
-            <AlertTriangle className="h-3.5 w-3.5" /> Active Mistakes
+            <ErrorOutlineIcon sx={{ fontSize: 16 }} /> Active Mistakes
           </button>
           <button
             type="button"
             onClick={() => setTab("bookmarked")}
-            className={`px-4 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5 cursor-pointer ${
+            className={`px-4 py-2 rounded-md text-xs font-semibold flex items-center gap-1.5 cursor-pointer ${
               tab === "bookmarked"
-                ? "bg-emerald-700 text-white"
+                ? "bg-blue-600 text-white"
                 : "text-[var(--text-muted)]"
             }`}
           >
-            <Bookmark className="h-3.5 w-3.5" /> Bookmarks
+            <BookmarkBorderIcon sx={{ fontSize: 16 }} /> Bookmarks
           </button>
         </div>
 
         {loading ? (
-          <div className="flex items-center justify-center py-16 gap-2 text-[var(--text-muted)]">
-            <Loader2 className="h-5 w-5 animate-spin" /> Loading...
+          <div className="flex items-center justify-center py-16 gap-2 text-sm text-[var(--text-muted)]">
+            <SyncIcon fontSize="small" className="animate-spin" /> Loading...
           </div>
         ) : items.length === 0 ? (
-          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-12 text-center text-sm text-[var(--text-muted)]">
+          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-12 text-center text-sm text-[var(--text-muted)]">
             {tab === "mistakes"
-              ? "Your Mistake Bank is completely clear! Take a model test to find weak spots."
-              : "No bookmarked questions yet. Bookmark tough items during exams or review."}
+              ? "Your Mistake Bank is clear! Take a model test to identify weak topics."
+              : "No bookmarked questions yet."}
           </div>
         ) : (
           <div className="space-y-4">
             {items.map((item) => (
               <div
                 key={item.progressId}
-                className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 space-y-3"
+                className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 space-y-3"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2 text-xs">
                     <span className="px-2 py-0.5 rounded bg-[var(--bg-subtle)] font-medium">
                       {item.question.subjectSlug}
                     </span>
-                    <span className="text-rose-600 dark:text-rose-400 font-mono-code">
+                    <span className="text-red-600 dark:text-red-400 font-mono-code">
                       Missed {item.timesWrong}×
                     </span>
                     <span className="text-[var(--text-muted)] font-mono-code">
@@ -183,16 +183,16 @@ export default function MistakesPage() {
                     onClick={() => markMastered(item.questionId)}
                     className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-[var(--border-subtle)] text-xs font-medium hover:bg-[var(--bg-subtle)] cursor-pointer"
                   >
-                    <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
-                    {tab === "mistakes" ? "Mark Mastered" : "Remove Bookmark"}
+                    <CheckCircleIcon sx={{ fontSize: 15 }} className="text-green-600" />
+                    {tab === "mistakes" ? "Mark Mastered" : "Remove"}
                   </button>
                 </div>
 
-                <div className="font-semibold">
+                <div className="font-semibold text-base">
                   <MarkdownRenderer content={item.question.stem.markdown} />
                 </div>
 
-                <div className="text-sm text-emerald-800 dark:text-emerald-300 font-medium">
+                <div className="text-sm text-green-700 dark:text-green-400 font-medium">
                   Correct Answer ({item.question.correctKey}):{" "}
                   <MarkdownRenderer
                     content={
@@ -205,7 +205,7 @@ export default function MistakesPage() {
                 </div>
 
                 {item.question.explanation?.markdown && (
-                  <div className="rounded-xl bg-[var(--bg-subtle)] p-3.5 text-xs sm:text-sm">
+                  <div className="rounded-lg bg-[var(--bg-subtle)] p-3.5 text-sm">
                     <MarkdownRenderer content={item.question.explanation.markdown} />
                   </div>
                 )}

@@ -2,8 +2,14 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, CheckCircle2, FileJson, Loader2, Upload } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
+import {
+  ArrowBackIcon,
+  CheckCircleIcon,
+  DataObjectIcon,
+  SyncIcon,
+  UploadFileIcon,
+} from "@/components/Icons";
 
 const SAMPLE_BATCH = {
   questions: [
@@ -12,7 +18,8 @@ const SAMPLE_BATCH = {
       sourceCategory: "previous_year",
       examPattern: "bcs_bpsc",
       stem: {
-        markdown: "Which SQL command is used to remove a table and its entire structure permanently?",
+        markdown:
+          "Which SQL command is used to remove a table and its entire structure permanently?",
         hasMath: false,
       },
       options: [
@@ -30,7 +37,9 @@ const SAMPLE_BATCH = {
       topicSlugs: ["sql-queries"],
       applicableTracks: ["technical-ict-8-10", "computer-ops-11-16"],
       difficulty: "easy",
-      examTags: [{ org: "BPSC", post: "Assistant Programmer", year: 2024, raw: "BPSC AP 2024" }],
+      examTags: [
+        { org: "BPSC", post: "Assistant Programmer", year: 2024, raw: "BPSC AP 2024" },
+      ],
       bookSource: {
         bookTitle: "COMPACT IT Preliminary (2026)",
         chapter: "DBMS",
@@ -86,10 +95,7 @@ export default function BulkImportPage() {
       const json = await res.json();
       if (!res.ok) {
         setError(
-          json.error +
-            (json.details
-              ? `: ${JSON.stringify(json.details[0])}`
-              : "")
+          json.error + (json.details ? `: ${JSON.stringify(json.details[0])}` : "")
         );
         return;
       }
@@ -102,26 +108,24 @@ export default function BulkImportPage() {
   return (
     <AppShell>
       <div className="space-y-6">
-        <div className="flex items-center justify-between gap-3">
-          <div>
-            <Link
-              href="/admin"
-              className="inline-flex items-center gap-1 text-xs text-[var(--text-muted)] hover:text-[var(--text-main)] mb-2"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" /> Back to Question Studio
-            </Link>
-            <h1 className="text-2xl font-bold tracking-tight">Bulk Book JSON Importer</h1>
-            <p className="text-sm text-[var(--text-muted)]">
-              Import batches of up to 500 questions extracted from your book PDFs with automatic SHA-256 duplicate skipping.
-            </p>
-          </div>
+        <div>
+          <Link
+            href="/admin"
+            className="inline-flex items-center gap-1 text-xs text-[var(--text-muted)] hover:text-[var(--text-main)] mb-2"
+          >
+            <ArrowBackIcon sx={{ fontSize: 15 }} /> Back to Question Studio
+          </Link>
+          <h1 className="text-2xl font-bold tracking-tight">Bulk Book JSON Importer</h1>
+          <p className="text-sm text-[var(--text-muted)]">
+            Import batches of up to 500 questions extracted from your book PDFs with automatic duplicate skipping.
+          </p>
         </div>
 
-        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 space-y-4">
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
-              <label className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[var(--border-subtle)] text-xs font-semibold hover:bg-[var(--bg-subtle)] cursor-pointer">
-                <FileJson className="h-4 w-4" />
+              <label className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[var(--border-subtle)] text-xs font-semibold hover:bg-[var(--bg-subtle)] cursor-pointer">
+                <DataObjectIcon sx={{ fontSize: 16 }} />
                 Load .json File
                 <input
                   type="file"
@@ -133,7 +137,7 @@ export default function BulkImportPage() {
               <button
                 type="button"
                 onClick={() => setRawJson(JSON.stringify(SAMPLE_BATCH, null, 2))}
-                className="px-3.5 py-2 rounded-xl border border-[var(--border-subtle)] text-xs font-semibold hover:bg-[var(--bg-subtle)] cursor-pointer"
+                className="px-3.5 py-2 rounded-lg border border-[var(--border-subtle)] text-xs font-semibold hover:bg-[var(--bg-subtle)] cursor-pointer"
               >
                 Load Sample Format
               </button>
@@ -143,26 +147,26 @@ export default function BulkImportPage() {
               type="button"
               onClick={handleImport}
               disabled={loading || !rawJson.trim()}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-700 text-white text-xs font-semibold hover:bg-emerald-800 disabled:opacity-50 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-5 py-2 rounded-lg bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 disabled:opacity-50 cursor-pointer"
             >
               {loading ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
+                <SyncIcon sx={{ fontSize: 16 }} className="animate-spin" />
               ) : (
-                <Upload className="h-4 w-4" />
+                <UploadFileIcon sx={{ fontSize: 16 }} />
               )}
-              Validate &amp; Import to MongoDB
+              Validate &amp; Import
             </button>
           </div>
 
           {error && (
-            <div className="rounded-xl border border-rose-300 bg-rose-50 dark:bg-rose-950/40 p-3.5 text-xs text-rose-700 dark:text-rose-300 font-mono-code">
+            <div className="rounded-lg border border-red-300 bg-red-50 dark:bg-red-950/40 p-3.5 text-xs text-red-700 dark:text-red-300 font-mono-code">
               {error}
             </div>
           )}
 
           {result && (
-            <div className="rounded-xl border border-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 p-4 flex items-center gap-3 text-sm">
-              <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0" />
+            <div className="rounded-lg border border-green-400 bg-green-50 dark:bg-green-950/40 p-4 flex items-center gap-3 text-sm">
+              <CheckCircleIcon className="text-green-600 shrink-0" />
               <div>
                 <strong>Import complete:</strong> {result.inserted} new question(s) inserted,{" "}
                 {result.skippedDuplicates} duplicate(s) skipped (out of {result.received} received).
@@ -175,7 +179,7 @@ export default function BulkImportPage() {
             value={rawJson}
             onChange={(e) => setRawJson(e.target.value)}
             placeholder='Paste JSON array [...] or { "questions": [...] } here...'
-            className="w-full p-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] text-xs font-mono-code focus:outline-none focus:ring-2 focus:ring-emerald-600"
+            className="w-full p-4 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-xs font-mono-code focus:outline-none focus:ring-2 focus:ring-blue-600"
           />
         </div>
       </div>

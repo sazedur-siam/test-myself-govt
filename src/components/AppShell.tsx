@@ -4,20 +4,20 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
-  AlertTriangle,
-  BookOpen,
-  ClipboardCheck,
-  GraduationCap,
-  Keyboard,
-  LayoutDashboard,
-  LogOut,
-  Menu,
-  Moon,
-  ShieldCheck,
-  Sun,
-  Upload,
-  X,
-} from "lucide-react";
+  AdminPanelIcon,
+  AssignmentIcon,
+  CloseIcon,
+  DarkModeIcon,
+  DashboardIcon,
+  ErrorOutlineIcon,
+  KeyboardIcon,
+  LightModeIcon,
+  LogoutIcon,
+  MenuBookIcon,
+  MenuIcon,
+  SchoolIcon,
+  UploadFileIcon,
+} from "./Icons";
 import { useTheme } from "./ThemeProvider";
 
 export interface ClientUser {
@@ -71,18 +71,18 @@ export function AppShell({ children, user: initialUser }: AppShellProps) {
   };
 
   const navItems = [
-    { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-    { href: "/exams", label: "Model Tests", icon: ClipboardCheck },
-    { href: "/questions", label: "Question Bank", icon: BookOpen },
-    { href: "/mistakes", label: "Mistake Bank", icon: AlertTriangle },
-    { href: "/typing", label: "Typing Test", icon: Keyboard },
+    { href: "/dashboard", label: "Dashboard", Icon: DashboardIcon },
+    { href: "/exams", label: "Model Tests", Icon: AssignmentIcon },
+    { href: "/questions", label: "Question Bank", Icon: MenuBookIcon },
+    { href: "/mistakes", label: "Mistake Bank", Icon: ErrorOutlineIcon },
+    { href: "/typing", label: "Typing Test", Icon: KeyboardIcon },
   ];
 
   const adminItems =
     user?.role === "admin"
       ? [
-          { href: "/admin", label: "Question Studio", icon: ShieldCheck },
-          { href: "/admin/import", label: "Bulk Import", icon: Upload },
+          { href: "/admin", label: "Question Studio", Icon: AdminPanelIcon },
+          { href: "/admin/import", label: "Bulk Import", Icon: UploadFileIcon },
         ]
       : [];
 
@@ -90,64 +90,57 @@ export function AppShell({ children, user: initialUser }: AppShellProps) {
     <div className="min-h-screen flex flex-col lg:flex-row bg-[var(--bg-page)] text-[var(--text-main)]">
       {/* Desktop Sidebar */}
       <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 border-r border-[var(--border-subtle)] bg-[var(--bg-card)]">
-        <div className="px-5 py-5 border-b border-[var(--border-subtle)] flex items-center gap-3">
-          <div className="h-9 w-9 rounded-xl bg-emerald-700 text-white flex items-center justify-center shadow-sm">
-            <GraduationCap className="h-5 w-5" />
+        <div className="px-5 py-4 border-b border-[var(--border-subtle)] flex items-center gap-3">
+          <div className="h-9 w-9 rounded-lg bg-blue-600 text-white flex items-center justify-center">
+            <SchoolIcon fontSize="small" />
           </div>
           <div>
-            <div className="font-bold text-sm tracking-tight leading-tight">
-              Test Myself Govt
-            </div>
-            <div className="text-[11px] text-[var(--text-muted)]">
-              IT &amp; Grade 9–11 Prep
-            </div>
+            <div className="font-bold text-sm leading-tight">Test Myself Govt</div>
+            <div className="text-xs text-[var(--text-muted)]">IT &amp; Grade 9–11 Prep</div>
           </div>
         </div>
 
         <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
-          <div className="px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+          <div className="px-3 pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
             Study &amp; Exams
           </div>
-          {navItems.map((item) => {
-            const Icon = item.icon;
-            const active =
-              pathname === item.href || pathname.startsWith(`${item.href}/`);
+          {navItems.map(({ href, label, Icon }) => {
+            const active = pathname === href || pathname.startsWith(`${href}/`);
             return (
               <Link
-                key={item.href}
-                href={item.href}
+                key={href}
+                href={href}
                 className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
                   active
-                    ? "bg-emerald-700 text-white shadow-xs"
+                    ? "bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 font-semibold"
                     : "text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-main)]"
                 }`}
               >
-                <Icon className="h-4 w-4 shrink-0" />
-                <span>{item.label}</span>
+                <Icon fontSize="small" />
+                <span>{label}</span>
               </Link>
             );
           })}
 
           {adminItems.length > 0 && (
             <>
-              <div className="pt-4 px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+              <div className="pt-5 px-3 pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
                 Content Admin
               </div>
-              {adminItems.map((item) => {
-                const Icon = item.icon;
-                const active = pathname === item.href;
+              {adminItems.map(({ href, label, Icon }) => {
+                const active = pathname === href;
                 return (
                   <Link
-                    key={item.href}
-                    href={item.href}
+                    key={href}
+                    href={href}
                     className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
                       active
-                        ? "bg-emerald-700 text-white shadow-xs"
+                        ? "bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 font-semibold"
                         : "text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-main)]"
                     }`}
                   >
-                    <Icon className="h-4 w-4 shrink-0" />
-                    <span>{item.label}</span>
+                    <Icon fontSize="small" />
+                    <span>{label}</span>
                   </Link>
                 );
               })}
@@ -157,13 +150,10 @@ export function AppShell({ children, user: initialUser }: AppShellProps) {
 
         <div className="p-4 border-t border-[var(--border-subtle)] space-y-3">
           {user && (
-            <div className="px-2">
+            <div className="px-1">
               <div className="text-sm font-semibold truncate">{user.name}</div>
               <div className="text-xs text-[var(--text-muted)] font-mono-code">
-                {user.mobileLocal} •{" "}
-                <span className="capitalize text-emerald-700 dark:text-emerald-400">
-                  {user.role}
-                </span>
+                {user.mobileLocal} • <span className="capitalize">{user.role}</span>
               </div>
             </div>
           )}
@@ -171,35 +161,35 @@ export function AppShell({ children, user: initialUser }: AppShellProps) {
             <button
               type="button"
               onClick={toggleTheme}
-              className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg border border-[var(--border-subtle)] text-xs font-medium hover:bg-[var(--bg-subtle)] transition-colors cursor-pointer"
+              className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-xs font-medium hover:bg-[var(--bg-subtle)] transition-colors cursor-pointer"
             >
               {theme === "dark" ? (
                 <>
-                  <Sun className="h-3.5 w-3.5" /> Light
+                  <LightModeIcon sx={{ fontSize: 16 }} /> Light Mode
                 </>
               ) : (
                 <>
-                  <Moon className="h-3.5 w-3.5" /> Dark
+                  <DarkModeIcon sx={{ fontSize: 16 }} /> Dark Mode
                 </>
               )}
             </button>
             <button
               type="button"
               onClick={handleLogout}
-              className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg border border-[var(--border-subtle)] text-xs font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors cursor-pointer"
+              className="flex items-center justify-center px-2.5 py-2 rounded-lg border border-[var(--border-subtle)] text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors cursor-pointer"
               title="Logout"
             >
-              <LogOut className="h-3.5 w-3.5" />
+              <LogoutIcon sx={{ fontSize: 16 }} />
             </button>
           </div>
         </div>
       </aside>
 
       {/* Mobile Top Bar */}
-      <header className="lg:hidden sticky top-0 z-30 border-b border-[var(--border-subtle)] bg-[var(--bg-card)]/95 backdrop-blur px-4 py-3 flex items-center justify-between">
+      <header className="lg:hidden sticky top-0 z-30 border-b border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 py-3 flex items-center justify-between">
         <Link href="/dashboard" className="flex items-center gap-2.5">
-          <div className="h-8 w-8 rounded-lg bg-emerald-700 text-white flex items-center justify-center">
-            <GraduationCap className="h-4 w-4" />
+          <div className="h-8 w-8 rounded-lg bg-blue-600 text-white flex items-center justify-center">
+            <SchoolIcon sx={{ fontSize: 18 }} />
           </div>
           <span className="font-bold text-sm">Test Myself Govt</span>
         </Link>
@@ -210,7 +200,11 @@ export function AppShell({ children, user: initialUser }: AppShellProps) {
             className="p-2 rounded-lg border border-[var(--border-subtle)]"
             aria-label="Toggle theme"
           >
-            {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            {theme === "dark" ? (
+              <LightModeIcon sx={{ fontSize: 18 }} />
+            ) : (
+              <DarkModeIcon sx={{ fontSize: 18 }} />
+            )}
           </button>
           <button
             type="button"
@@ -218,7 +212,11 @@ export function AppShell({ children, user: initialUser }: AppShellProps) {
             className="p-2 rounded-lg border border-[var(--border-subtle)]"
             aria-label="Toggle navigation"
           >
-            {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            {mobileMenuOpen ? (
+              <CloseIcon sx={{ fontSize: 18 }} />
+            ) : (
+              <MenuIcon sx={{ fontSize: 18 }} />
+            )}
           </button>
         </div>
       </header>
@@ -226,31 +224,30 @@ export function AppShell({ children, user: initialUser }: AppShellProps) {
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
         <div className="lg:hidden border-b border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 py-3 space-y-1">
-          {[...navItems, ...adminItems].map((item) => {
-            const Icon = item.icon;
-            const active = pathname === item.href;
+          {[...navItems, ...adminItems].map(({ href, label, Icon }) => {
+            const active = pathname === href;
             return (
               <Link
-                key={item.href}
-                href={item.href}
+                key={href}
+                href={href}
                 onClick={() => setMobileMenuOpen(false)}
                 className={`flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium ${
                   active
-                    ? "bg-emerald-700 text-white"
+                    ? "bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 font-semibold"
                     : "text-[var(--text-muted)] hover:bg-[var(--bg-subtle)]"
                 }`}
               >
-                <Icon className="h-4 w-4" />
-                {item.label}
+                <Icon fontSize="small" />
+                {label}
               </Link>
             );
           })}
           <button
             type="button"
             onClick={handleLogout}
-            className="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-rose-600"
+            className="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-red-600"
           >
-            <LogOut className="h-4 w-4" />
+            <LogoutIcon fontSize="small" />
             Logout
           </button>
         </div>
@@ -258,7 +255,7 @@ export function AppShell({ children, user: initialUser }: AppShellProps) {
 
       {/* Main Content Area */}
       <main className="flex-1 lg:pl-64 min-w-0">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6">{children}</div>
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-7">{children}</div>
       </main>
     </div>
   );

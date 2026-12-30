@@ -2,8 +2,14 @@
 
 import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { CheckCircle2, Loader2, Plus, Trash2, Upload } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
+import {
+  AddIcon,
+  CheckCircleIcon,
+  DeleteIcon,
+  SyncIcon,
+  UploadFileIcon,
+} from "@/components/Icons";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import {
   EXAM_PATTERNS,
@@ -35,7 +41,6 @@ export default function AdminStudioPage() {
   const [msg, setMsg] = useState("");
   const [error, setError] = useState("");
 
-  // New question form
   const [stemMd, setStemMd] = useState("");
   const [code, setCode] = useState("");
   const [optA, setOptA] = useState("");
@@ -136,7 +141,7 @@ export default function AdminStudioPage() {
         setError(json.error || "Could not create question");
         return;
       }
-      setMsg("Question added to MongoDB!");
+      setMsg("Question saved to MongoDB!");
       setStemMd("");
       setCode("");
       setOptA("");
@@ -170,35 +175,34 @@ export default function AdminStudioPage() {
       <div className="space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight">Admin Question Studio</h1>
+            <h1 className="text-2xl font-bold tracking-tight">Question Studio</h1>
             <p className="text-sm text-[var(--text-muted)]">
-              Add individual Bangla/English/KaTeX/Table questions or review imported book scans.
+              Add Bangla/English/KaTeX questions or verify imported book scans.
             </p>
           </div>
           <Link
             href="/admin/import"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-700 text-white text-xs font-semibold hover:bg-emerald-800 self-start"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 self-start"
           >
-            <Upload className="h-4 w-4" /> Bulk JSON Importer
+            <UploadFileIcon sx={{ fontSize: 16 }} /> Bulk JSON Importer
           </Link>
         </div>
 
-        {/* Create Question Form */}
         <form
           onSubmit={handleCreate}
-          className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 space-y-4"
+          className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 space-y-4"
         >
-          <div className="font-bold text-sm flex items-center gap-2">
-            <Plus className="h-4 w-4 text-emerald-700" /> Add New Question
+          <div className="font-bold text-sm flex items-center gap-1.5">
+            <AddIcon sx={{ fontSize: 18 }} className="text-blue-600" /> Add New Question
           </div>
 
           {error && (
-            <div className="rounded-lg bg-rose-50 dark:bg-rose-950/40 border border-rose-200 px-3 py-2 text-xs text-rose-700 dark:text-rose-300">
+            <div className="rounded-lg bg-red-50 dark:bg-red-950/40 border border-red-200 px-3 py-2 text-xs text-red-700 dark:text-red-300">
               {error}
             </div>
           )}
           {msg && (
-            <div className="rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 px-3 py-2 text-xs text-emerald-700 dark:text-emerald-300">
+            <div className="rounded-lg bg-green-50 dark:bg-green-950/40 border border-green-200 px-3 py-2 text-xs text-green-700 dark:text-green-300">
               {msg}
             </div>
           )}
@@ -207,7 +211,7 @@ export default function AdminStudioPage() {
             <select
               value={subjectSlug}
               onChange={(e) => setSubjectSlug(e.target.value)}
-              className="px-3 py-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] text-xs"
+              className="px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-xs"
             >
               {subjects.map((s) => (
                 <option key={s.slug} value={s.slug}>
@@ -219,7 +223,7 @@ export default function AdminStudioPage() {
             <select
               value={language}
               onChange={(e) => setLanguage(e.target.value as "bn" | "en" | "mixed")}
-              className="px-3 py-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] text-xs"
+              className="px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-xs"
             >
               <option value="mixed">Mixed (Bangla + English)</option>
               <option value="en">English</option>
@@ -229,7 +233,7 @@ export default function AdminStudioPage() {
             <select
               value={sourceCategory}
               onChange={(e) => setSourceCategory(e.target.value)}
-              className="px-3 py-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] text-xs"
+              className="px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-xs"
             >
               {SOURCE_CATEGORIES.map((s) => (
                 <option key={s.value} value={s.value}>
@@ -241,7 +245,7 @@ export default function AdminStudioPage() {
             <select
               value={examPattern}
               onChange={(e) => setExamPattern(e.target.value)}
-              className="px-3 py-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] text-xs"
+              className="px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-xs"
             >
               <option value="none">No Specific Pattern</option>
               {EXAM_PATTERNS.map((p) => (
@@ -258,15 +262,15 @@ export default function AdminStudioPage() {
             value={stemMd}
             onChange={(e) => setStemMd(e.target.value)}
             placeholder="Question text (supports Markdown & KaTeX math like $2^{30}$)"
-            className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] text-sm font-bangla"
+            className="w-full px-3.5 py-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-sm font-bangla"
           />
 
           <textarea
             rows={2}
             value={code}
             onChange={(e) => setCode(e.target.value)}
-            placeholder="Optional code snippet (C / Java / SQL / Linux command)"
-            className="w-full px-3.5 py-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] text-xs font-mono-code"
+            placeholder="Optional code snippet (C / Java / SQL / Linux)"
+            className="w-full px-3.5 py-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-xs font-mono-code"
           />
 
           <div className="grid sm:grid-cols-2 gap-3">
@@ -275,38 +279,36 @@ export default function AdminStudioPage() {
               value={optA}
               onChange={(e) => setOptA(e.target.value)}
               placeholder="Option A"
-              className="px-3 py-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] text-sm"
+              className="px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-sm"
             />
             <input
               required
               value={optB}
               onChange={(e) => setOptB(e.target.value)}
               placeholder="Option B"
-              className="px-3 py-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] text-sm"
+              className="px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-sm"
             />
             <input
               required
               value={optC}
               onChange={(e) => setOptC(e.target.value)}
               placeholder="Option C"
-              className="px-3 py-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] text-sm"
+              className="px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-sm"
             />
             <input
               required
               value={optD}
               onChange={(e) => setOptD(e.target.value)}
               placeholder="Option D"
-              className="px-3 py-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] text-sm"
+              className="px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-sm"
             />
           </div>
 
           <div className="grid sm:grid-cols-4 gap-3">
             <select
               value={correctKey}
-              onChange={(e) =>
-                setCorrectKey(e.target.value as "A" | "B" | "C" | "D")
-              }
-              className="px-3 py-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] text-xs font-bold"
+              onChange={(e) => setCorrectKey(e.target.value as "A" | "B" | "C" | "D")}
+              className="px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-xs font-bold"
             >
               <option value="A">Correct Answer: A</option>
               <option value="B">Correct Answer: B</option>
@@ -317,20 +319,20 @@ export default function AdminStudioPage() {
               value={examTagRaw}
               onChange={(e) => setExamTagRaw(e.target.value)}
               placeholder="Exam Tag (e.g. BPSC AP 2024)"
-              className="px-3 py-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] text-xs"
+              className="px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-xs"
             />
             <input
               value={bookTitle}
               onChange={(e) => setBookTitle(e.target.value)}
               placeholder="Book Title"
-              className="px-3 py-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] text-xs"
+              className="px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-xs"
             />
             <input
               type="number"
               value={bookPage}
               onChange={(e) => setBookPage(e.target.value)}
               placeholder="Book Page #"
-              className="px-3 py-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] text-xs font-mono-code"
+              className="px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-xs font-mono-code"
             />
           </div>
 
@@ -338,15 +340,14 @@ export default function AdminStudioPage() {
             rows={3}
             value={explanationMd}
             onChange={(e) => setExplanationMd(e.target.value)}
-            placeholder="Explanation / Note (supports GFM Markdown tables, bullet lists, Bangla & KaTeX math)"
-            className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] text-sm font-bangla"
+            placeholder="Explanation / Note (supports Markdown tables, lists, Bangla & KaTeX)"
+            className="w-full px-3.5 py-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-sm font-bangla"
           />
 
-          {/* Live Preview */}
           {(stemMd || explanationMd) && (
-            <div className="rounded-xl border border-dashed border-[var(--border-subtle)] bg-[var(--bg-subtle)]/50 p-4 text-sm space-y-2">
+            <div className="rounded-lg border border-dashed border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-4 text-sm space-y-2">
               <div className="text-[11px] font-bold uppercase text-[var(--text-muted)]">
-                Live Markdown + KaTeX Preview
+                Live Preview
               </div>
               {stemMd && <MarkdownRenderer content={stemMd} />}
               {explanationMd && (
@@ -366,7 +367,7 @@ export default function AdminStudioPage() {
                   onClick={() => toggleTrack(t.slug)}
                   className={`px-2.5 py-1 rounded-lg text-xs border cursor-pointer ${
                     tracks.includes(t.slug)
-                      ? "bg-emerald-700 text-white border-emerald-700"
+                      ? "bg-blue-600 text-white border-blue-600 font-semibold"
                       : "border-[var(--border-subtle)]"
                   }`}
                 >
@@ -377,16 +378,15 @@ export default function AdminStudioPage() {
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-emerald-700 text-white text-xs font-semibold hover:bg-emerald-800 disabled:opacity-60 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-5 py-2 rounded-lg bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 disabled:opacity-60 cursor-pointer"
             >
-              {saving && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
+              {saving && <SyncIcon sx={{ fontSize: 15 }} className="animate-spin" />}
               Save Question
             </button>
           </div>
         </form>
 
-        {/* Recent / Needs Review List */}
-        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 space-y-4">
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="font-bold text-sm">Question Management Queue</h2>
             <div className="flex gap-1.5">
@@ -395,7 +395,7 @@ export default function AdminStudioPage() {
                 onClick={() => setReviewFilter("all")}
                 className={`px-3 py-1 rounded-lg text-xs border cursor-pointer ${
                   reviewFilter === "all"
-                    ? "bg-emerald-700 text-white border-emerald-700"
+                    ? "bg-blue-600 text-white border-blue-600"
                     : "border-[var(--border-subtle)]"
                 }`}
               >
@@ -436,7 +436,7 @@ export default function AdminStudioPage() {
                         className={
                           q.reviewStatus === "needs_review"
                             ? "text-amber-600 font-semibold"
-                            : "text-emerald-700 dark:text-emerald-400"
+                            : "text-green-700 dark:text-green-400"
                         }
                       >
                         {q.reviewStatus}
@@ -448,19 +448,19 @@ export default function AdminStudioPage() {
                       <button
                         type="button"
                         onClick={() => verifyQuestion(q.id)}
-                        className="p-1.5 rounded-lg border border-emerald-500 text-emerald-700 hover:bg-emerald-50 cursor-pointer"
+                        className="p-1.5 rounded-lg border border-green-500 text-green-700 hover:bg-green-50 cursor-pointer"
                         title="Mark Verified"
                       >
-                        <CheckCircle2 className="h-4 w-4" />
+                        <CheckCircleIcon sx={{ fontSize: 18 }} />
                       </button>
                     )}
                     <button
                       type="button"
                       onClick={() => deleteQuestion(q.id)}
-                      className="p-1.5 rounded-lg border border-[var(--border-subtle)] text-rose-600 hover:bg-rose-50 cursor-pointer"
+                      className="p-1.5 rounded-lg border border-[var(--border-subtle)] text-red-600 hover:bg-red-50 cursor-pointer"
                       title="Delete Question"
                     >
-                      <Trash2 className="h-4 w-4" />
+                      <DeleteIcon sx={{ fontSize: 18 }} />
                     </button>
                   </div>
                 </div>

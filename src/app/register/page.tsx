@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Check, GraduationCap, Loader2 } from "lucide-react";
+import { CheckIcon, SchoolIcon, SyncIcon } from "@/components/Icons";
 import { EXAM_TRACKS, type TrackSlug } from "@/lib/tracks";
 
 export default function RegisterPage() {
@@ -62,13 +62,13 @@ export default function RegisterPage() {
 
   return (
     <div className="min-h-screen flex items-center justify-center px-4 py-10 bg-[var(--bg-page)]">
-      <div className="w-full max-w-lg rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-8 shadow-sm">
+      <div className="w-full max-w-lg rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-8">
         <div className="flex items-center gap-3 mb-6">
-          <div className="h-10 w-10 rounded-xl bg-emerald-700 text-white flex items-center justify-center">
-            <GraduationCap className="h-5 w-5" />
+          <div className="h-10 w-10 rounded-lg bg-blue-600 text-white flex items-center justify-center">
+            <SchoolIcon fontSize="small" />
           </div>
           <div>
-            <h1 className="text-xl font-bold leading-tight">Create Your Account</h1>
+            <h1 className="text-xl font-bold leading-tight">Create Account</h1>
             <p className="text-xs text-[var(--text-muted)]">
               Register with your Bangladeshi mobile number &amp; password
             </p>
@@ -76,7 +76,7 @@ export default function RegisterPage() {
         </div>
 
         {error && (
-          <div className="mb-4 rounded-lg border border-rose-200 dark:border-rose-900 bg-rose-50 dark:bg-rose-950/40 px-3.5 py-2.5 text-xs text-rose-700 dark:text-rose-300">
+          <div className="mb-4 rounded-lg border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950/40 px-3.5 py-2.5 text-xs text-red-700 dark:text-red-300">
             {error}
           </div>
         )}
@@ -91,7 +91,7 @@ export default function RegisterPage() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g., Sazedur Rahman"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"
+              className="w-full px-3.5 py-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-sm focus:outline-none focus:ring-2 focus:ring-blue-600"
             />
           </div>
 
@@ -106,7 +106,7 @@ export default function RegisterPage() {
                 value={mobile}
                 onChange={(e) => setMobile(e.target.value)}
                 placeholder="017XXXXXXXX"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] text-sm font-mono-code focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-sm font-mono-code focus:outline-none focus:ring-2 focus:ring-blue-600"
               />
             </div>
 
@@ -122,7 +122,7 @@ export default function RegisterPage() {
                 value={recoveryPin}
                 onChange={(e) => setRecoveryPin(e.target.value.replace(/\D/g, ""))}
                 placeholder="e.g., 246810"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] text-sm font-mono-code focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-sm font-mono-code focus:outline-none focus:ring-2 focus:ring-blue-600"
               />
             </div>
           </div>
@@ -136,13 +136,13 @@ export default function RegisterPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="At least 8 characters"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"
+              className="w-full px-3.5 py-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-sm focus:outline-none focus:ring-2 focus:ring-blue-600"
             />
           </div>
 
           <div>
             <label className="block text-xs font-semibold mb-2">
-              Target Job Tracks (select one or more)
+              Target Job Tracks
             </label>
             <div className="space-y-2">
               {EXAM_TRACKS.map((track) => {
@@ -152,9 +152,9 @@ export default function RegisterPage() {
                     key={track.slug}
                     type="button"
                     onClick={() => toggleTrack(track.slug)}
-                    className={`w-full text-left p-3 rounded-xl border transition-colors flex items-start justify-between gap-3 cursor-pointer ${
+                    className={`w-full text-left p-3 rounded-lg border transition-colors flex items-start justify-between gap-3 cursor-pointer ${
                       selected
-                        ? "border-emerald-600 bg-emerald-50/70 dark:bg-emerald-950/40"
+                        ? "border-blue-600 bg-blue-50 dark:bg-blue-950/40"
                         : "border-[var(--border-subtle)] bg-[var(--bg-page)] hover:bg-[var(--bg-subtle)]"
                     }`}
                   >
@@ -170,13 +170,13 @@ export default function RegisterPage() {
                       </div>
                     </div>
                     <div
-                      className={`h-5 w-5 rounded-md flex items-center justify-center shrink-0 mt-0.5 ${
+                      className={`h-5 w-5 rounded flex items-center justify-center shrink-0 mt-0.5 ${
                         selected
-                          ? "bg-emerald-700 text-white"
-                          : "border border-[var(--border-subtle)]"
+                          ? "bg-blue-600 text-white"
+                          : "border border-[var(--border-subtle)] bg-[var(--bg-card)]"
                       }`}
                     >
-                      {selected && <Check className="h-3.5 w-3.5" />}
+                      {selected && <CheckIcon sx={{ fontSize: 14 }} />}
                     </div>
                   </button>
                 );
@@ -187,17 +187,17 @@ export default function RegisterPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-2.5 rounded-xl bg-emerald-700 text-white text-sm font-semibold hover:bg-emerald-800 disabled:opacity-60 transition-colors flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full py-2.5 rounded-lg bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 disabled:opacity-60 transition-colors flex items-center justify-center gap-2 cursor-pointer"
           >
-            {loading && <Loader2 className="h-4 w-4 animate-spin" />}
-            Create Account &amp; Start
+            {loading && <SyncIcon sx={{ fontSize: 16 }} className="animate-spin" />}
+            Create Account
           </button>
 
           <p className="text-center text-xs text-[var(--text-muted)] pt-1">
             Already registered?{" "}
             <Link
               href="/login"
-              className="font-semibold text-emerald-700 dark:text-emerald-400 hover:underline"
+              className="font-semibold text-blue-600 dark:text-blue-400 hover:underline"
             >
               Sign in here
             </Link>

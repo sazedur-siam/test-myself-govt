@@ -1,14 +1,15 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
-import {
-  Bookmark,
-  Eye,
-  EyeOff,
-  Loader2,
-  Search,
-} from "lucide-react";
 import { AppShell } from "@/components/AppShell";
+import {
+  BookmarkBorderIcon,
+  BookmarkFilledIcon,
+  SearchIcon,
+  SyncIcon,
+  VisibilityIcon,
+  VisibilityOffIcon,
+} from "@/components/Icons";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import { EXAM_PATTERNS, EXAM_TRACKS, SOURCE_CATEGORIES } from "@/lib/tracks";
 
@@ -103,14 +104,15 @@ export default function QuestionBankPage() {
         <div>
           <h1 className="text-2xl font-bold tracking-tight">Question Bank</h1>
           <p className="text-sm text-[var(--text-muted)]">
-            Search &amp; study {total} bilingual MCQs with book citations, exam tags, and detailed explanations.
+            Browse &amp; study {total} bilingual MCQs with book references, exam tags, and explanations.
           </p>
         </div>
 
-        {/* Filter Bar */}
-        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-4 grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-4 grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
           <div className="relative lg:col-span-2">
-            <Search className="h-4 w-4 text-[var(--text-muted)] absolute left-3 top-2.5" />
+            <span className="text-[var(--text-muted)] absolute left-3 top-2">
+              <SearchIcon sx={{ fontSize: 18 }} />
+            </span>
             <input
               type="text"
               value={search}
@@ -118,8 +120,8 @@ export default function QuestionBankPage() {
                 setPage(1);
                 setSearch(e.target.value);
               }}
-              placeholder="Search Bangla/English text or exam tag (e.g. BPSC, SQL)..."
-              className="w-full pl-9 pr-3 py-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] text-xs"
+              placeholder="Search Bangla/English text or exam tag..."
+              className="w-full pl-9 pr-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-xs"
             />
           </div>
 
@@ -129,7 +131,7 @@ export default function QuestionBankPage() {
               setPage(1);
               setSubject(e.target.value);
             }}
-            className="px-3 py-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] text-xs"
+            className="px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-xs"
           >
             <option value="all">All Subjects</option>
             {subjects
@@ -147,7 +149,7 @@ export default function QuestionBankPage() {
               setPage(1);
               setTrack(e.target.value);
             }}
-            className="px-3 py-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] text-xs"
+            className="px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-xs"
           >
             <option value="all">All Tracks</option>
             {EXAM_TRACKS.map((t) => (
@@ -163,7 +165,7 @@ export default function QuestionBankPage() {
               setPage(1);
               setExamPattern(e.target.value);
             }}
-            className="px-3 py-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] text-xs"
+            className="px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-xs"
           >
             <option value="all">All Patterns</option>
             {EXAM_PATTERNS.map((p) => (
@@ -174,7 +176,6 @@ export default function QuestionBankPage() {
           </select>
         </div>
 
-        {/* Source category quick chips */}
         <div className="flex flex-wrap gap-1.5">
           <button
             type="button"
@@ -184,7 +185,7 @@ export default function QuestionBankPage() {
             }}
             className={`px-2.5 py-1 rounded-lg text-xs border cursor-pointer ${
               sourceCategory === "all"
-                ? "bg-emerald-700 text-white border-emerald-700"
+                ? "bg-blue-600 text-white border-blue-600 font-semibold"
                 : "border-[var(--border-subtle)] bg-[var(--bg-card)]"
             }`}
           >
@@ -200,7 +201,7 @@ export default function QuestionBankPage() {
               }}
               className={`px-2.5 py-1 rounded-lg text-xs border cursor-pointer ${
                 sourceCategory === sc.value
-                  ? "bg-emerald-700 text-white border-emerald-700"
+                  ? "bg-blue-600 text-white border-blue-600 font-semibold"
                   : "border-[var(--border-subtle)] bg-[var(--bg-card)]"
               }`}
             >
@@ -210,11 +211,11 @@ export default function QuestionBankPage() {
         </div>
 
         {loading ? (
-          <div className="flex items-center justify-center py-16 gap-2 text-[var(--text-muted)]">
-            <Loader2 className="h-5 w-5 animate-spin" /> Loading questions...
+          <div className="flex items-center justify-center py-16 gap-2 text-sm text-[var(--text-muted)]">
+            <SyncIcon fontSize="small" className="animate-spin" /> Loading questions...
           </div>
         ) : questions.length === 0 ? (
-          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-10 text-center text-sm text-[var(--text-muted)]">
+          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-10 text-center text-sm text-[var(--text-muted)]">
             No questions match your filters.
           </div>
         ) : (
@@ -224,10 +225,10 @@ export default function QuestionBankPage() {
               return (
                 <div
                   key={q.id}
-                  className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 space-y-3.5"
+                  className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 space-y-3.5"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+                    <div className="flex flex-wrap items-center gap-1.5 text-xs">
                       <span className="font-mono-code font-bold px-2 py-0.5 rounded bg-[var(--bg-subtle)]">
                         #{(page - 1) * 20 + i + 1}
                       </span>
@@ -237,7 +238,7 @@ export default function QuestionBankPage() {
                       {q.examTags?.map((t) => (
                         <span
                           key={t.raw}
-                          className="px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 font-medium"
+                          className="px-2 py-0.5 rounded bg-[var(--bg-subtle)] text-[var(--text-muted)] font-medium"
                         >
                           [{t.raw}]
                         </span>
@@ -255,7 +256,11 @@ export default function QuestionBankPage() {
                         onClick={() => toggleReveal(q.id)}
                         className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-[var(--border-subtle)] text-xs font-medium hover:bg-[var(--bg-subtle)] cursor-pointer"
                       >
-                        {shown ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
+                        {shown ? (
+                          <VisibilityOffIcon sx={{ fontSize: 15 }} />
+                        ) : (
+                          <VisibilityIcon sx={{ fontSize: 15 }} />
+                        )}
                         {shown ? "Hide Answer" : "Show Answer"}
                       </button>
                       <button
@@ -263,35 +268,39 @@ export default function QuestionBankPage() {
                         onClick={() => toggleBookmark(q.id)}
                         className={`p-1.5 rounded-lg border cursor-pointer ${
                           bookmarkedIds[q.id]
-                            ? "border-emerald-600 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700"
+                            ? "border-blue-600 bg-blue-50 dark:bg-blue-950/40 text-blue-600"
                             : "border-[var(--border-subtle)]"
                         }`}
                         title="Bookmark"
                       >
-                        <Bookmark className="h-3.5 w-3.5" />
+                        {bookmarkedIds[q.id] ? (
+                          <BookmarkFilledIcon sx={{ fontSize: 16 }} />
+                        ) : (
+                          <BookmarkBorderIcon sx={{ fontSize: 16 }} />
+                        )}
                       </button>
                     </div>
                   </div>
 
-                  <div className="font-semibold text-base">
+                  <div className="font-semibold text-base leading-relaxed">
                     <MarkdownRenderer content={q.stem.markdown} />
                   </div>
 
                   {q.stem.code && (
-                    <pre className="p-3.5 rounded-xl bg-slate-950 text-slate-100 text-xs font-mono-code overflow-x-auto">
+                    <pre className="p-3.5 rounded-lg bg-slate-900 text-slate-100 text-xs font-mono-code overflow-x-auto">
                       <code>{q.stem.code}</code>
                     </pre>
                   )}
 
-                  <div className="grid sm:grid-cols-2 gap-2">
+                  <div className="grid sm:grid-cols-2 gap-2.5">
                     {q.options.map((o) => {
                       const highlight = shown && o.key === q.correctKey;
                       return (
                         <div
                           key={o.key}
-                          className={`px-3 py-2 rounded-xl border text-sm flex items-start gap-2 ${
+                          className={`px-3.5 py-2.5 rounded-lg border text-sm flex items-start gap-2 ${
                             highlight
-                              ? "border-emerald-600 bg-emerald-50 dark:bg-emerald-950/40 font-semibold"
+                              ? "border-green-600 bg-green-50 dark:bg-green-950/40 font-semibold"
                               : "border-[var(--border-subtle)] bg-[var(--bg-page)]"
                           }`}
                         >
@@ -305,8 +314,8 @@ export default function QuestionBankPage() {
                   </div>
 
                   {shown && q.explanation?.markdown && (
-                    <div className="rounded-xl bg-[var(--bg-subtle)] p-4 text-sm">
-                      <div className="text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-1">
+                    <div className="rounded-lg bg-[var(--bg-subtle)] p-4 text-sm">
+                      <div className="text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400 mb-1">
                         Answer: {q.correctKey} • Note / ব্যাখ্যা
                       </div>
                       <MarkdownRenderer content={q.explanation.markdown} />
@@ -318,7 +327,6 @@ export default function QuestionBankPage() {
           </div>
         )}
 
-        {/* Pagination */}
         {totalPages > 1 && (
           <div className="flex items-center justify-center gap-3 pt-2">
             <button

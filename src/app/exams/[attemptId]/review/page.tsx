@@ -3,16 +3,17 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import {
-  ArrowLeft,
-  Bookmark,
-  CheckCircle2,
-  Loader2,
-  MinusCircle,
-  Save,
-  XCircle,
-} from "lucide-react";
 import { AppShell } from "@/components/AppShell";
+import {
+  ArrowBackIcon,
+  BookmarkBorderIcon,
+  BookmarkFilledIcon,
+  CancelIcon,
+  CheckCircleIcon,
+  RemoveCircleIcon,
+  SaveIcon,
+  SyncIcon,
+} from "@/components/Icons";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import type { AttemptScoreSummary } from "@/lib/scoring";
 
@@ -105,8 +106,8 @@ export default function ExamReviewPage() {
   return (
     <AppShell>
       {loading || !summary ? (
-        <div className="flex items-center justify-center py-20 text-[var(--text-muted)] gap-2">
-          <Loader2 className="h-5 w-5 animate-spin" /> Loading scorecard...
+        <div className="flex items-center justify-center py-20 text-[var(--text-muted)] gap-2 text-sm">
+          <SyncIcon fontSize="small" className="animate-spin" /> Loading scorecard...
         </div>
       ) : (
         <div className="space-y-6">
@@ -115,26 +116,25 @@ export default function ExamReviewPage() {
               href="/exams"
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)]"
             >
-              <ArrowLeft className="h-3.5 w-3.5" /> Back to Model Tests
+              <ArrowBackIcon sx={{ fontSize: 16 }} /> Back to Model Tests
             </Link>
             <Link
               href="/mistakes"
-              className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline"
+              className="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline"
             >
-              View Updated Mistake Bank →
+              View Mistake Bank →
             </Link>
           </div>
 
-          {/* Scorecard Banner */}
-          <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6">
+          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
               <div>
                 <div className="flex items-center gap-2">
                   <span
-                    className={`px-2.5 py-0.5 rounded-md text-xs font-bold ${
+                    className={`px-2.5 py-0.5 rounded text-xs font-bold ${
                       summary.passed
-                        ? "bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300"
-                        : "bg-rose-100 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300"
+                        ? "bg-green-100 dark:bg-green-950/60 text-green-800 dark:text-green-300"
+                        : "bg-red-100 dark:bg-red-950/60 text-red-800 dark:text-red-300"
                     }`}
                   >
                     {summary.passed ? "PASSED" : "NEEDS MORE PRACTICE"}
@@ -147,7 +147,7 @@ export default function ExamReviewPage() {
               </div>
 
               <div className="text-left sm:text-right">
-                <div className="text-3xl font-extrabold font-mono-code text-emerald-700 dark:text-emerald-400">
+                <div className="text-3xl font-bold font-mono-code text-blue-600 dark:text-blue-400">
                   {summary.netScore} / {summary.maxScore}
                 </div>
                 <div className="text-xs text-[var(--text-muted)]">
@@ -158,23 +158,23 @@ export default function ExamReviewPage() {
             </div>
 
             <div className="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-3 pt-5 border-t border-[var(--border-subtle)]">
-              <div className="rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 p-3">
+              <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] p-3">
                 <div className="text-xs text-[var(--text-muted)]">Correct</div>
-                <div className="text-lg font-bold font-mono-code text-emerald-700 dark:text-emerald-400">
+                <div className="text-lg font-bold font-mono-code text-green-700 dark:text-green-400">
                   +{summary.correct}
                 </div>
               </div>
-              <div className="rounded-xl bg-rose-50/70 dark:bg-rose-950/30 p-3">
+              <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] p-3">
                 <div className="text-xs text-[var(--text-muted)]">Wrong</div>
-                <div className="text-lg font-bold font-mono-code text-rose-600 dark:text-rose-400">
+                <div className="text-lg font-bold font-mono-code text-red-600 dark:text-red-400">
                   {summary.wrong} (-{summary.negativePenalty})
                 </div>
               </div>
-              <div className="rounded-xl bg-[var(--bg-subtle)] p-3">
+              <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] p-3">
                 <div className="text-xs text-[var(--text-muted)]">Skipped</div>
                 <div className="text-lg font-bold font-mono-code">{summary.skipped}</div>
               </div>
-              <div className="rounded-xl bg-[var(--bg-subtle)] p-3">
+              <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] p-3">
                 <div className="text-xs text-[var(--text-muted)]">Attempted</div>
                 <div className="text-lg font-bold font-mono-code">
                   {summary.attempted}/{summary.totalQuestions}
@@ -182,11 +182,10 @@ export default function ExamReviewPage() {
               </div>
             </div>
 
-            {/* Subject Breakdown */}
             {summary.subjectBreakdown.length > 0 && (
               <div className="mt-5 pt-5 border-t border-[var(--border-subtle)]">
                 <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)] mb-3">
-                  Subject-Wise Breakdown
+                  Subject Breakdown
                 </h2>
                 <div className="overflow-x-auto">
                   <table className="w-full text-xs">
@@ -204,10 +203,10 @@ export default function ExamReviewPage() {
                       {summary.subjectBreakdown.map((sub) => (
                         <tr key={sub.subjectSlug}>
                           <td className="py-2.5 pr-4 font-medium">{sub.subjectName}</td>
-                          <td className="py-2.5 px-2 font-mono-code text-emerald-700 dark:text-emerald-400">
+                          <td className="py-2.5 px-2 font-mono-code text-green-700 dark:text-green-400">
                             {sub.correct}
                           </td>
-                          <td className="py-2.5 px-2 font-mono-code text-rose-600 dark:text-rose-400">
+                          <td className="py-2.5 px-2 font-mono-code text-red-600 dark:text-red-400">
                             {sub.wrong}
                           </td>
                           <td className="py-2.5 px-2 font-mono-code">{sub.skipped}</td>
@@ -226,7 +225,6 @@ export default function ExamReviewPage() {
             )}
           </div>
 
-          {/* Filter Pills */}
           <div className="flex flex-wrap gap-2">
             {(
               [
@@ -242,7 +240,7 @@ export default function ExamReviewPage() {
                 onClick={() => setFilter(key)}
                 className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
                   filter === key
-                    ? "bg-emerald-700 text-white border-emerald-700"
+                    ? "bg-blue-600 text-white border-blue-600"
                     : "border-[var(--border-subtle)] bg-[var(--bg-card)] hover:bg-[var(--bg-subtle)]"
                 }`}
               >
@@ -251,7 +249,6 @@ export default function ExamReviewPage() {
             ))}
           </div>
 
-          {/* Detailed Question Solutions */}
           <div className="space-y-4">
             {filteredQuestions.map((q) => {
               const isCorrect = q.selectedKey === q.correctKey;
@@ -261,7 +258,7 @@ export default function ExamReviewPage() {
               return (
                 <div
                   key={q.id}
-                  className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 space-y-4"
+                  className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 space-y-4"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-2">
@@ -270,21 +267,21 @@ export default function ExamReviewPage() {
                       </span>
                       {isSkipped ? (
                         <span className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--text-muted)]">
-                          <MinusCircle className="h-3.5 w-3.5" /> Skipped
+                          <RemoveCircleIcon sx={{ fontSize: 16 }} /> Skipped
                         </span>
                       ) : isCorrect ? (
-                        <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
-                          <CheckCircle2 className="h-3.5 w-3.5" /> Correct
+                        <span className="inline-flex items-center gap-1 text-xs font-semibold text-green-700 dark:text-green-400">
+                          <CheckCircleIcon sx={{ fontSize: 16 }} /> Correct
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 text-xs font-semibold text-rose-600 dark:text-rose-400">
-                          <XCircle className="h-3.5 w-3.5" /> Wrong (Added to Mistake Bank)
+                        <span className="inline-flex items-center gap-1 text-xs font-semibold text-red-600 dark:text-red-400">
+                          <CancelIcon sx={{ fontSize: 16 }} /> Wrong (Added to Mistake Bank)
                         </span>
                       )}
                       {q.examTags?.map((t) => (
                         <span
                           key={t.raw}
-                          className="text-[11px] px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300"
+                          className="text-xs px-2 py-0.5 rounded bg-[var(--bg-subtle)] text-[var(--text-muted)]"
                         >
                           [{t.raw}]
                         </span>
@@ -296,11 +293,15 @@ export default function ExamReviewPage() {
                       onClick={() => toggleBookmark(q.id, q.bookmarked)}
                       className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-xs cursor-pointer ${
                         q.bookmarked
-                          ? "bg-emerald-50 dark:bg-emerald-950/50 border-emerald-500 text-emerald-700 dark:text-emerald-300"
+                          ? "bg-blue-50 dark:bg-blue-950/50 border-blue-500 text-blue-600 dark:text-blue-400"
                           : "border-[var(--border-subtle)]"
                       }`}
                     >
-                      <Bookmark className="h-3.5 w-3.5" />
+                      {q.bookmarked ? (
+                        <BookmarkFilledIcon sx={{ fontSize: 15 }} />
+                      ) : (
+                        <BookmarkBorderIcon sx={{ fontSize: 15 }} />
+                      )}
                       {q.bookmarked ? "Bookmarked" : "Bookmark"}
                     </button>
                   </div>
@@ -310,7 +311,7 @@ export default function ExamReviewPage() {
                   </div>
 
                   {q.stem.code && (
-                    <pre className="p-3.5 rounded-xl bg-slate-950 text-slate-100 text-xs font-mono-code overflow-x-auto">
+                    <pre className="p-3.5 rounded-lg bg-slate-900 text-slate-100 text-xs font-mono-code overflow-x-auto">
                       <code>{q.stem.code}</code>
                     </pre>
                   )}
@@ -322,11 +323,11 @@ export default function ExamReviewPage() {
                       return (
                         <div
                           key={opt.key}
-                          className={`p-3 rounded-xl border text-sm flex items-start gap-2.5 ${
+                          className={`p-3 rounded-lg border text-sm flex items-start gap-2.5 ${
                             right
-                              ? "border-emerald-600 bg-emerald-50/80 dark:bg-emerald-950/40"
+                              ? "border-green-600 bg-green-50 dark:bg-green-950/40"
                               : pickedWrong
-                              ? "border-rose-500 bg-rose-50/80 dark:bg-rose-950/40"
+                              ? "border-red-500 bg-red-50 dark:bg-red-950/40"
                               : "border-[var(--border-subtle)] bg-[var(--bg-page)]"
                           }`}
                         >
@@ -342,15 +343,14 @@ export default function ExamReviewPage() {
                   </div>
 
                   {q.explanation?.markdown && (
-                    <div className="rounded-xl bg-[var(--bg-subtle)] p-4 text-sm">
-                      <div className="text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-1.5">
+                    <div className="rounded-lg bg-[var(--bg-subtle)] p-4 text-sm">
+                      <div className="text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400 mb-1.5">
                         Explanation / ব্যাখ্যা
                       </div>
                       <MarkdownRenderer content={q.explanation.markdown} />
                     </div>
                   )}
 
-                  {/* Personal Mnemonic Note */}
                   <div className="flex items-center gap-2 pt-1">
                     <input
                       type="text"
@@ -358,7 +358,7 @@ export default function ExamReviewPage() {
                       onChange={(e) =>
                         setNoteDrafts((prev) => ({ ...prev, [q.id]: e.target.value }))
                       }
-                      placeholder="Add a personal memory trick / note for this question..."
+                      placeholder="Add a personal memory note for this question..."
                       className="flex-1 px-3 py-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-xs"
                     />
                     <button
@@ -366,7 +366,7 @@ export default function ExamReviewPage() {
                       onClick={() => saveNote(q.id)}
                       className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-[var(--border-subtle)] hover:bg-[var(--bg-subtle)] text-xs font-medium cursor-pointer"
                     >
-                      <Save className="h-3.5 w-3.5" />
+                      <SaveIcon sx={{ fontSize: 15 }} />
                       {savedNotice === q.id ? "Saved!" : "Save Note"}
                     </button>
                   </div>

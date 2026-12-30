@@ -3,7 +3,13 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { GraduationCap, KeyRound, Loader2, Phone, Lock } from "lucide-react";
+import {
+  KeyIcon,
+  LockIcon,
+  PhoneIcon,
+  SchoolIcon,
+  SyncIcon,
+} from "@/components/Icons";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -12,7 +18,6 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  // Optional recovery PIN reset toggle
   const [showReset, setShowReset] = useState(false);
   const [recoveryPin, setRecoveryPin] = useState("");
   const [newPassword, setNewPassword] = useState("");
@@ -72,14 +77,14 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen flex items-center justify-center px-4 py-12 bg-[var(--bg-page)]">
-      <div className="w-full max-w-md rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-8 shadow-sm">
+      <div className="w-full max-w-md rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-8">
         <div className="flex items-center gap-3 mb-6">
-          <div className="h-10 w-10 rounded-xl bg-emerald-700 text-white flex items-center justify-center">
-            <GraduationCap className="h-5 w-5" />
+          <div className="h-10 w-10 rounded-lg bg-blue-600 text-white flex items-center justify-center">
+            <SchoolIcon fontSize="small" />
           </div>
           <div>
             <h1 className="text-xl font-bold leading-tight">
-              {showReset ? "Reset Password" : "Welcome Back"}
+              {showReset ? "Reset Password" : "Sign In"}
             </h1>
             <p className="text-xs text-[var(--text-muted)]">
               Test Myself Govt — Mobile Number Login
@@ -88,12 +93,12 @@ export default function LoginPage() {
         </div>
 
         {error && (
-          <div className="mb-4 rounded-lg border border-rose-200 dark:border-rose-900 bg-rose-50 dark:bg-rose-950/40 px-3.5 py-2.5 text-xs text-rose-700 dark:text-rose-300">
+          <div className="mb-4 rounded-lg border border-red-200 dark:border-red-900 bg-red-50 dark:bg-red-950/40 px-3.5 py-2.5 text-xs text-red-700 dark:text-red-300">
             {error}
           </div>
         )}
         {resetMsg && (
-          <div className="mb-4 rounded-lg border border-emerald-200 dark:border-emerald-900 bg-emerald-50 dark:bg-emerald-950/40 px-3.5 py-2.5 text-xs text-emerald-700 dark:text-emerald-300">
+          <div className="mb-4 rounded-lg border border-green-200 dark:border-green-900 bg-green-50 dark:bg-green-950/40 px-3.5 py-2.5 text-xs text-green-700 dark:text-green-300">
             {resetMsg}
           </div>
         )}
@@ -105,14 +110,16 @@ export default function LoginPage() {
                 Mobile Number (Bangladesh)
               </label>
               <div className="relative">
-                <Phone className="h-4 w-4 text-[var(--text-muted)] absolute left-3.5 top-3" />
+                <span className="text-[var(--text-muted)] absolute left-3 top-2.5">
+                  <PhoneIcon sx={{ fontSize: 18 }} />
+                </span>
                 <input
                   type="tel"
                   required
                   value={mobile}
                   onChange={(e) => setMobile(e.target.value)}
                   placeholder="017XXXXXXXX"
-                  className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] text-sm font-mono-code focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                  className="w-full pl-10 pr-3.5 py-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-sm font-mono-code focus:outline-none focus:ring-2 focus:ring-blue-600"
                 />
               </div>
             </div>
@@ -120,14 +127,16 @@ export default function LoginPage() {
             <div>
               <label className="block text-xs font-semibold mb-1.5">Password</label>
               <div className="relative">
-                <Lock className="h-4 w-4 text-[var(--text-muted)] absolute left-3.5 top-3" />
+                <span className="text-[var(--text-muted)] absolute left-3 top-2.5">
+                  <LockIcon sx={{ fontSize: 18 }} />
+                </span>
                 <input
                   type="password"
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter your password"
-                  className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                  className="w-full pl-10 pr-3.5 py-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-sm focus:outline-none focus:ring-2 focus:ring-blue-600"
                 />
               </div>
             </div>
@@ -135,9 +144,9 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-2.5 rounded-xl bg-emerald-700 text-white text-sm font-semibold hover:bg-emerald-800 disabled:opacity-60 transition-colors flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-2.5 rounded-lg bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 disabled:opacity-60 transition-colors flex items-center justify-center gap-2 cursor-pointer"
             >
-              {loading && <Loader2 className="h-4 w-4 animate-spin" />}
+              {loading && <SyncIcon sx={{ fontSize: 16 }} className="animate-spin" />}
               Sign In
             </button>
 
@@ -148,13 +157,13 @@ export default function LoginPage() {
                   setError("");
                   setShowReset(true);
                 }}
-                className="text-[var(--text-muted)] hover:text-emerald-700 dark:hover:text-emerald-400 cursor-pointer"
+                className="text-[var(--text-muted)] hover:text-blue-600 dark:hover:text-blue-400 cursor-pointer"
               >
-                Forgot password? Use Recovery PIN
+                Forgot password? Use PIN
               </button>
               <Link
                 href="/register"
-                className="font-semibold text-emerald-700 dark:text-emerald-400 hover:underline"
+                className="font-semibold text-blue-600 dark:text-blue-400 hover:underline"
               >
                 Create account
               </Link>
@@ -172,7 +181,7 @@ export default function LoginPage() {
                 value={mobile}
                 onChange={(e) => setMobile(e.target.value)}
                 placeholder="017XXXXXXXX"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] text-sm font-mono-code focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-sm font-mono-code focus:outline-none focus:ring-2 focus:ring-blue-600"
               />
             </div>
 
@@ -181,7 +190,9 @@ export default function LoginPage() {
                 6-Digit Recovery PIN
               </label>
               <div className="relative">
-                <KeyRound className="h-4 w-4 text-[var(--text-muted)] absolute left-3.5 top-3" />
+                <span className="text-[var(--text-muted)] absolute left-3 top-2.5">
+                  <KeyIcon sx={{ fontSize: 18 }} />
+                </span>
                 <input
                   type="text"
                   inputMode="numeric"
@@ -190,7 +201,7 @@ export default function LoginPage() {
                   value={recoveryPin}
                   onChange={(e) => setRecoveryPin(e.target.value.replace(/\D/g, ""))}
                   placeholder="123456"
-                  className="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] text-sm font-mono-code focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                  className="w-full pl-10 pr-3.5 py-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-sm font-mono-code focus:outline-none focus:ring-2 focus:ring-blue-600"
                 />
               </div>
             </div>
@@ -204,16 +215,16 @@ export default function LoginPage() {
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
                 placeholder="At least 8 characters"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-sm focus:outline-none focus:ring-2 focus:ring-blue-600"
               />
             </div>
 
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-2.5 rounded-xl bg-emerald-700 text-white text-sm font-semibold hover:bg-emerald-800 disabled:opacity-60 transition-colors flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-2.5 rounded-lg bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 disabled:opacity-60 transition-colors flex items-center justify-center gap-2 cursor-pointer"
             >
-              {loading && <Loader2 className="h-4 w-4 animate-spin" />}
+              {loading && <SyncIcon sx={{ fontSize: 16 }} className="animate-spin" />}
               Update Password
             </button>
 
@@ -225,7 +236,7 @@ export default function LoginPage() {
               }}
               className="w-full text-xs text-[var(--text-muted)] hover:underline cursor-pointer"
             >
-              Back to Login
+              Back to Sign In
             </button>
           </form>
         )}
