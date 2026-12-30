@@ -15,7 +15,16 @@ import {
   PlayArrowIcon,
   TrackChangesIcon,
   VerifiedUserIcon,
+  VisibilityIcon,
+  VisibilityOffIcon,
 } from "@/components/Icons";
+import { MarkdownRenderer } from "@/components/MarkdownRenderer";
+import {
+  BHTPA_WRITTEN_QUESTIONS,
+  BHTPA_WRITTEN_TIME_PLAN,
+  WRITTEN_CATEGORIES,
+  type WrittenCategory,
+} from "@/data/bhtpa-written-bank";
 
 interface ModelTestItem {
   _id: string;
@@ -107,6 +116,33 @@ export default function BhtpaSpecialPage() {
   const [startingId, setStartingId] = useState<string | null>(null);
   const [error, setError] = useState("");
   const [countdown, setCountdown] = useState("");
+  const [writtenFilter, setWrittenFilter] = useState<"All" | WrittenCategory>("All");
+  const [revealedIds, setRevealedIds] = useState<Record<string, boolean>>({});
+
+  const filteredWritten =
+    writtenFilter === "All"
+      ? BHTPA_WRITTEN_QUESTIONS
+      : BHTPA_WRITTEN_QUESTIONS.filter((q) => q.category === writtenFilter);
+
+  const toggleReveal = (id: string) => {
+    setRevealedIds((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
+  const revealAllFiltered = () => {
+    setRevealedIds((prev) => {
+      const next = { ...prev };
+      for (const q of filteredWritten) next[q.id] = true;
+      return next;
+    });
+  };
+
+  const hideAllFiltered = () => {
+    setRevealedIds((prev) => {
+      const next = { ...prev };
+      for (const q of filteredWritten) next[q.id] = false;
+      return next;
+    });
+  };
 
   useEffect(() => {
     const updateCountdown = () => {
@@ -219,6 +255,158 @@ export default function BhtpaSpecialPage() {
             {error}
           </div>
         )}
+
+        {/* 120-Minute Written + MCQ Strategy Strip */}
+        <section className="rounded-xl border border-[#B2EBF2] dark:border-cyan-900 border-t-4 border-t-[#00838F] bg-[var(--bg-card)] overflow-hidden">
+          <div className="px-6 py-4 bg-[#E0F7FA] dark:bg-cyan-950/40 border-b border-[#B2EBF2] dark:border-cyan-900 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2.5">
+              <AccessTimeIcon className="text-[#006064] dark:text-cyan-200" fontSize="small" />
+              <div>
+                <h2 className="text-base font-bold text-[#006064] dark:text-cyan-100">
+                  Written + MCQ Hybrid Exam Strategy (120 Minutes Total)
+                </h2>
+                <p className="text-xs text-[#00838F] dark:text-cyan-300">
+                  Descriptive writing, SQL, coding &amp; VLSM design alongside objective MCQs
+                </p>
+              </div>
+            </div>
+            <span className="rounded-md bg-white dark:bg-slate-900 border border-[#80DEEA] dark:border-cyan-800 px-2.5 py-1 text-[11px] font-bold font-mono-code text-[#006064] dark:text-cyan-200">
+              10:00 AM – 12:00 PM
+            </span>
+          </div>
+          <div className="p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            {BHTPA_WRITTEN_TIME_PLAN.map((slot) => (
+              <div
+                key={slot.block}
+                className="rounded-lg border border-[#B2EBF2] dark:border-cyan-900/70 bg-[var(--bg-page)] p-3.5"
+              >
+                <div className="text-[11px] font-bold font-mono-code text-[#00838F] dark:text-cyan-300">
+                  {slot.block}
+                </div>
+                <div className="mt-1 text-xs font-bold text-[#006064] dark:text-cyan-100">
+                  {slot.task}
+                </div>
+                <div className="mt-1 text-[11px] text-[var(--text-muted)] leading-snug">
+                  {slot.tip}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Written & Descriptive Practice Bank */}
+        <section className="rounded-xl border border-[#B2DFDB] dark:border-teal-800 border-t-4 border-t-[#00796B] bg-[var(--bg-card)] overflow-hidden">
+          <div className="px-6 py-4 bg-[#E0F2F1] dark:bg-teal-950/40 border-b border-[#B2DFDB] dark:border-teal-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div className="flex items-center gap-2.5">
+              <MenuBookIcon className="text-[#004D40] dark:text-teal-200" fontSize="small" />
+              <div>
+                <h2 className="text-base font-bold text-[#004D40] dark:text-teal-100">
+                  Written &amp; Descriptive Practice Bank ({BHTPA_WRITTEN_QUESTIONS.length} Model Answers)
+                </h2>
+                <p className="text-xs text-[#00695C] dark:text-teal-300">
+                  Practice SQL queries, C/Python code, VLSM subnetting, OWASP defenses, System Design &amp; Bangla/English outlines
+                </p>
+              </div>
+            </div>
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={revealAllFiltered}
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#00796B] hover:bg-[#00695C] text-white text-xs font-semibold transition-colors cursor-pointer"
+              >
+                <VisibilityIcon sx={{ fontSize: 15 }} />
+                Reveal All
+              </button>
+              <button
+                type="button"
+                onClick={hideAllFiltered}
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-[#80CBC4] bg-white dark:bg-slate-900 text-[#00695C] dark:text-teal-200 text-xs font-semibold transition-colors cursor-pointer"
+              >
+                <VisibilityOffIcon sx={{ fontSize: 15 }} />
+                Hide All
+              </button>
+            </div>
+          </div>
+
+          <div className="px-6 pt-4 pb-2 flex flex-wrap gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-page)]">
+            {WRITTEN_CATEGORIES.map((cat) => {
+              const active = writtenFilter === cat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setWrittenFilter(cat)}
+                  className={`px-3 py-1.5 rounded-md text-xs font-semibold border transition-colors cursor-pointer ${
+                    active
+                      ? "bg-[#E0F2F1] border-[#00796B] text-[#004D40] dark:bg-teal-950 dark:border-teal-600 dark:text-teal-100"
+                      : "bg-white dark:bg-slate-900 border-[var(--border-subtle)] text-[var(--text-muted)] hover:border-[#80CBC4]"
+                  }`}
+                >
+                  {cat}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="p-6 space-y-4">
+            {filteredWritten.map((item, idx) => {
+              const isOpen = Boolean(revealedIds[item.id]);
+              return (
+                <div
+                  key={item.id}
+                  className="rounded-xl border border-[#B2DFDB] dark:border-teal-900/70 bg-[var(--bg-card)] overflow-hidden"
+                >
+                  <div className="p-5 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                    <div className="space-y-2 flex-1 min-w-0">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="rounded bg-[#E0F2F1] dark:bg-teal-950 border border-[#B2DFDB] dark:border-teal-800 px-2 py-0.5 text-[11px] font-bold font-mono-code text-[#004D40] dark:text-teal-200">
+                          W{idx + 1}
+                        </span>
+                        <span className="rounded bg-[#ECEFF1] dark:bg-slate-800 border border-[#CFD8DC] dark:border-slate-700 px-2 py-0.5 text-[11px] font-semibold text-[#37474F] dark:text-slate-200">
+                          {item.category}
+                        </span>
+                        <span className="text-[11px] font-mono-code text-[var(--text-muted)]">
+                          ~{item.marksHint}
+                        </span>
+                      </div>
+                      <div className="text-sm font-medium text-[var(--text-main)] leading-relaxed">
+                        <MarkdownRenderer content={item.question} />
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => toggleReveal(item.id)}
+                      className={`shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
+                        isOpen
+                          ? "bg-[#ECEFF1] border-[#CFD8DC] text-[#263238] dark:bg-slate-800 dark:border-slate-700 dark:text-slate-100"
+                          : "bg-[#E8F5E9] border-[#A5D6A7] text-[#1B5E20] hover:bg-[#C8E6C9]/60 dark:bg-emerald-950 dark:border-emerald-800 dark:text-emerald-200"
+                      }`}
+                    >
+                      {isOpen ? (
+                        <>
+                          <VisibilityOffIcon sx={{ fontSize: 15 }} /> Hide Answer
+                        </>
+                      ) : (
+                        <>
+                          <VisibilityIcon sx={{ fontSize: 15 }} /> Model Answer
+                        </>
+                      )}
+                    </button>
+                  </div>
+
+                  {isOpen && (
+                    <div className="px-5 py-4 border-t border-[#C8E6C9] dark:border-emerald-900 bg-[#F4FBF5] dark:bg-emerald-950/20 text-sm text-[var(--text-main)] leading-relaxed">
+                      <div className="text-[11px] font-bold uppercase tracking-wider text-[#2E7D32] dark:text-emerald-300 mb-2">
+                        Exam-Ready Model Answer
+                      </div>
+                      <MarkdownRenderer content={item.modelAnswer} />
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </section>
 
         {/* Dedicated BHTPA Model Tests */}
         <section className="rounded-xl border border-[#C8E6C9] dark:border-emerald-900 border-t-4 border-t-[#2E7D32] bg-[var(--bg-card)] overflow-hidden">
