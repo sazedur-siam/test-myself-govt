@@ -10,6 +10,7 @@ import { SEED_QUESTIONS_ACRONYMS_ALL } from "./seed-questions-acronyms-book";
 import { SEED_QUESTIONS_AI_ALL } from "./seed-questions-ai-book-researched";
 import { SEED_QUESTIONS_ARCH_ALL } from "./seed-questions-arch-book-researched";
 import { SEED_QUESTIONS_BCS_PRELIM_2026 } from "./seed-questions-bcs-prelim-2026";
+import { SEED_QUESTIONS_BHTPA_AP } from "./seed-questions-bhtpa-ap";
 import { SEED_QUESTIONS_BP_BOOK } from "./seed-questions-bp-book";
 import { SEED_QUESTIONS_BPSC_49TH_SPECIAL } from "./seed-questions-bpsc-49th-special";
 import { SEED_QUESTIONS_BUET_PATTERN } from "./seed-questions-buet-pattern";
@@ -163,6 +164,7 @@ export async function runSeed() {
     ...SEED_UNIQUE_50_MATH,
     ...SEED_UNIQUE_50_ENGLISH,
     ...SEED_UNIQUE_50_GK_BASIC_IT,
+    ...SEED_QUESTIONS_BHTPA_AP,
     ...SEED_QUESTIONS_CSE,
     ...SEED_QUESTIONS_OPS,
     ...SEED_QUESTIONS_GENERAL,
@@ -359,6 +361,14 @@ export async function runSeed() {
       markdown:
         "### Frequent BUET Code & Hardware Traps\n| Topic | Quick Exam Rule |\n| :--- | :--- |\n| **C Remainder `%`** | In C99+, `5 % -2 = +1` (takes sign of dividend); `n % 1` is always `0` |\n| **Multiple Storage Classes** | `register static int i;` → **Compile-time error** |\n| **Constructor Order** | `A → B → C` (base first); Destructors run reverse `C → B → A` |\n| **IPv4 Header Max Size** | **60 bytes** (20B mandatory + 40B options) |\n| **Johnson Counter (`n` FF)** | Inverted feedback $\\overline{Q} \\to D$, exactly **$2n$ states** |\n| **MUX Expansion** | `16×1` using `4×1` MUXes = $4 + 1 =$ **`5`** |\n| **Balanced Y → Δ** | $R_\\Delta = 3 R_Y$ • **Max Power Transfer:** $R_L = R_{th}$ |",
       bookSource: { bookTitle: "Core IT Study Notes", page: 937 },
+    },
+    {
+      slug: "bhtpa-assistant-programmer-guide",
+      subjectSlug: "bangladesh-affairs",
+      title: "BHTPA Assistant Programmer (02 Jan 2027) — Agency, Circular & Prep Guide",
+      markdown:
+        "### Key Facts to Memorize\n| Item | Official Detail |\n| :--- | :--- |\n| **Act & Ministry** | BHTPA Act, 2010 (Act No. 8) • ICT Division, MoPTIT |\n| **2026 Status** | **Independent** — NOT merged into Invest Bangladesh Authority |\n| **MD & HQ** | **Md. Masud Alam** (joined 07 Dec 2026) • ICT Tower, Agargaon, Dhaka-1207 |\n| **Flagship Parks** | Kaliakoir (355 acres), Sylhet (171.07 acres), Rajshahi • STPs: Janata Tower, Jashore (12.13 acres), Chattogram (89,000 sq ft) |\n| **OSS & Incentives** | `ossbhtpa.gov.bd` (**148 services**), 10–12 yr tax exemption, duty-free equipment, 50% ERQ, 1-yr free startup floor |\n| **Projects & Awards** | `DEIEDP` (PRIDE Comp. 4), `BDSET`, `BIFT` • Digital BD Award (2018), WITSA (2019), ISO 9001:2015 |\n| **Aug 2026 Circular** | Memo `26-150` • **Assistant Programmer (Gr-9, 8 posts)** • Scale `22,000–53,060/-` • **2019 Rules** • Exam: **02 Jan 2027** |",
+      bookSource: { bookTitle: "BHTPA Circular & Public Briefing", page: 1 },
     },
   ];
   for (const n of notes) {
@@ -1247,6 +1257,74 @@ export async function runSeed() {
       passPercentage: 50,
       shuffleQuestions: false,
       sections: [{ title: "GK, Everyday Science & Basic IT (Set 2)", subjectSlug: "general-science", questionIds: pickBy((q) => q.bookSource?.section === "Unique 50 GK & Basic IT", 50) }],
+    },
+    {
+      slug: "bhtpa-agency-facts-drill",
+      title: "BHTPA Special — Act, Parks, OSS & 2026 Circular Drill",
+      titleBn: "BHTPA স্পেশাল — আইন, পার্ক, OSS ও ২০২৬ সার্কুলার ড্রিল",
+      description:
+        "12 essential MCQs covering BHTPA Act 2010, 2026 independent status, MD Md. Masud Alam, Kaliakoir/Sylhet/Jashore/Chattogram parks, DEIEDP, 148 OSS services, fiscal incentives & August 2026 circular.",
+      trackSlug: "technical-ict-8-10" as const,
+      examPattern: "others" as const,
+      examType: "chapter_model_test" as const,
+      durationMinutes: 10,
+      markPerQuestion: 1,
+      negativeMarkPerWrong: 0.25,
+      passPercentage: 50,
+      shuffleQuestions: false,
+      sections: [
+        {
+          title: "BHTPA Institutional, Legal & Circular Knowledge",
+          subjectSlug: "bangladesh-affairs",
+          questionIds: pickBy((q) => q.bookSource?.section === "BHTPA Agency & OSS", 15),
+        },
+      ],
+    },
+    {
+      slug: "bhtpa-ap-full-mock-2027",
+      title: "BHTPA Assistant Programmer (Gr-9) — Full Mock (02 Jan 2027 Target)",
+      titleBn: "BHTPA সহকারী প্রোগ্রামার (গ্রেড-৯) — পূর্ণাঙ্গ মডেল টেস্ট (০২ জানুয়ারি ২০২৭)",
+      description:
+        "Dedicated 50-MCQ simulation for BHTPA Assistant Programmer (8 posts, 2019 Computer Personnel Rules): 12 BHTPA Agency/OSS + 16 BHTPA AP Technical + 10 Core CSE + 12 Bangla/English/Math.",
+      trackSlug: "technical-ict-8-10" as const,
+      examPattern: "others" as const,
+      examType: "preset_model_test" as const,
+      durationMinutes: 45,
+      markPerQuestion: 1,
+      negativeMarkPerWrong: 0.25,
+      passPercentage: 50,
+      shuffleQuestions: false,
+      sections: [
+        {
+          title: "BHTPA Agency, Act, Parks, OSS & 2026 Circular (12 MCQs)",
+          subjectSlug: "bangladesh-affairs",
+          questionIds: pickBy((q) => q.bookSource?.section === "BHTPA Agency & OSS", 12),
+        },
+        {
+          title: "Assistant Programmer Technical CSE (26 MCQs)",
+          subjectSlug: "dbms-sql",
+          questionIds: [
+            ...pickBy((q) => q.bookSource?.section === "BHTPA AP Technical", 16),
+            ...pickBy(
+              (q) =>
+                q.examPattern === "buet" &&
+                ["computer-networking", "programming-oop", "dbms-sql", "dsa", "operating-system"].includes(
+                  q.subjectSlug
+                ),
+              10
+            ),
+          ],
+        },
+        {
+          title: "Non-Tech Rapid Check: Bangla, English & Math (12 MCQs)",
+          subjectSlug: "bangla",
+          questionIds: [
+            ...pickBy((q) => q.subjectSlug === "bangla", 4),
+            ...pickBy((q) => q.subjectSlug === "english", 4),
+            ...pickBy((q) => q.subjectSlug === "general-math", 4),
+          ],
+        },
+      ],
     },
     {
       slug: "assistant-programmer-prelim-01",

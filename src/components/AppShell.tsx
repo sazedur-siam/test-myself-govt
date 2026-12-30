@@ -18,6 +18,7 @@ import {
   MenuBookIcon,
   MenuIcon,
   SupervisorAccountIcon,
+  TrackChangesIcon,
   UploadFileIcon,
 } from "./Icons";
 import { useTheme } from "./ThemeProvider";
@@ -74,6 +75,7 @@ export function AppShell({ children, user: initialUser }: AppShellProps) {
 
   const navItems = [
     { href: "/dashboard", label: "Dashboard", Icon: DashboardIcon },
+    { href: "/bhtpa", label: "BHTPA AP Special", Icon: TrackChangesIcon },
     { href: "/topics", label: "Topics", Icon: CategoryIcon },
     { href: "/exams", label: "Model Tests", Icon: AssignmentIcon },
     { href: "/analytics", label: "Exam Analytics", Icon: InsightsIcon },

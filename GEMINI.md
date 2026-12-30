@@ -112,10 +112,11 @@ g:\Projects\test-myself-govt\
     │   ├── seed-questions-nondept-top-part2.ts      # Top 50 Math, Top 50 English, Top 50 GK & Basic IT (150 Qs)
     │   ├── seed-questions-nondept-unique-part1.ts   # Unique 50 Bangla, BD Affairs (FY 26-27), Intl Affairs (2026) (150 Qs)
     │   ├── seed-questions-nondept-unique-part2.ts   # Unique 50 Math, English, GK/Science/Basic IT (150 Qs)
+    │   ├── seed-questions-bhtpa-ap.ts               # BHTPA Assistant Programmer Special (12 agency/OSS + 16 AP CSE = 28 Qs)
     │   ├── seed-questions-cse.ts          # Researched Track A CSE/IT (21 Qs)
     │   ├── seed-questions-ops.ts          # Researched Track B Computer Operator/Typist (12 Qs)
     │   ├── seed-questions-general.ts      # Researched Track C Strict Grade 9–11 General (23 Qs)
-    │   └── seed-runner.ts                 # Idempotent upserter (Admin/Super Admin + Subjects + 1,593 Qs + 18 Notes + 39 Preset Tests)
+    │   └── seed-runner.ts                 # Idempotent upserter (Admin/Super Admin + Subjects + 1,621 Qs + 19 Notes + 41 Preset Tests)
     ├── components/
     │   ├── AppShell.tsx                # Sidebar navigation, RBAC links, theme toggle
     │   ├── Icons.tsx                   # Central Material UI icon exports (subpath tree-shaken)
@@ -126,6 +127,7 @@ g:\Projects\test-myself-govt\
         ├── login/page.tsx              # Mobile + Password login & 6-digit PIN reset
         ├── register/page.tsx           # Registration + target track picker
         ├── dashboard/page.tsx          # Overview KPIs, track readiness, subject accuracy, recent exams
+        ├── bhtpa/page.tsx              # Special BHTPA Assistant Programmer Hub (countdown, circular, parks, OSS, mocks)
         ├── topics/page.tsx             # Topic-Wise Study & Exam Hub (25 syllabus topics, sub-topic chips, quick OMR launcher)
         ├── topics/[subjectSlug]/       # Dedicated Topic Room (sub-topic filters, Study Mode reveal-all, cheat sheets, OMR exam)
         ├── analytics/page.tsx          # Dedicated Exam Analytics module (trends, neg-mark impact, drills, history)
