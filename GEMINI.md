@@ -106,10 +106,11 @@ g:\Projects\test-myself-govt\
     │   ├── seed-questions-bpsc-49th-special.ts      # 49th BCS (Special) CSE-971 & ICT-281 (Oct 2025) (45 Qs)
     │   ├── seed-questions-bcs-prelim-2026.ts        # 50th BCS Prelim 2026 + 47th–40th BCS + Researched BPSC AP (32 Qs)
     │   ├── seed-questions-buet-pattern.ts           # BUET Pattern (BCIC AP 2025, BPDB, BTCL, PGCB, DESCO + researched) (36 Qs)
+    │   ├── seed-questions-model-tests.ts            # Solved & verified Model Tests 01–10 Marathon pack (40 Qs)
     │   ├── seed-questions-cse.ts          # Researched Track A CSE/IT (21 Qs)
     │   ├── seed-questions-ops.ts          # Researched Track B Computer Operator/Typist (12 Qs)
     │   ├── seed-questions-general.ts      # Researched Track C Strict Grade 9–11 General (23 Qs)
-    │   └── seed-runner.ts                 # Idempotent upserter (Admin/Super Admin + Subjects + 903 Qs + 18 Notes + 25 Preset Tests)
+    │   └── seed-runner.ts                 # Idempotent upserter (Admin/Super Admin + Subjects + 943 Qs + 18 Notes + 26 Preset Tests)
     ├── components/
     │   ├── AppShell.tsx                # Sidebar navigation, RBAC links, theme toggle
     │   ├── Icons.tsx                   # Central Material UI icon exports (subpath tree-shaken)

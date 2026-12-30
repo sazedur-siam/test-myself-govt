@@ -33,6 +33,7 @@ import { SEED_QUESTIONS_JAVA_BOOK } from "./seed-questions-java-book";
 import { SEED_QUESTIONS_JAVA_RESEARCHED } from "./seed-questions-java-researched";
 import { SEED_QUESTIONS_MIST_NONTECH_ALL } from "./seed-questions-mist-nontech";
 import { SEED_QUESTIONS_MIST_TECH_ALL } from "./seed-questions-mist-past-tech";
+import { SEED_QUESTIONS_MODEL_TESTS } from "./seed-questions-model-tests";
 import { SEED_QUESTIONS_OPS } from "./seed-questions-ops";
 import { SEED_QUESTIONS_OS_LINUX_BOOK } from "./seed-questions-os-linux-book";
 import { SEED_QUESTIONS_OS_LINUX_RESEARCHED } from "./seed-questions-os-linux-researched";
@@ -127,6 +128,7 @@ export async function runSeed() {
     ...SEED_QUESTIONS_BPSC_49TH_SPECIAL,
     ...SEED_QUESTIONS_BCS_PRELIM_2026,
     ...SEED_QUESTIONS_BUET_PATTERN,
+    ...SEED_QUESTIONS_MODEL_TESTS,
     ...SEED_QUESTIONS_CSE,
     ...SEED_QUESTIONS_OPS,
     ...SEED_QUESTIONS_GENERAL,
@@ -942,6 +944,28 @@ export async function runSeed() {
               ["english", "general-math", "bangladesh-affairs"].includes(q.subjectSlug),
             8
           ),
+        },
+      ],
+    },
+    {
+      slug: "national-it-mock-marathon-01",
+      title: "Full Technical IT & CSE Mock Marathon #01 (Sets 01–10)",
+      titleBn: "পূর্ণাঙ্গ টেকনিক্যাল আইটি ও সিএসই মডেল টেস্ট ম্যারাথন ০১",
+      description:
+        "40 solved & verified high-difficulty mock questions across Digital Logic, 8085/8086, DSA, C/Java/Python traps, Automata, Compiler, OS, Networking, DBMS, SE, Security & AI.",
+      trackSlug: "technical-ict-8-10" as const,
+      examPattern: "buet" as const,
+      examType: "preset_model_test" as const,
+      durationMinutes: 40,
+      markPerQuestion: 1,
+      negativeMarkPerWrong: 0.25,
+      passPercentage: 50,
+      shuffleQuestions: false,
+      sections: [
+        {
+          title: "Core CSE & IT Full Mock Marathon (40 Verified MCQs)",
+          subjectSlug: "dsa",
+          questionIds: pickBy((q) => q.sourceCategory === "chapter_model_test", 40),
         },
       ],
     },
