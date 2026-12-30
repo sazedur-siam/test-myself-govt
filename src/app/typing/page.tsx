@@ -198,10 +198,10 @@ export default function TypingSimulatorPage() {
                   setPassageIdx(0);
                   resetTest(durationSec);
                 }}
-                className={`m-card text-left p-4 rounded-xl border-t-4 transition-colors cursor-pointer ${
+                className={`text-left p-4 rounded-xl bg-[var(--bg-card)] border-2 border-t-4 shadow-xs transition-colors cursor-pointer ${
                   active
-                    ? "border-t-blue-600 border-blue-500 bg-blue-50/70 dark:bg-blue-950/40"
-                    : "border-t-slate-300 dark:border-t-slate-600 hover:bg-[var(--bg-subtle)]"
+                    ? "border-blue-400 border-t-blue-600 bg-blue-50/70 dark:bg-blue-950/40"
+                    : "border-violet-200 dark:border-violet-900 border-t-violet-500 hover:border-blue-400"
                 }`}
               >
                 <div className="text-xs font-bold">{b.title}</div>
@@ -274,7 +274,7 @@ export default function TypingSimulatorPage() {
           </div>
         </div>
 
-        <div className="m-card rounded-xl border-t-4 border-t-teal-600 p-6 space-y-4">
+        <div className="rounded-xl bg-[var(--bg-card)] border-2 border-teal-200 dark:border-teal-900 border-t-4 border-t-teal-600 p-6 shadow-xs space-y-4">
           <div className="p-4 rounded-lg bg-[var(--bg-subtle)] text-base sm:text-lg leading-loose font-bangla select-none">
             {targetText.split("").map((ch, idx) => {
               let cls = "text-[var(--text-muted)]";

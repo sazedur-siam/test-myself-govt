@@ -10,6 +10,7 @@ import {
   DarkModeIcon,
   DashboardIcon,
   ErrorOutlineIcon,
+  InsightsIcon,
   KeyboardIcon,
   LightModeIcon,
   LogoutIcon,
@@ -73,6 +74,7 @@ export function AppShell({ children, user: initialUser }: AppShellProps) {
 
   const navItems = [
     { href: "/dashboard", label: "Dashboard", Icon: DashboardIcon },
+    { href: "/analytics", label: "Exam Analytics", Icon: InsightsIcon },
     { href: "/exams", label: "Model Tests", Icon: AssignmentIcon },
     { href: "/questions", label: "Question Bank", Icon: MenuBookIcon },
     { href: "/mistakes", label: "Mistake Bank", Icon: ErrorOutlineIcon },

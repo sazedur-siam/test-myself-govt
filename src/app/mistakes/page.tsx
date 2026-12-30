@@ -164,7 +164,7 @@ export default function MistakesPage() {
             {items.map((item) => (
               <div
                 key={item.progressId}
-                className="m-card rounded-xl border-l-4 border-l-amber-600 p-5 space-y-3"
+                className="rounded-xl bg-[var(--bg-card)] border-2 border-amber-200 dark:border-amber-900 border-l-4 border-l-amber-600 p-5 shadow-xs space-y-3"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2 text-xs">

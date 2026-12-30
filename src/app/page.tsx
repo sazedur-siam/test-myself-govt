@@ -83,19 +83,19 @@ export default async function HomePage() {
           </div>
         </div>
 
-        {/* 3 Target Track Cards — Material Flat Accent Borders */}
+        {/* 3 Target Track Cards — Material Flat Colorful Borders */}
         <div className="mt-12 grid gap-5 md:grid-cols-3">
           {EXAM_TRACKS.map((track, idx) => {
             const accent =
               idx === 0
-                ? { border: "border-t-blue-600", badge: "bg-blue-50 text-blue-800 border-blue-200 dark:bg-blue-950/60 dark:text-blue-300 dark:border-blue-800" }
+                ? { border: "border-2 border-blue-200 dark:border-blue-900 border-t-4 border-t-blue-600", badge: "bg-blue-50 text-blue-800 border-blue-200 dark:bg-blue-950/60 dark:text-blue-300 dark:border-blue-800" }
                 : idx === 1
-                ? { border: "border-t-teal-600", badge: "bg-teal-50 text-teal-800 border-teal-200 dark:bg-teal-950/60 dark:text-teal-300 dark:border-teal-800" }
-                : { border: "border-t-indigo-600", badge: "bg-indigo-50 text-indigo-800 border-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800" };
+                ? { border: "border-2 border-teal-200 dark:border-teal-900 border-t-4 border-t-teal-600", badge: "bg-teal-50 text-teal-800 border-teal-200 dark:bg-teal-950/60 dark:text-teal-300 dark:border-teal-800" }
+                : { border: "border-2 border-indigo-200 dark:border-indigo-900 border-t-4 border-t-indigo-600", badge: "bg-indigo-50 text-indigo-800 border-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800" };
             return (
             <div
               key={track.slug}
-              className={`m-card rounded-xl border-t-4 ${accent.border} p-5 flex flex-col`}
+              className={`rounded-xl bg-[var(--bg-card)] ${accent.border} p-5 shadow-xs flex flex-col`}
             >
               <div className="flex items-center justify-between gap-2 mb-3">
                 <span className={`text-xs font-semibold px-2.5 py-0.5 rounded border ${accent.badge}`}>
@@ -152,10 +152,17 @@ export default async function HomePage() {
               title: "Mistake Bank & QA",
               desc: "Wrong answers save automatically, plus one-click issue reporting to Super Admin for fixing typos.",
             },
-          ].map(({ Icon, color, title, desc }) => (
+          ].map(({ Icon, color, title, desc }, i) => {
+            const cardBorder = [
+              "border-blue-200 dark:border-blue-900",
+              "border-teal-200 dark:border-teal-900",
+              "border-indigo-200 dark:border-indigo-900",
+              "border-amber-200 dark:border-amber-900",
+            ][i];
+            return (
             <div
               key={title}
-              className="m-card rounded-xl p-5"
+              className={`rounded-xl bg-[var(--bg-card)] border-2 ${cardBorder} p-5 shadow-xs`}
             >
               <div className={`h-8 w-8 rounded-lg border flex items-center justify-center mb-3 ${color}`}>
                 <Icon fontSize="small" />
@@ -165,7 +172,8 @@ export default async function HomePage() {
                 {desc}
               </p>
             </div>
-          ))}
+            );
+          })}
         </div>
       </section>
     </div>

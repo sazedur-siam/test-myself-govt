@@ -131,7 +131,7 @@ export default function QuestionBankPage() {
           </p>
         </div>
 
-        <div className="m-card rounded-xl border-t-4 border-t-blue-600 p-4 grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <div className="rounded-xl bg-[var(--bg-card)] border-2 border-blue-200 dark:border-blue-900 border-t-4 border-t-blue-600 p-4 shadow-xs grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
           <div className="relative lg:col-span-2">
             <span className="text-[var(--text-muted)] absolute left-3 top-2">
               <SearchIcon sx={{ fontSize: 18 }} />
@@ -248,7 +248,7 @@ export default function QuestionBankPage() {
               return (
                 <div
                   key={q.id}
-                  className="m-card rounded-xl border-l-4 border-l-blue-600 p-5 space-y-3.5"
+                  className="rounded-xl bg-[var(--bg-card)] border-2 border-blue-200 dark:border-blue-900 border-l-4 border-l-blue-600 p-5 shadow-xs space-y-3.5"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-1.5 text-xs">

@@ -301,16 +301,16 @@ export default function ExamHallPage() {
           {questions.map((q, idx) => {
             const useBanglaOptLabels = q.language === "bn";
             const leftBorder = q.flagged
-              ? "border-l-amber-500"
+              ? "border-2 border-amber-300 dark:border-amber-800 border-l-4 border-l-amber-500"
               : q.selectedKey
-              ? "border-l-blue-600"
-              : "border-l-slate-300 dark:border-l-slate-600";
+              ? "border-2 border-blue-300 dark:border-blue-800 border-l-4 border-l-blue-600"
+              : "border-2 border-slate-200 dark:border-slate-700 border-l-4 border-l-indigo-500";
 
             return (
               <article
                 key={q.id}
                 id={`question-card-${idx}`}
-                className={`m-card rounded-xl border-l-4 ${leftBorder} p-5 sm:p-6 scroll-mt-24`}
+                className={`rounded-xl bg-[var(--bg-card)] ${leftBorder} p-5 sm:p-6 shadow-xs scroll-mt-24`}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 pb-3.5 border-b border-[var(--border-subtle)]">
                   <div className="flex flex-wrap items-center gap-2">
@@ -451,7 +451,7 @@ export default function ExamHallPage() {
         </div>
 
         {/* Sticky Right Column: Full-Sheet Question Navigator */}
-        <aside className="m-card rounded-xl border-t-4 border-t-indigo-600 p-5 sticky top-22">
+        <aside className="rounded-xl bg-[var(--bg-card)] border-2 border-indigo-200 dark:border-indigo-900 border-t-4 border-t-indigo-600 p-5 shadow-xs sticky top-22">
           <div className="flex items-center justify-between mb-3">
             <div className="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
               Question Map

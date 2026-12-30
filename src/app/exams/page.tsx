@@ -241,14 +241,14 @@ function ExamsContent() {
                 const track = EXAM_TRACKS.find((x) => x.slug === t.trackSlug);
                 const accent =
                   t.trackSlug === "technical-ict-8-10"
-                    ? { border: "border-t-blue-600", badge: "bg-blue-50 text-blue-800 border-blue-200 dark:bg-blue-950/60 dark:text-blue-300 dark:border-blue-800" }
+                    ? { border: "border-2 border-blue-200 dark:border-blue-900 border-t-4 border-t-blue-600", badge: "bg-blue-50 text-blue-800 border-blue-200 dark:bg-blue-950/60 dark:text-blue-300 dark:border-blue-800" }
                     : t.trackSlug === "computer-ops-11-16"
-                    ? { border: "border-t-teal-600", badge: "bg-teal-50 text-teal-800 border-teal-200 dark:bg-teal-950/60 dark:text-teal-300 dark:border-teal-800" }
-                    : { border: "border-t-indigo-600", badge: "bg-indigo-50 text-indigo-800 border-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800" };
+                    ? { border: "border-2 border-teal-200 dark:border-teal-900 border-t-4 border-t-teal-600", badge: "bg-teal-50 text-teal-800 border-teal-200 dark:bg-teal-950/60 dark:text-teal-300 dark:border-teal-800" }
+                    : { border: "border-2 border-indigo-200 dark:border-indigo-900 border-t-4 border-t-indigo-600", badge: "bg-indigo-50 text-indigo-800 border-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800" };
                 return (
                   <div
                     key={t.id}
-                    className={`m-card rounded-xl border-t-4 ${accent.border} p-5 flex flex-col justify-between`}
+                    className={`rounded-xl bg-[var(--bg-card)] ${accent.border} p-5 shadow-xs flex flex-col justify-between`}
                   >
                     <div>
                       <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
@@ -324,7 +324,7 @@ function ExamsContent() {
       ) : (
         <form
           onSubmit={startCustom}
-          className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 space-y-6"
+          className="rounded-xl bg-[var(--bg-card)] border-2 border-indigo-200 dark:border-indigo-900 border-t-4 border-t-indigo-600 p-6 shadow-xs space-y-6"
         >
           <div className="flex items-center gap-2">
             <AutoAwesomeIcon fontSize="small" className="text-blue-600" />

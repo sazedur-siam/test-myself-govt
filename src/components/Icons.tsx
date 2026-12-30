@@ -10,7 +10,12 @@ export { default as AutoAwesomeIcon } from "@mui/icons-material/AutoAwesomeOutli
 export { default as BackspaceIcon } from "@mui/icons-material/BackspaceOutlined";
 export { default as BookmarkBorderIcon } from "@mui/icons-material/BookmarkBorder";
 export { default as BookmarkFilledIcon } from "@mui/icons-material/Bookmark";
+export { default as BarChartIcon } from "@mui/icons-material/BarChartOutlined";
 export { default as BugReportIcon } from "@mui/icons-material/BugReportOutlined";
+export { default as EmojiEventsIcon } from "@mui/icons-material/EmojiEventsOutlined";
+export { default as InsightsIcon } from "@mui/icons-material/InsightsOutlined";
+export { default as PieChartIcon } from "@mui/icons-material/PieChartOutlined";
+export { default as SpeedIcon } from "@mui/icons-material/SpeedOutlined";
 export { default as CancelIcon } from "@mui/icons-material/CancelOutlined";
 export { default as EditIcon } from "@mui/icons-material/EditOutlined";
 export { default as LockOpenIcon } from "@mui/icons-material/LockOpenOutlined";

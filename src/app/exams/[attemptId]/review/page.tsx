@@ -153,7 +153,7 @@ export default function ExamReviewPage() {
             </Link>
           </div>
 
-          <div className="m-card rounded-xl border-t-4 border-t-blue-600 p-6">
+          <div className="rounded-xl bg-[var(--bg-card)] border-2 border-blue-200 dark:border-blue-900 border-t-4 border-t-blue-600 p-6 shadow-xs">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
               <div>
                 <div className="flex items-center gap-2">
@@ -285,12 +285,12 @@ export default function ExamReviewPage() {
               return (
                 <div
                   key={q.id}
-                  className={`m-card rounded-xl border-l-4 ${
+                  className={`rounded-xl bg-[var(--bg-card)] border-2 border-l-4 shadow-xs ${
                     isSkipped
-                      ? "border-l-slate-400"
+                      ? "border-slate-300 dark:border-slate-700 border-l-slate-500"
                       : isCorrect
-                      ? "border-l-green-600"
-                      : "border-l-red-600"
+                      ? "border-green-200 dark:border-green-900 border-l-green-600"
+                      : "border-rose-200 dark:border-rose-900 border-l-rose-600"
                   } p-5 space-y-4`}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">

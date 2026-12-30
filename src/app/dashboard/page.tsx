@@ -149,9 +149,9 @@ export default function DashboardPage() {
           </div>
         ) : (
           <>
-            {/* Top KPI Cards — Clean Flat Material Color Accents */}
+            {/* Top KPI Cards — Clean Flat Colorful Material Borders */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="m-card rounded-xl border-t-4 border-t-blue-600 p-5">
+              <div className="rounded-xl bg-[var(--bg-card)] border-2 border-blue-200 dark:border-blue-900 border-t-4 border-t-blue-600 p-5 shadow-xs">
                 <div className="flex items-center justify-between text-xs text-[var(--text-muted)] font-semibold">
                   <span>Exams Completed</span>
                   <span className="h-7 w-7 rounded-md bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center">
@@ -166,7 +166,7 @@ export default function DashboardPage() {
                 </div>
               </div>
 
-              <div className="m-card rounded-xl border-t-4 border-t-teal-600 p-5">
+              <div className="rounded-xl bg-[var(--bg-card)] border-2 border-teal-200 dark:border-teal-900 border-t-4 border-t-teal-600 p-5 shadow-xs">
                 <div className="flex items-center justify-between text-xs text-[var(--text-muted)] font-semibold">
                   <span>Overall Accuracy</span>
                   <span className="h-7 w-7 rounded-md bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-400 flex items-center justify-center">
@@ -181,7 +181,7 @@ export default function DashboardPage() {
                 </div>
               </div>
 
-              <div className="m-card rounded-xl border-t-4 border-t-amber-600 p-5">
+              <div className="rounded-xl bg-[var(--bg-card)] border-2 border-amber-200 dark:border-amber-900 border-t-4 border-t-amber-600 p-5 shadow-xs">
                 <div className="flex items-center justify-between text-xs text-[var(--text-muted)] font-semibold">
                   <span>Mistake Bank</span>
                   <span className="h-7 w-7 rounded-md bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-400 flex items-center justify-center">
@@ -196,7 +196,7 @@ export default function DashboardPage() {
                 </div>
               </div>
 
-              <div className="m-card rounded-xl border-t-4 border-t-indigo-600 p-5">
+              <div className="rounded-xl bg-[var(--bg-card)] border-2 border-indigo-200 dark:border-indigo-900 border-t-4 border-t-indigo-600 p-5 shadow-xs">
                 <div className="flex items-center justify-between text-xs text-[var(--text-muted)] font-semibold">
                   <span>Best Net Typing</span>
                   <span className="h-7 w-7 rounded-md bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
@@ -225,20 +225,20 @@ export default function DashboardPage() {
                 const accent =
                   idx === 0
                     ? {
-                        border: "border-t-blue-600",
+                        border: "border-2 border-blue-200 dark:border-blue-900 border-t-4 border-t-blue-600",
                         badge:
                           "bg-blue-50 text-blue-800 border-blue-200 dark:bg-blue-950/60 dark:text-blue-300 dark:border-blue-800",
                         bar: "bg-blue-600",
                       }
                     : idx === 1
                     ? {
-                        border: "border-t-teal-600",
+                        border: "border-2 border-teal-200 dark:border-teal-900 border-t-4 border-t-teal-600",
                         badge:
                           "bg-teal-50 text-teal-800 border-teal-200 dark:bg-teal-950/60 dark:text-teal-300 dark:border-teal-800",
                         bar: "bg-teal-600",
                       }
                     : {
-                        border: "border-t-indigo-600",
+                        border: "border-2 border-indigo-200 dark:border-indigo-900 border-t-4 border-t-indigo-600",
                         badge:
                           "bg-indigo-50 text-indigo-800 border-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800",
                         bar: "bg-indigo-600",
@@ -246,7 +246,7 @@ export default function DashboardPage() {
                 return (
                   <div
                     key={t.slug}
-                    className={`m-card rounded-xl border-t-4 ${accent.border} p-5 flex flex-col justify-between`}
+                    className={`rounded-xl bg-[var(--bg-card)] ${accent.border} p-5 shadow-xs flex flex-col justify-between`}
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2">
@@ -294,7 +294,7 @@ export default function DashboardPage() {
 
             {/* Subject Accuracy + Recent Exams */}
             <div className="grid lg:grid-cols-2 gap-6">
-              <div className="m-card rounded-xl border-t-4 border-t-blue-600 p-5">
+              <div className="rounded-xl bg-[var(--bg-card)] border-2 border-blue-200 dark:border-blue-900 border-t-4 border-t-blue-600 p-5 shadow-xs">
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center gap-2">
                     <TrendingUpIcon sx={{ fontSize: 18 }} className="text-blue-600" />
@@ -338,14 +338,14 @@ export default function DashboardPage() {
                 )}
               </div>
 
-              <div className="m-card rounded-xl border-t-4 border-t-teal-600 p-5">
+              <div className="rounded-xl bg-[var(--bg-card)] border-2 border-teal-200 dark:border-teal-900 border-t-4 border-t-teal-600 p-5 shadow-xs">
                 <div className="flex items-center justify-between mb-4">
                   <h2 className="font-bold text-sm">Recent Attempts</h2>
                   <Link
-                    href="/exams"
-                    className="text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline"
+                    href="/analytics"
+                    className="text-xs font-semibold text-teal-700 dark:text-teal-400 hover:underline"
                   >
-                    New test →
+                    Full Analytics →
                   </Link>
                 </div>
 
