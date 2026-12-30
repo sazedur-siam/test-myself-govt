@@ -99,10 +99,14 @@ g:\Projects\test-myself-govt\
     │   ├── seed-questions-ai-book-researched.ts     # AI, Cloud & IoT extracted (14) + researched (14) (28 Qs)
     │   ├── seed-questions-theory-book-researched.ts # Discrete, Automata, Compiler, Numerical, VLSI & Circuits (38 Qs)
     │   ├── seed-questions-acronyms-book.ts          # BD Bank/BCS tagged & researched IT/FinTech Acronyms (16 Qs)
+    │   ├── seed-questions-web-security.ts           # Web Tech (28 Qs) & Cyber Security / OWASP 2025 (28 Qs) (56 Qs)
+    │   ├── seed-questions-fintech-datacenter.ts     # BD Payments/FinTech/CBDC (24 Qs) & Data Center/Big Data/5G (16 Qs) (40 Qs)
+    │   ├── seed-questions-mist-past-tech.ts         # MIST/BUET Past Technical CSE (DMTCL, DESCO, BOF, Army AP, BTRC) (12 Qs)
+    │   ├── seed-questions-mist-nontech.ts           # MIST/Power Sector Past Non-Tech (Bangla, Eng, Math, IQ, ICT GK, Intl, Sci) (48 Qs)
     │   ├── seed-questions-cse.ts          # Researched Track A CSE/IT (21 Qs)
     │   ├── seed-questions-ops.ts          # Researched Track B Computer Operator/Typist (12 Qs)
     │   ├── seed-questions-general.ts      # Researched Track C Strict Grade 9–11 General (23 Qs)
-    │   └── seed-runner.ts                 # Idempotent upserter (Admin/Super Admin + Subjects + 632 Qs + Notes + 17 Preset Tests)
+    │   └── seed-runner.ts                 # Idempotent upserter (Admin/Super Admin + Subjects + 788 Qs + 16 Notes + 22 Preset Tests)
     ├── components/
     │   ├── AppShell.tsx                # Sidebar navigation, RBAC links, theme toggle
     │   ├── Icons.tsx                   # Central Material UI icon exports (subpath tree-shaken)

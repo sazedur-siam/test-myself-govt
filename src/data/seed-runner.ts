@@ -19,16 +19,26 @@ import { SEED_QUESTIONS_DLD_BOOK } from "./seed-questions-dld-book";
 import { SEED_QUESTIONS_DLD_RESEARCHED } from "./seed-questions-dld-researched";
 import { SEED_QUESTIONS_DSA_BOOK } from "./seed-questions-dsa-book";
 import { SEED_QUESTIONS_DSA_RESEARCHED } from "./seed-questions-dsa-researched";
+import {
+  SEED_QUESTIONS_DATACENTER_EMERGING_ALL,
+  SEED_QUESTIONS_FINTECH_CBDC_ALL,
+} from "./seed-questions-fintech-datacenter";
 import { SEED_QUESTIONS_GENERAL } from "./seed-questions-general";
 import { SEED_QUESTIONS_IT_BOOK, type SeedQuestionInput } from "./seed-questions-it-book";
 import { SEED_QUESTIONS_IT_RESEARCHED } from "./seed-questions-it-researched";
 import { SEED_QUESTIONS_JAVA_BOOK } from "./seed-questions-java-book";
 import { SEED_QUESTIONS_JAVA_RESEARCHED } from "./seed-questions-java-researched";
+import { SEED_QUESTIONS_MIST_NONTECH_ALL } from "./seed-questions-mist-nontech";
+import { SEED_QUESTIONS_MIST_TECH_ALL } from "./seed-questions-mist-past-tech";
 import { SEED_QUESTIONS_OPS } from "./seed-questions-ops";
 import { SEED_QUESTIONS_OS_LINUX_BOOK } from "./seed-questions-os-linux-book";
 import { SEED_QUESTIONS_OS_LINUX_RESEARCHED } from "./seed-questions-os-linux-researched";
 import { SEED_QUESTIONS_SE_ALL } from "./seed-questions-se-book-researched";
 import { SEED_QUESTIONS_THEORY_ALL } from "./seed-questions-theory-book-researched";
+import {
+  SEED_QUESTIONS_SECURITY_ALL,
+  SEED_QUESTIONS_WEB_ALL,
+} from "./seed-questions-web-security";
 import { SEED_SUBJECTS } from "./seed-subjects";
 
 export async function runSeed() {
@@ -105,6 +115,12 @@ export async function runSeed() {
     ...SEED_QUESTIONS_AI_ALL,
     ...SEED_QUESTIONS_THEORY_ALL,
     ...SEED_QUESTIONS_ACRONYMS_ALL,
+    ...SEED_QUESTIONS_WEB_ALL,
+    ...SEED_QUESTIONS_SECURITY_ALL,
+    ...SEED_QUESTIONS_FINTECH_CBDC_ALL,
+    ...SEED_QUESTIONS_DATACENTER_EMERGING_ALL,
+    ...SEED_QUESTIONS_MIST_TECH_ALL,
+    ...SEED_QUESTIONS_MIST_NONTECH_ALL,
     ...SEED_QUESTIONS_CSE,
     ...SEED_QUESTIONS_OPS,
     ...SEED_QUESTIONS_GENERAL,
@@ -253,6 +269,38 @@ export async function runSeed() {
       markdown:
         "### Chomsky Hierarchy\n| Type | Language | Automaton | Closure Trap |\n| :---: | :--- | :--- | :--- |\n| **3** | Regular | DFA / NFA | Closed under ALL (Union, Intersect, Comp) |\n| **2** | Context-Free | Pushdown (PDA) | **NOT** closed under Intersect or Complement |\n| **1** | Context-Sensitive | Linear Bounded (LBA) | $a^n b^n c^n$ |\n| **0** | Recursively Enumerable | Turing Machine | Halting Problem is **Undecidable** |\n\n### 6 Compiler Phases & Graph Formulas\n- **Order:** Lexical (FA) → Syntax (CFG) → Semantic → Intermediate Code (TAC) → Optimization → Code Gen\n- **Graphs:** $\\sum \\deg(v)=2|E|$ • Planar: $V - E + F = 2$ ($K_5, K_{3,3}$ non-planar) • Eulerian Circuit = all even degrees",
       bookSource: { bookTitle: "Core IT Study Notes", page: 512 },
+    },
+    {
+      slug: "web-http-ports-status-cheat-sheet",
+      subjectSlug: "web-technology",
+      title: "Web Technology Quick Sheet: HTTP Status Codes, Methods, Ports & DNS",
+      markdown:
+        "### Must-Know HTTP Status Codes\n| Code | Meaning | Exam Trap |\n| :---: | :--- | :--- |\n| **200 / 201 / 204** | OK / Created / No Content | `201` on `POST` create |\n| **301 / 302 / 304** | Perm Redirect / Temp / Not Modified | `304` = cache hit |\n| **401 vs 403** | Unauthenticated vs Forbidden (No Permission) | **401 = AuthN, 403 = AuthZ** |\n| **429** | Too Many Requests | API Rate Limiting |\n| **502 / 503 / 504** | Bad Gateway / Unavailable / Gateway Timeout | Upstream proxy failures |\n\n### Standard Ports & DNS Records\n- **Ports:** `HTTP 80`, `HTTPS 443`, `SSH 22`, `Telnet 23`, `SMTP 25/587`, `DNS 53`, `DHCP 67/68`, `POP3 110`, `IMAP 143`, `SNMP 161`, `LDAP 389`, `SMB 445`, `RDP 3389`\n- **HTTP/3:** **QUIC over UDP** • **Cookies:** `HttpOnly` (blocks XSS), `Secure` (HTTPS), `SameSite` (CSRF)\n- **DNS:** `A` (IPv4), `AAAA` (IPv6), `CNAME` (Alias), `MX` (Mail), `PTR` (Reverse IP→Domain), `TXT` (SPF/DKIM/DMARC)",
+      bookSource: { bookTitle: "Core IT Study Notes", page: 460 },
+    },
+    {
+      slug: "cyber-owasp-2025-headers-cheat-sheet",
+      subjectSlug: "cyber-security",
+      title: "Cyber Security Quick Sheet: OWASP Top 10:2025, Security Headers & Crypto",
+      markdown:
+        "### OWASP Top 10:2025 Highlights\n| Rank | Category |\n| :---: | :--- |\n| **A01** | Broken Access Control (#1) |\n| **A02** | Security Misconfiguration |\n| **A03** | **Software Supply Chain Failures** |\n| **A04** | Cryptographic Failures |\n| **A05** | Injection (SQLi, Command, LDAP) |\n| **A06–A09** | Insecure Design, Auth Failures, Integrity Failures, Logging Failures |\n| **A10** | **Mishandling of Exceptional Conditions** |\n\n### Security Headers & AppSec Rules\n- **CSP** → Mitigates XSS • **HSTS** → Forces HTTPS • **X-Frame-Options** → Stops Clickjacking • **X-Content-Type-Options: nosniff** → Stops MIME sniffing\n- **SAST** (static source) vs **DAST** (running black-box) vs **SCA** (third-party deps)\n- **Digital Signature:** Sign with **Sender's Private Key**, Verify with **Sender's Public Key**",
+      bookSource: { bookTitle: "Core IT Study Notes", page: 486 },
+    },
+    {
+      slug: "fintech-bd-payments-cbdc-cheat-sheet",
+      subjectSlug: "banking-finance",
+      title: "FinTech, Bangladesh Payment Systems & CBDC Quick Sheet",
+      markdown:
+        "### Bangladesh National Payment Rails\n| System | Mode | Core Role |\n| :--- | :--- | :--- |\n| **BD-RTGS** | Real-time Gross | Individual high-value interbank settlement |\n| **BEFTN** | Batch | Bulk electronic credit/debit (salaries, dividends) |\n| **NPSB** | Real-time Switch | Interbank ATM, POS & IBFT interoperability |\n| **BACPS / BACH** | Clearing House | Electronic cheque-image clearing |\n| **Bangla QR** | EMVCo QR | Launched `6 Jan 2021` ('One Country, One QR') |\n| **IIPS** | Next-Gen Instant | Instant Interoperable Payment System (target June 2027) |\n\n### International & CBDC Rules\n- **SWIFT** transmits messages (**ISO 20022** XML/JSON); it does **NOT** transfer funds itself\n- **CBDC:** Direct **Central Bank Liability** (Retail = public, Wholesale = banks; blockchain NOT strictly mandatory)\n- **Global CBDCs:** `Sand Dollar` (Bahamas), `e-CNY` (China), `e₹` (India), `eNaira` (Nigeria), `JAM-DEX` (Jamaica), `e-Krona` (Sweden); Bangladesh Bank is researching (not yet launched)",
+      bookSource: { bookTitle: "Core IT Study Notes", page: 540 },
+    },
+    {
+      slug: "datacenter-tiers-pue-rto-cheat-sheet",
+      subjectSlug: "ai-cloud-iot",
+      title: "Data Center Tiers, PUE, RTO/RPO, Virtualization & Big Data Quick Sheet",
+      markdown:
+        "### Uptime Institute Data Center Tiers\n| Tier | Redundancy Level | Availability |\n| :---: | :--- | :---: |\n| **Tier I** | Basic Site Infrastructure | ~99.671% |\n| **Tier II** | Redundant Capacity Components | ~99.741% |\n| **Tier III** | Concurrently Maintainable | ~99.982% |\n| **Tier IV** | **Fault Tolerant** (BD National DC, 2019) | **~99.995%** |\n\n### Key Metrics & Stack\n- **PUE** = $\\text{Total Facility Energy} / \\text{IT Equipment Energy}$ (ideal $\\to 1.0$)\n- **RTO** = Max tolerable **downtime** • **RPO** = Max tolerable **data-loss age**\n- **Type 1 Hypervisor** (Bare-metal: ESXi, Hyper-V, KVM) vs **Type 2** (Hosted: VirtualBox)\n- **SAN** (Block-level FC/iSCSI) vs **NAS** (File-level NFS/SMB) vs **DAS**\n- **Big Data 5 Vs:** Volume, Velocity, Variety, Veracity, Value • **Spark** (in-memory) • **Kafka** (event streaming)",
+      bookSource: { bookTitle: "Core IT Study Notes", page: 500 },
     },
   ];
   for (const n of notes) {
@@ -592,6 +640,175 @@ export async function runSeed() {
             (q) => q.subjectSlug === "discrete-automata-compiler",
             45
           ),
+        },
+      ],
+    },
+    {
+      slug: "web-technology-chapter-test",
+      title: "Web Technology, HTTP/3, REST & Auth — Chapter Model Test",
+      titleBn: "ওয়েব টেকনোলজি, HTTP/3, REST ও অথেনটিকেশন — অধ্যায়ভিত্তিক মডেল টেস্ট",
+      description:
+        "28 high-yield MCQs covering Client-Server, Reverse Proxy, L4/L7 Load Balancers, HTTP/2 & HTTP/3 (QUIC), Status Codes, Standard Ports, DNS, HTML5/CSS3/JS/PHP, WebSockets, CORS, OAuth 2.0/OIDC & JWT.",
+      trackSlug: "technical-ict-8-10" as const,
+      examPattern: "bank" as const,
+      examType: "chapter_model_test" as const,
+      durationMinutes: 25,
+      markPerQuestion: 1,
+      negativeMarkPerWrong: 0.25,
+      passPercentage: 50,
+      shuffleQuestions: false,
+      sections: [
+        {
+          title: "Web Technology, Protocols, Frontend/Backend & Identity",
+          subjectSlug: "web-technology",
+          questionIds: pickBy((q) => q.subjectSlug === "web-technology", 35),
+        },
+      ],
+    },
+    {
+      slug: "cyber-security-owasp-chapter-test",
+      title: "Cyber Security & OWASP Top 10:2025 — Chapter Model Test",
+      titleBn: "সাইবার সিকিউরিটি ও OWASP Top 10:2025 — অধ্যায়ভিত্তিক মডেল টেস্ট",
+      description:
+        "29 Bank & BUET/MIST MCQs covering OWASP Top 10:2025, HTTP Security Headers (CSP/HSTS), SAST/DAST/SCA, SQLi/XSS/CSRF/SSRF, Hashing vs Encryption, Digital Signatures, Zero-Day, VPN, WAF, IDS/IPS & Zero Trust.",
+      trackSlug: "technical-ict-8-10" as const,
+      examPattern: "bank" as const,
+      examType: "chapter_model_test" as const,
+      durationMinutes: 25,
+      markPerQuestion: 1,
+      negativeMarkPerWrong: 0.25,
+      passPercentage: 50,
+      shuffleQuestions: false,
+      sections: [
+        {
+          title: "Cyber Security, OWASP Top 10:2025 & Network Defense",
+          subjectSlug: "cyber-security",
+          questionIds: pickBy((q) => q.subjectSlug === "cyber-security", 35),
+        },
+      ],
+    },
+    {
+      slug: "fintech-payment-systems-cbdc-test",
+      title: "FinTech, Bangladesh Payment Systems & CBDC — Chapter Model Test",
+      titleBn: "ফিনটেক, বাংলাদেশ পেমেন্ট সিস্টেম ও CBDC — অধ্যায়ভিত্তিক মডেল টেস্ট",
+      description:
+        "25+ targeted MCQs covering BD-RTGS, BEFTN, NPSB, BACPS/BACH, Bangla QR, IDTP, IIPS, SWIFT/ISO 20022, UPI/PIX, Retail vs Wholesale CBDC, AML/CFT (STR/CTR), Open Banking, RegTech/SupTech & PSP/PSO.",
+      trackSlug: "general-9-11" as const,
+      examPattern: "bank" as const,
+      examType: "chapter_model_test" as const,
+      durationMinutes: 20,
+      markPerQuestion: 1,
+      negativeMarkPerWrong: 0.25,
+      passPercentage: 50,
+      shuffleQuestions: false,
+      sections: [
+        {
+          title: "FinTech, Payment Infrastructure, Banking & CBDC",
+          subjectSlug: "banking-finance",
+          questionIds: pickBy((q) => q.subjectSlug === "banking-finance", 30),
+        },
+      ],
+    },
+    {
+      slug: "bangladesh-bank-ad-ict-prelim-01",
+      title: "Bangladesh Bank AD (ICT) — Full Preliminary Simulation #01",
+      titleBn: "বাংলাদেশ ব্যাংক সহকারী পরিচালক (আইসিটি) — পূর্ণাঙ্গ প্রিলিমিনারি মডেল টেস্ট ০১",
+      description:
+        "Modeled on Bangladesh Bank AD (ICT) Preliminary split: Core ICT (Web, OWASP 2025, Data Center/Cloud, DBMS, Networks, OS) + FinTech/BD Payments/CBDC + General Knowledge & Math/IQ.",
+      trackSlug: "technical-ict-8-10" as const,
+      examPattern: "bank" as const,
+      examType: "preset_model_test" as const,
+      durationMinutes: 45,
+      markPerQuestion: 1,
+      negativeMarkPerWrong: 0.25,
+      passPercentage: 50,
+      shuffleQuestions: false,
+      sections: [
+        {
+          title: "ICT Core: Web, OWASP 2025, Data Center, Networks & DBMS",
+          subjectSlug: "web-technology",
+          questionIds: [
+            ...pickBy((q) => q.subjectSlug === "web-technology", 8),
+            ...pickBy((q) => q.subjectSlug === "cyber-security", 8),
+            ...pickBy((q) => q.subjectSlug === "ai-cloud-iot", 8),
+            ...pickBy((q) => q.subjectSlug === "computer-networking", 6),
+            ...pickBy((q) => q.subjectSlug === "dbms-sql", 5),
+          ],
+        },
+        {
+          title: "FinTech, BD Payment Systems, CBDC & Banking GK",
+          subjectSlug: "banking-finance",
+          questionIds: [
+            ...pickBy((q) => q.subjectSlug === "banking-finance", 7),
+            ...pickBy((q) => q.subjectSlug === "bangladesh-affairs", 3),
+          ],
+        },
+        {
+          title: "Quantitative Math & Analytical IQ",
+          subjectSlug: "general-math",
+          questionIds: [
+            ...pickBy((q) => q.subjectSlug === "general-math", 3),
+            ...pickBy((q) => q.subjectSlug === "mental-ability", 2),
+          ],
+        },
+      ],
+    },
+    {
+      slug: "mist-bhtpa-power-sector-ict-01",
+      title: "MIST / BHTPA & Power Sector ICT — Combined Pattern Test #01",
+      titleBn: "MIST / BHTPA ও পাওয়ার সেক্টর (আইসিটি) — সমন্বিত মডেল টেস্ট ০১",
+      description:
+        "Balanced MIST/BUET Recruitment Simulation: Technical CSE (Subnetting, Data Comm, OOP, DLD, DSA, Cyber Security) + Non-Tech (Bangla, English, Math, Mental Ability, Bangladesh/ICT GK & Science).",
+      trackSlug: "technical-ict-8-10" as const,
+      examPattern: "buet" as const,
+      examType: "preset_model_test" as const,
+      durationMinutes: 45,
+      markPerQuestion: 1,
+      negativeMarkPerWrong: 0.25,
+      passPercentage: 50,
+      shuffleQuestions: false,
+      sections: [
+        {
+          title: "Technical CSE (Subnetting, Data Comm, DLD, DSA, Web & Security)",
+          subjectSlug: "computer-networking",
+          questionIds: [
+            ...pickBy(
+              (q) => q.subjectSlug === "computer-networking" && q.sourceCategory === "previous_year",
+              6
+            ),
+            ...pickBy(
+              (q) => q.subjectSlug === "data-communication" && q.sourceCategory === "previous_year",
+              4
+            ),
+            ...pickBy(
+              (q) => q.subjectSlug === "cyber-security" && q.sourceCategory === "previous_year",
+              4
+            ),
+            ...pickBy(
+              (q) => q.subjectSlug === "digital-logic" && q.sourceCategory === "previous_year",
+              4
+            ),
+            ...pickBy(
+              (q) => q.subjectSlug === "dsa" && q.sourceCategory === "previous_year",
+              4
+            ),
+            ...pickBy(
+              (q) => q.subjectSlug === "programming-oop" && q.sourceCategory === "previous_year",
+              3
+            ),
+          ],
+        },
+        {
+          title: "Non-Tech: Bangla, English, Math, Analytical, ICT GK & Science",
+          subjectSlug: "bangla",
+          questionIds: [
+            ...pickBy((q) => q.subjectSlug === "bangla", 6),
+            ...pickBy((q) => q.subjectSlug === "english", 6),
+            ...pickBy((q) => q.subjectSlug === "general-math", 5),
+            ...pickBy((q) => q.subjectSlug === "mental-ability", 3),
+            ...pickBy((q) => q.subjectSlug === "bangladesh-affairs", 3),
+            ...pickBy((q) => q.subjectSlug === "general-science", 2),
+          ],
         },
       ],
     },

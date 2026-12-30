@@ -22,31 +22,32 @@ This tracker records every book PDF received, what has already been extracted an
 | 19–20 | Basic Linux + Website MCQ | 399–407 | `operating-system` | **Seeded + Researched** | `Basic Linux.pdf` (9p) → [seed-questions-os-linux-book.ts](../src/data/seed-questions-os-linux-book.ts) (20 Linux Qs) + [seed-questions-os-linux-researched.ts](../src/data/seed-questions-os-linux-researched.ts) (12 Linux Qs) |
 | 21–23 | Software Engineering + Architecture / Info System Design | 408–442 | `software-engineering` | **Seeded + Researched** | `Software Engineering.pdf` (16p) + `Software Architecture...pdf` (25p) → [seed-questions-se-book-researched.ts](../src/data/seed-questions-se-book-researched.ts) (36 Qs: 20 book + 16 researched) + SE Ch. Test |
 | 24–26 | Computer Architecture, Microprocessor & Assembly Language | 443–455 | `computer-architecture` | **Seeded + Researched** | `Software Architecture, Computer Architrcture, Microprocessor.pdf` (25p) → [seed-questions-arch-book-researched.ts](../src/data/seed-questions-arch-book-researched.ts) (34 Qs: 18 book + 16 researched) + Arch Ch. Test |
-| 27 | Web Technology (HTML, CSS, PHP & JavaScript) | 456–483 | `web-technology` | Pending PDF | — |
-| 28 | Cyber Security / Information Security | 484–490 | `cyber-security` | Pending PDF | 1 researched Q seeded |
-| 29–32 | IoT + Cloud Computing + Artificial Intelligence | 491–506 | `ai-cloud-iot` | **Seeded + Researched** | `AI,_DISCRETE,_COMPILER_DESIGN...pdf` (53p) → [seed-questions-ai-book-researched.ts](../src/data/seed-questions-ai-book-researched.ts) (28 Qs: 14 AI book + 14 AI/Cloud/IoT researched) + AI/Cloud Ch. Test |
+| 27 | Web Technology (HTML, CSS, PHP & JavaScript) | 456–483 | `web-technology` | **Seeded + Researched** | BB AD ICT + BUET Syllabi → [seed-questions-web-security.ts](../src/data/seed-questions-web-security.ts) (28 Qs) + Quick Cheat Sheet + Web Tech Ch. Test |
+| 28 | Cyber Security / Information Security | 484–490 | `cyber-security` | **Seeded + Researched** | OWASP Top 10:2025 + MIST Past Papers → [seed-questions-web-security.ts](../src/data/seed-questions-web-security.ts) (28 Qs + 1 existing = 29 Qs) + Cheat Sheet + Cyber Ch. Test |
+| 29–32 | IoT + Cloud Computing + Artificial Intelligence + Data Center | 491–506 | `ai-cloud-iot` | **Seeded + Researched** | [seed-questions-ai-book-researched.ts](../src/data/seed-questions-ai-book-researched.ts) (28 Qs) + [seed-questions-fintech-datacenter.ts](../src/data/seed-questions-fintech-datacenter.ts) (16 Data Center / Big Data / 5G / Quantum Qs) + 2 Cheat Sheets |
 | 33–35 | Discrete Math + Compiler Design + Automata & Graph Theory | 507–527 | `discrete-automata-compiler` | **Seeded + Researched** | `AI,_DISCRETE,_COMPILER_DESIGN...pdf` (53p) → [seed-questions-theory-book-researched.ts](../src/data/seed-questions-theory-book-researched.ts) (34 Theory/Numerical Qs) + Theory/Compiler Ch. Test |
 | 36–39 | VLSI + Numerical Analysis + Basic Electronics + Electrical Circuits | 528–546 | `digital-logic` / `discrete-automata-compiler` | **Seeded + Researched** | `AI,_DISCRETE,_COMPILER_DESIGN...pdf` (53p) → [seed-questions-theory-book-researched.ts](../src/data/seed-questions-theory-book-researched.ts) (4 VLSI/Electronics/Circuits Qs in `digital-logic` + Numerical in Theory) |
 | 40 | Acronym | 547–556 | `acronyms-it` | **Seeded + Researched** | `AI,_DISCRETE,_COMPILER_DESIGN...pdf` (53p) → [seed-questions-acronyms-book.ts](../src/data/seed-questions-acronyms-book.ts) (16 Qs: 10 tagged BD Bank/BCS + 6 researched IT/FinTech acronyms) |
 | — | Model Tests 01–10 | 557–601 | Mixed CSE | Pending PDF | Each set maps cleanly to a `ModelTest` preset |
 | — | Bank Pattern Past Papers (38 Sets, 2012–2026) | 653–1008 | Mixed CSE | Pending PDF | Tag `examPattern: "bank"`, `sourceCategory: "past_paper_set"` |
 | — | BCS & BPSC Pattern Past Papers (17 Sets) | 831–910 | Mixed CSE | Pending PDF | Tag `examPattern: "bcs_bpsc"` |
-| — | BUET Pattern Past Papers (20 Sets — Power Sector/ICT) | 911–944 | Mixed CSE | Pending PDF | Tag `examPattern: "buet"` |
-| — | Others Pattern (9 Sets — PGCB, BREB, BCC, NSI, BTRC) | 945–971 | Mixed CSE | Pending PDF | Tag `examPattern: "others"` |
-| — | Extra Part: Non-Departmental MCQ (Bangla, GK, English, Math) | 972–1012 | General | Pending PDF | Shared across Track A, B, C |
+| — | BUET / MIST Pattern Past Papers (Power Sector / ICT / Defense) | 911–944 | Mixed CSE | **Seeded (Partial)** | [seed-questions-mist-past-tech.ts](../src/data/seed-questions-mist-past-tech.ts) (12 verified Qs: DMTCL, DESCO, BOF, Army AP, BTRC) + MIST/BHTPA Combined Test |
+| — | Others Pattern (9 Sets — PGCB, BREB, BCC, NSI, BTRC) | 945–971 | Mixed CSE | **Seeded (Partial)** | Tagged in MIST Technical & Non-Tech packs (`BHTPA 2021`, `DWASA 2019`, `BTRC 2021`, `BRPL 2021`, `DNCC`, `PGCB`, `BREB`, `WZPDCL`, `DMTCL`, `BIWTA`, `SREDA`) |
+| — | Extra Part: Non-Departmental MCQ (Bangla, GK, English, Math) | 972–1012 | General | **Seeded (Partial)** | [seed-questions-mist-nontech.ts](../src/data/seed-questions-mist-nontech.ts) (48 verified past Non-Tech Qs shared across Track A, B, C) |
 
 ---
 
-## 2. General-Line (Strict Grade 9–11) & Computer Operator Books (Upcoming)
+## 2. General-Line (Strict Grade 9–11), FinTech/CBDC & Computer Operator Packs
 
 | Category / Book Type | Target Subjects | Current Atlas Count | Status |
 | :--- | :--- | :---: | :--- |
+| **FinTech, Bangladesh Payment Systems & CBDC (BB AD ICT)** | `banking-finance` | 24 new + 3 existing = **27 Qs** | **Seeded + Cheat Sheet + Chapter Test + BB AD ICT Prelim** |
 | **Computer Operator / Mudrakhorik / BCC Aptitude Guides** | `ms-office-ict`, `computer-fundamentals`, `acronyms-it` | 12 researched + 23 book | Expanding as PDFs arrive |
-| **Bangla Language & Literature (Gr 9–11 & BCS)** | `bangla` | 5 researched | Pending General Book PDFs |
-| **English Grammar & Vocabulary (BPSC & Bank SO)** | `english` | 5 researched | Pending General Book PDFs |
-| **General Mathematics & Mental Ability** | `general-math`, `mental-ability` | 5 researched | Pending General Book PDFs |
-| **Bangladesh & International Affairs + Constitution** | `bangladesh-affairs`, `international-affairs` | 5 researched | Pending General Book PDFs |
-| **Everyday Science & Banking/Finance/Audit** | `general-science`, `banking-finance` | 3 researched | Pending General Book PDFs |
+| **Bangla Language & Literature (Gr 9–11, MIST & BCS)** | `bangla` | 10 MIST past + 5 researched = **15 Qs** | Expanding as General PDFs arrive |
+| **English Grammar & Vocabulary (BPSC, MIST & Bank SO)** | `english` | 10 MIST past + 5 researched = **15 Qs** | Expanding as General PDFs arrive |
+| **General Mathematics & Mental Ability** | `general-math`, `mental-ability` | 12 MIST past + 5 researched = **17 Qs** | Expanding as General PDFs arrive |
+| **Bangladesh/ICT & International Affairs + Constitution** | `bangladesh-affairs`, `international-affairs` | 13 MIST past + 5 researched = **18 Qs** | Expanding as General PDFs arrive |
+| **Everyday Science & Engineering Units** | `general-science` | 3 MIST past + 2 researched = **5 Qs** | Expanding as General PDFs arrive |
 
 ---
 
