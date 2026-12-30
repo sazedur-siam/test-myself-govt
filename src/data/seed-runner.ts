@@ -6,6 +6,9 @@ import { Question } from "@/models/Question";
 import { StudyNote } from "@/models/StudyNote";
 import { Subject } from "@/models/Subject";
 import { User } from "@/models/User";
+import { SEED_QUESTIONS_ACRONYMS_ALL } from "./seed-questions-acronyms-book";
+import { SEED_QUESTIONS_AI_ALL } from "./seed-questions-ai-book-researched";
+import { SEED_QUESTIONS_ARCH_ALL } from "./seed-questions-arch-book-researched";
 import { SEED_QUESTIONS_BP_BOOK } from "./seed-questions-bp-book";
 import { SEED_QUESTIONS_CSE } from "./seed-questions-cse";
 import { SEED_QUESTIONS_DBMS_BOOK } from "./seed-questions-dbms-book";
@@ -24,6 +27,8 @@ import { SEED_QUESTIONS_JAVA_RESEARCHED } from "./seed-questions-java-researched
 import { SEED_QUESTIONS_OPS } from "./seed-questions-ops";
 import { SEED_QUESTIONS_OS_LINUX_BOOK } from "./seed-questions-os-linux-book";
 import { SEED_QUESTIONS_OS_LINUX_RESEARCHED } from "./seed-questions-os-linux-researched";
+import { SEED_QUESTIONS_SE_ALL } from "./seed-questions-se-book-researched";
+import { SEED_QUESTIONS_THEORY_ALL } from "./seed-questions-theory-book-researched";
 import { SEED_SUBJECTS } from "./seed-subjects";
 
 export async function runSeed() {
@@ -95,6 +100,11 @@ export async function runSeed() {
     ...SEED_QUESTIONS_DLD_RESEARCHED,
     ...SEED_QUESTIONS_DCN_BOOK,
     ...SEED_QUESTIONS_DCN_RESEARCHED,
+    ...SEED_QUESTIONS_SE_ALL,
+    ...SEED_QUESTIONS_ARCH_ALL,
+    ...SEED_QUESTIONS_AI_ALL,
+    ...SEED_QUESTIONS_THEORY_ALL,
+    ...SEED_QUESTIONS_ACRONYMS_ALL,
     ...SEED_QUESTIONS_CSE,
     ...SEED_QUESTIONS_OPS,
     ...SEED_QUESTIONS_GENERAL,
@@ -219,6 +229,30 @@ export async function runSeed() {
       markdown:
         "### Common CIDR Masks\n| Prefix | Mask | Total IPs | Usable Hosts |\n| :--- | :--- | :---: | :---: |\n| `/24` | `255.255.255.0` | 256 | 254 |\n| `/25` | `255.255.255.128` | 128 | 126 |\n| `/26` | `255.255.255.192` | 64 | **62** |\n| `/27` | `255.255.255.224` | 32 | 30 |\n| `/28` | `255.255.255.240` | 16 | **14** |\n| `/30` | `255.255.255.252` | 4 | 2 (Point-to-Point) |\n\n### Routing Administrative Distance\n`Connected (0) < Static (1) < eBGP (20) < EIGRP (90) < OSPF (110) < RIP (120)`",
       bookSource: { bookTitle: "Core IT Study Notes", page: 295 },
+    },
+    {
+      slug: "se-sdlc-cohesion-testing-cheat-sheet",
+      subjectSlug: "software-engineering",
+      title: "Software Engineering Quick Sheet: Cohesion, Coupling, Testing & SOLID",
+      markdown:
+        "### Good Design Rule: **High Cohesion, Low Coupling**\n- **Cohesion (Best → Worst):** Functional > Sequential > Communicational > Procedural > Temporal > Logical > Coincidental\n- **Coupling (Best → Worst):** Data < Stamp < Control < External < Common < Content\n\n### Testing & Maintenance Matrix\n| Concept | Key Rule |\n| :--- | :--- |\n| **Verification vs Validation** | Building the product right (Specs) vs Building the right product (User needs) |\n| **Black-Box vs White-Box** | Boundary Value / Equivalence Partitioning vs Cyclomatic Complexity $V(G)=E-N+2$ |\n| **Alpha vs Beta** | Developer site (internal) vs Customer site (real users) |\n| **4 Maintenance Types** | Corrective (bugs), Adaptive (env), **Perfective (most costly, new features)**, Preventive |",
+      bookSource: { bookTitle: "Core IT Study Notes", page: 410 },
+    },
+    {
+      slug: "arch-8086-pipeline-cache-cheat-sheet",
+      subjectSlug: "computer-architecture",
+      title: "Computer Architecture & 8086 Quick Sheet: Pipelines, Cache & Memory",
+      markdown:
+        "### 8086 Microprocessor Essentials\n- **16-bit CPU** with **20-bit Address Bus** (1 MB RAM) and **6-byte Instruction Queue** (BIU + EU)\n- **Physical Address:** $\\text{Segment} \\times 16 + \\text{Offset}$ (e.g., `2000h:0500h` → `20500h`)\n- **Flags (9 active):** 6 Status (`CF, PF, AF, ZF, SF, OF`) + 3 Control (`TF, IF, DF`)\n\n### Pipelining, Cache & Performance\n- **$k$-stage Pipeline:** $n$ instructions take **$k + n - 1$** cycles (ideal speedup $\\to k$)\n- **Amdahl's Law:** $S = \\frac{1}{(1-p) + p/s}$\n- **3 C's of Cache Misses:** Compulsory (cold), Capacity (size), Conflict (mapping)\n- **Flynn's Taxonomy:** SISD, SIMD (GPUs/vector), MISD (rare), MIMD (multicore)",
+      bookSource: { bookTitle: "Core IT Study Notes", page: 445 },
+    },
+    {
+      slug: "theory-chomsky-compiler-cheat-sheet",
+      subjectSlug: "discrete-automata-compiler",
+      title: "Theory of Computation & Compiler Cheat Sheet: Chomsky, Phases & Graphs",
+      markdown:
+        "### Chomsky Hierarchy\n| Type | Language | Automaton | Closure Trap |\n| :---: | :--- | :--- | :--- |\n| **3** | Regular | DFA / NFA | Closed under ALL (Union, Intersect, Comp) |\n| **2** | Context-Free | Pushdown (PDA) | **NOT** closed under Intersect or Complement |\n| **1** | Context-Sensitive | Linear Bounded (LBA) | $a^n b^n c^n$ |\n| **0** | Recursively Enumerable | Turing Machine | Halting Problem is **Undecidable** |\n\n### 6 Compiler Phases & Graph Formulas\n- **Order:** Lexical (FA) → Syntax (CFG) → Semantic → Intermediate Code (TAC) → Optimization → Code Gen\n- **Graphs:** $\\sum \\deg(v)=2|E|$ • Planar: $V - E + F = 2$ ($K_5, K_{3,3}$ non-planar) • Eulerian Circuit = all even degrees",
+      bookSource: { bookTitle: "Core IT Study Notes", page: 512 },
     },
   ];
   for (const n of notes) {
@@ -457,6 +491,106 @@ export async function runSeed() {
           questionIds: pickBy(
             (q) => q.subjectSlug === "computer-networking",
             55
+          ),
+        },
+      ],
+    },
+    {
+      slug: "software-engineering-chapter-test",
+      title: "Software Engineering & Architecture — Chapter Model Test",
+      titleBn: "সফটওয়্যার ইঞ্জিনিয়ারিং ও আর্কিটেকচার — অধ্যায়ভিত্তিক মডেল টেস্ট",
+      description:
+        "35+ Bank, BPSC & BUET MCQs covering SDLC (Waterfall, Spiral, Agile/Scrum), Cohesion & Coupling, SRS, Testing (Black/White-box, Cyclomatic Complexity), Maintenance, SOLID, Design Patterns & Microservices.",
+      trackSlug: "technical-ict-8-10" as const,
+      examPattern: "bank" as const,
+      examType: "chapter_model_test" as const,
+      durationMinutes: 30,
+      markPerQuestion: 1,
+      negativeMarkPerWrong: 0.25,
+      passPercentage: 50,
+      shuffleQuestions: false,
+      sections: [
+        {
+          title: "Software Engineering, Architecture, Testing & Design Patterns",
+          subjectSlug: "software-engineering",
+          questionIds: pickBy(
+            (q) => q.subjectSlug === "software-engineering",
+            40
+          ),
+        },
+      ],
+    },
+    {
+      slug: "computer-architecture-chapter-test",
+      title: "Computer Architecture & 8086 Microprocessor — Chapter Model Test",
+      titleBn: "কম্পিউটার আর্কিটেকচার ও ৮০৮৬ মাইক্রোপ্রসেসর — অধ্যায়ভিত্তিক মডেল টেস্ট",
+      description:
+        "34+ BUET, BPSC & Bank IT MCQs covering Instruction Cycles, Addressing Modes, RISC/CISC, Pipelining & Hazards, Cache Mapping/Write Policies, Amdahl's Law, Flynn's Taxonomy, 8086 Segmentation/Flags & 8237 DMA.",
+      trackSlug: "technical-ict-8-10" as const,
+      examPattern: "buet" as const,
+      examType: "chapter_model_test" as const,
+      durationMinutes: 30,
+      markPerQuestion: 1,
+      negativeMarkPerWrong: 0.25,
+      passPercentage: 50,
+      shuffleQuestions: false,
+      sections: [
+        {
+          title: "Computer Architecture, Pipelining, Cache & 8086 Microprocessor",
+          subjectSlug: "computer-architecture",
+          questionIds: pickBy(
+            (q) => q.subjectSlug === "computer-architecture",
+            40
+          ),
+        },
+      ],
+    },
+    {
+      slug: "ai-cloud-iot-chapter-test",
+      title: "Artificial Intelligence, Cloud & IoT — Chapter Model Test",
+      titleBn: "কৃত্রিম বুদ্ধিমত্তা, ক্লাউড ও আইওটি — অধ্যায়ভিত্তিক মডেল টেস্ট",
+      description:
+        "28+ Bank, BPSC & BUET MCQs covering AI Search (Minimax, Alpha-Beta, A*), Expert Systems, CNNs, ML Metrics & Overfitting, Transformers/RAG, IaaS/PaaS/SaaS, Docker/Kubernetes & MQTT/Edge IoT.",
+      trackSlug: "technical-ict-8-10" as const,
+      examPattern: "bank" as const,
+      examType: "chapter_model_test" as const,
+      durationMinutes: 25,
+      markPerQuestion: 1,
+      negativeMarkPerWrong: 0.25,
+      passPercentage: 50,
+      shuffleQuestions: false,
+      sections: [
+        {
+          title: "AI, Machine Learning, Cloud Computing & IoT",
+          subjectSlug: "ai-cloud-iot",
+          questionIds: pickBy(
+            (q) => q.subjectSlug === "ai-cloud-iot",
+            35
+          ),
+        },
+      ],
+    },
+    {
+      slug: "discrete-automata-compiler-chapter-test",
+      title: "Discrete Math, Automata & Compiler Design — Chapter Model Test",
+      titleBn: "ডিসক্রিট ম্যাথ, অটোমাটা ও কম্পাইলার ডিজাইন — অধ্যায়ভিত্তিক মডেল টেস্ট",
+      description:
+        "34+ BUET & BPSC IT MCQs covering Relations/Posets, Graph Theory (Euler/Planar/Bridges), Chomsky Hierarchy, NFA/DFA/PDA/TM, Decidability, 6 Compiler Phases, LL/LR Parsing, Optimization & Numerical Methods.",
+      trackSlug: "technical-ict-8-10" as const,
+      examPattern: "buet" as const,
+      examType: "chapter_model_test" as const,
+      durationMinutes: 35,
+      markPerQuestion: 1,
+      negativeMarkPerWrong: 0.25,
+      passPercentage: 50,
+      shuffleQuestions: false,
+      sections: [
+        {
+          title: "Discrete Math, Automata Theory, Compiler Design & Numerical Analysis",
+          subjectSlug: "discrete-automata-compiler",
+          questionIds: pickBy(
+            (q) => q.subjectSlug === "discrete-automata-compiler",
+            45
           ),
         },
       ],

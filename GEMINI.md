@@ -94,10 +94,15 @@ g:\Projects\test-myself-govt\
     │   ├── seed-questions-os-linux-researched.ts # Researched OS fork/TLB/Scheduling & Linux Inodes/umask/CLI (22 Qs)
     │   ├── seed-questions-dld-researched.ts  # Researched DLD Gray, IEEE-754, K-Maps, MUX, FSM & Hamming (18 Qs)
     │   ├── seed-questions-dcn-researched.ts  # Researched Data Comm & Networking TCP/OSPF/DNS/HTTP3/VLAN (24 Qs)
+    │   ├── seed-questions-se-book-researched.ts     # Software Eng & Architecture extracted (20) + researched (16) (36 Qs)
+    │   ├── seed-questions-arch-book-researched.ts   # Computer Arch & 8086 Microprocessor extracted (18) + researched (16) (34 Qs)
+    │   ├── seed-questions-ai-book-researched.ts     # AI, Cloud & IoT extracted (14) + researched (14) (28 Qs)
+    │   ├── seed-questions-theory-book-researched.ts # Discrete, Automata, Compiler, Numerical, VLSI & Circuits (38 Qs)
+    │   ├── seed-questions-acronyms-book.ts          # BD Bank/BCS tagged & researched IT/FinTech Acronyms (16 Qs)
     │   ├── seed-questions-cse.ts          # Researched Track A CSE/IT (21 Qs)
     │   ├── seed-questions-ops.ts          # Researched Track B Computer Operator/Typist (12 Qs)
     │   ├── seed-questions-general.ts      # Researched Track C Strict Grade 9–11 General (23 Qs)
-    │   └── seed-runner.ts                 # Idempotent upserter (Admin/Super Admin + Subjects + 480 Qs + Notes + 13 Preset Tests)
+    │   └── seed-runner.ts                 # Idempotent upserter (Admin/Super Admin + Subjects + 632 Qs + Notes + 17 Preset Tests)
     ├── components/
     │   ├── AppShell.tsx                # Sidebar navigation, RBAC links, theme toggle
     │   ├── Icons.tsx                   # Central Material UI icon exports (subpath tree-shaken)
