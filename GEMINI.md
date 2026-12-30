@@ -83,13 +83,15 @@ g:\Projects\test-myself-govt\
     │   ├── seed-questions-bp-book.ts      # C/C++ & OOP extracted set (32 verified Qs)
     │   ├── seed-questions-java-book.ts    # Java extracted set (32 verified Qs)
     │   ├── seed-questions-dsa-book.ts     # Data Structures & Algorithms extracted set (38 verified Qs)
+    │   ├── seed-questions-dbms-book.ts    # DBMS & SQL extracted set (42 verified Qs)
     │   ├── seed-questions-it-researched.ts   # Researched CF/Architecture (7 Qs) & C/C++ OOP (8 Qs)
     │   ├── seed-questions-java-researched.ts # Researched Java JVM, Collections, Concurrency & Streams (25 Qs)
     │   ├── seed-questions-dsa-researched.ts  # Researched DSA Master Theorem, Heaps, Graphs, DP & KMP (22 Qs)
+    │   ├── seed-questions-dbms-researched.ts # Researched DBMS Isolation, 2PL, WAL, B+ Tree, Window Fns & SQL Traps (23 Qs)
     │   ├── seed-questions-cse.ts          # Researched Track A CSE/IT (21 Qs)
     │   ├── seed-questions-ops.ts          # Researched Track B Computer Operator/Typist (12 Qs)
     │   ├── seed-questions-general.ts      # Researched Track C Strict Grade 9–11 General (23 Qs)
-    │   └── seed-runner.ts                 # Idempotent upserter (Admin/Super Admin + Subjects + 243 Qs + Notes + 8 Preset Tests)
+    │   └── seed-runner.ts                 # Idempotent upserter (Admin/Super Admin + Subjects + 308 Qs + Notes + 9 Preset Tests)
     ├── components/
     │   ├── AppShell.tsx                # Sidebar navigation, RBAC links, theme toggle
     │   ├── Icons.tsx                   # Central Material UI icon exports (subpath tree-shaken)

@@ -8,6 +8,8 @@ import { Subject } from "@/models/Subject";
 import { User } from "@/models/User";
 import { SEED_QUESTIONS_BP_BOOK } from "./seed-questions-bp-book";
 import { SEED_QUESTIONS_CSE } from "./seed-questions-cse";
+import { SEED_QUESTIONS_DBMS_BOOK } from "./seed-questions-dbms-book";
+import { SEED_QUESTIONS_DBMS_RESEARCHED } from "./seed-questions-dbms-researched";
 import { SEED_QUESTIONS_DSA_BOOK } from "./seed-questions-dsa-book";
 import { SEED_QUESTIONS_DSA_RESEARCHED } from "./seed-questions-dsa-researched";
 import { SEED_QUESTIONS_GENERAL } from "./seed-questions-general";
@@ -79,6 +81,8 @@ export async function runSeed() {
     ...SEED_QUESTIONS_JAVA_RESEARCHED,
     ...SEED_QUESTIONS_DSA_BOOK,
     ...SEED_QUESTIONS_DSA_RESEARCHED,
+    ...SEED_QUESTIONS_DBMS_BOOK,
+    ...SEED_QUESTIONS_DBMS_RESEARCHED,
     ...SEED_QUESTIONS_CSE,
     ...SEED_QUESTIONS_OPS,
     ...SEED_QUESTIONS_GENERAL,
@@ -171,6 +175,14 @@ export async function runSeed() {
       markdown:
         "| Algorithm | Best | Average | Worst | Space | Stable |\n| :--- | :--- | :--- | :--- | :--- | :--- |\n| **Binary Search** | $O(1)$ | $O(\\log n)$ | $O(\\log n)$ | $O(1)$ | N/A |\n| **Bubble Sort (opt)** | $O(n)$ | $O(n^2)$ | $O(n^2)$ | $O(1)$ | Yes |\n| **Insertion Sort** | $O(n)$ | $O(n^2)$ | $O(n^2)$ | $O(1)$ | Yes |\n| **Selection Sort** | $O(n^2)$ | $O(n^2)$ | $O(n^2)$ | $O(1)$ | No |\n| **Merge Sort** | $O(n\\log n)$ | $O(n\\log n)$ | $O(n\\log n)$ | $O(n)$ | Yes |\n| **Quick Sort** | $O(n\\log n)$ | $O(n\\log n)$ | $O(n^2)$ | $O(\\log n)$ | No |\n| **Heap Sort** | $O(n\\log n)$ | $O(n\\log n)$ | $O(n\\log n)$ | $O(1)$ | No |",
       bookSource: { bookTitle: "Core IT Study Notes", page: 169 },
+    },
+    {
+      slug: "dbms-normalization-isolation-sql-cheat-sheet",
+      subjectSlug: "dbms-sql",
+      title: "DBMS & SQL Cheat Sheet: Normal Forms, Isolation Levels & Execution Order",
+      markdown:
+        "### Normal Forms\n| NF | Eliminates | Rule |\n| :--- | :--- | :--- |\n| **1NF** | Repeating groups | Atomic attribute values |\n| **2NF** | Partial dependency | Full FD on whole candidate key |\n| **3NF** | Transitive dependency | Non-key → non-key removed |\n| **BCNF** | Determinant anomalies | Every determinant is a superkey |\n| **4NF / 5NF** | MVD / Join dependency | Independent multivalued facts split |\n\n### SQL Logical Execution Order\n`FROM / JOIN` → `WHERE` → `GROUP BY` → `HAVING` → `SELECT / DISTINCT` → `ORDER BY` → `LIMIT`",
+      bookSource: { bookTitle: "Core IT Study Notes", page: 201 },
     },
   ];
   for (const n of notes) {
@@ -284,6 +296,31 @@ export async function runSeed() {
           questionIds: pickBy(
             (q) => q.subjectSlug === "dsa",
             65
+          ),
+        },
+      ],
+    },
+    {
+      slug: "dbms-sql-chapter-test",
+      title: "Database Management System & SQL — Chapter Model Test",
+      titleBn: "ডাটাবেস ম্যানেজমেন্ট ও এসকিউএল — অধ্যায়ভিত্তিক মডেল টেস্ট",
+      description:
+        "70 Bank, BPSC & BUET MCQs covering ER Mapping, Keys, 1NF–5NF/BCNF, Relational Algebra, ACID & Isolation Levels, Strict 2PL, WAL, B+ Tree Indexing, Window Functions, NULL Traps & SQL Tracing.",
+      trackSlug: "technical-ict-8-10" as const,
+      examPattern: "bank" as const,
+      examType: "chapter_model_test" as const,
+      durationMinutes: 50,
+      markPerQuestion: 1,
+      negativeMarkPerWrong: 0.25,
+      passPercentage: 50,
+      shuffleQuestions: false,
+      sections: [
+        {
+          title: "DBMS Theory, Normalization, Transactions & SQL Queries",
+          subjectSlug: "dbms-sql",
+          questionIds: pickBy(
+            (q) => q.subjectSlug === "dbms-sql",
+            75
           ),
         },
       ],
