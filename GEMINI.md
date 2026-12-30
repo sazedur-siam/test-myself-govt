@@ -110,10 +110,12 @@ g:\Projects\test-myself-govt\
     │   ├── seed-questions-non-dept-2024.ts          # 2024–25 Bank/Grade 9–11 Non-Dept (Bangla, GK, Eng, Math) (50 Qs)
     │   ├── seed-questions-nondept-top-part1.ts      # Top 50 Bangla, Top 50 Bangladesh Affairs, Top 50 Intl Affairs (150 Qs)
     │   ├── seed-questions-nondept-top-part2.ts      # Top 50 Math, Top 50 English, Top 50 GK & Basic IT (150 Qs)
+    │   ├── seed-questions-nondept-unique-part1.ts   # Unique 50 Bangla, BD Affairs (FY 26-27), Intl Affairs (2026) (150 Qs)
+    │   ├── seed-questions-nondept-unique-part2.ts   # Unique 50 Math, English, GK/Science/Basic IT (150 Qs)
     │   ├── seed-questions-cse.ts          # Researched Track A CSE/IT (21 Qs)
     │   ├── seed-questions-ops.ts          # Researched Track B Computer Operator/Typist (12 Qs)
     │   ├── seed-questions-general.ts      # Researched Track C Strict Grade 9–11 General (23 Qs)
-    │   └── seed-runner.ts                 # Idempotent upserter (Admin/Super Admin + Subjects + 1,293 Qs + 18 Notes + 33 Preset Tests)
+    │   └── seed-runner.ts                 # Idempotent upserter (Admin/Super Admin + Subjects + 1,593 Qs + 18 Notes + 39 Preset Tests)
     ├── components/
     │   ├── AppShell.tsx                # Sidebar navigation, RBAC links, theme toggle
     │   ├── Icons.tsx                   # Central Material UI icon exports (subpath tree-shaken)

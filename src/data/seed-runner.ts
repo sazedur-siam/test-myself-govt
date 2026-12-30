@@ -45,6 +45,16 @@ import {
   SEED_TOP_50_GK_BASIC_IT,
   SEED_TOP_50_MATH,
 } from "./seed-questions-nondept-top-part2";
+import {
+  SEED_UNIQUE_50_BANGLA,
+  SEED_UNIQUE_50_BD_AFFAIRS,
+  SEED_UNIQUE_50_INTL_AFFAIRS,
+} from "./seed-questions-nondept-unique-part1";
+import {
+  SEED_UNIQUE_50_ENGLISH,
+  SEED_UNIQUE_50_GK_BASIC_IT,
+  SEED_UNIQUE_50_MATH,
+} from "./seed-questions-nondept-unique-part2";
 import { SEED_QUESTIONS_OPS } from "./seed-questions-ops";
 import { SEED_QUESTIONS_OS_LINUX_BOOK } from "./seed-questions-os-linux-book";
 import { SEED_QUESTIONS_OS_LINUX_RESEARCHED } from "./seed-questions-os-linux-researched";
@@ -147,6 +157,12 @@ export async function runSeed() {
     ...SEED_TOP_50_MATH,
     ...SEED_TOP_50_ENGLISH,
     ...SEED_TOP_50_GK_BASIC_IT,
+    ...SEED_UNIQUE_50_BANGLA,
+    ...SEED_UNIQUE_50_BD_AFFAIRS,
+    ...SEED_UNIQUE_50_INTL_AFFAIRS,
+    ...SEED_UNIQUE_50_MATH,
+    ...SEED_UNIQUE_50_ENGLISH,
+    ...SEED_UNIQUE_50_GK_BASIC_IT,
     ...SEED_QUESTIONS_CSE,
     ...SEED_QUESTIONS_OPS,
     ...SEED_QUESTIONS_GENERAL,
@@ -351,7 +367,7 @@ export async function runSeed() {
 
   // 5. Build Preset Model Tests referencing seeded Question IDs
   const allDocs = await Question.find({ status: "published" })
-    .select("_id subjectSlug sourceCategory applicableTracks examPattern")
+    .select("_id subjectSlug sourceCategory applicableTracks examPattern bookSource")
     .lean();
 
   const pickBy = (fn: (q: (typeof allDocs)[number]) => boolean, max = 30) =>
@@ -1141,6 +1157,96 @@ export async function runSeed() {
           ],
         },
       ],
+    },
+    {
+      slug: "unique-50-bangla-set2",
+      title: "Top 50 Unique Bangla — Practice Set #02",
+      titleBn: "শীর্ষ ৫০ বাংলা (সেট ০২) — ব্যাকরণ ও সাহিত্য",
+      description: "50 unique Bangla grammar, spelling, sandhi, samas, karok, idioms, and classic literature MCQs.",
+      trackSlug: "general-9-11" as const,
+      examPattern: "general_9_11" as const,
+      examType: "chapter_model_test" as const,
+      durationMinutes: 35,
+      markPerQuestion: 1,
+      negativeMarkPerWrong: 0.25,
+      passPercentage: 50,
+      shuffleQuestions: false,
+      sections: [{ title: "Bangla Grammar & Literature (Set 2)", subjectSlug: "bangla", questionIds: pickBy((q) => q.bookSource?.section === "Unique 50 Bangla", 50) }],
+    },
+    {
+      slug: "unique-50-bd-affairs-set2",
+      title: "Top 50 Unique Bangladesh Affairs (FY 2026–27 & Core) — Set #02",
+      titleBn: "শীর্ষ ৫০ বাংলাদেশ বিষয়াবলি (বাজেট ২০২৬–২৭ ও মৌলিক) — সেট ০২",
+      description: "FY 2026–27 budget, 13th Parliament, Rooppur grid sync, Jamuna Railway Bridge, Constitution, Liberation War & Geography.",
+      trackSlug: "general-9-11" as const,
+      examPattern: "general_9_11" as const,
+      examType: "chapter_model_test" as const,
+      durationMinutes: 35,
+      markPerQuestion: 1,
+      negativeMarkPerWrong: 0.25,
+      passPercentage: 50,
+      shuffleQuestions: false,
+      sections: [{ title: "Bangladesh Affairs (Set 2)", subjectSlug: "bangladesh-affairs", questionIds: pickBy((q) => q.bookSource?.section === "Unique 50 Bangladesh Affairs", 50) }],
+    },
+    {
+      slug: "unique-50-intl-affairs-set2",
+      title: "Top 50 Unique International Affairs (2026 & Core) — Set #02",
+      titleBn: "শীর্ষ ৫০ আন্তর্জাতিক বিষয়াবলি (২০২৬ ও মৌলিক) — সেট ০২",
+      description: "2026 Nobel/Ballon d'Or/Winter Olympics/World Cup, COP31/32, BRICS 2027, UN HQ, straits, capitals & treaties.",
+      trackSlug: "general-9-11" as const,
+      examPattern: "general_9_11" as const,
+      examType: "chapter_model_test" as const,
+      durationMinutes: 35,
+      markPerQuestion: 1,
+      negativeMarkPerWrong: 0.25,
+      passPercentage: 50,
+      shuffleQuestions: false,
+      sections: [{ title: "International Affairs (Set 2)", subjectSlug: "international-affairs", questionIds: pickBy((q) => q.bookSource?.section === "Unique 50 International Affairs", 50) }],
+    },
+    {
+      slug: "unique-50-math-set2",
+      title: "Top 50 Unique Mathematics — Practice Set #02",
+      titleBn: "শীর্ষ ৫০ সাধারণ গণিত — সেট ০২",
+      description: "50 unique math MCQs covering percentages, interest, ratios, trains, work, algebra, logs, combinatorics, probability & geometry.",
+      trackSlug: "general-9-11" as const,
+      examPattern: "general_9_11" as const,
+      examType: "chapter_model_test" as const,
+      durationMinutes: 45,
+      markPerQuestion: 1,
+      negativeMarkPerWrong: 0.25,
+      passPercentage: 50,
+      shuffleQuestions: false,
+      sections: [{ title: "General Mathematics (Set 2)", subjectSlug: "general-math", questionIds: pickBy((q) => q.bookSource?.section === "Unique 50 Mathematics", 50) }],
+    },
+    {
+      slug: "unique-50-english-set2",
+      title: "Top 50 Unique English — Practice Set #02",
+      titleBn: "শীর্ষ ৫০ ইংরেজি — সেট ০২",
+      description: "50 unique English MCQs on prepositions, SVA, tenses, spelling, synonyms/antonyms, idioms, voice, narration & analogies.",
+      trackSlug: "general-9-11" as const,
+      examPattern: "general_9_11" as const,
+      examType: "chapter_model_test" as const,
+      durationMinutes: 35,
+      markPerQuestion: 1,
+      negativeMarkPerWrong: 0.25,
+      passPercentage: 50,
+      shuffleQuestions: false,
+      sections: [{ title: "English Language & Grammar (Set 2)", subjectSlug: "english", questionIds: pickBy((q) => q.bookSource?.section === "Unique 50 English", 50) }],
+    },
+    {
+      slug: "unique-50-gk-basic-it-set2",
+      title: "Top 50 Unique GK, Science & Basic IT — Set #02",
+      titleBn: "শীর্ষ ৫০ জিকে, বিজ্ঞান ও বেসিক আইটি — সেট ০২",
+      description: "50 unique MCQs spanning HTTP/HTTPS/SMTP/DHCP/IPv4/IPv6, MS Office, ASCII, logic gates, SI units, chemistry, biology & astronomy.",
+      trackSlug: "general-9-11" as const,
+      examPattern: "general_9_11" as const,
+      examType: "chapter_model_test" as const,
+      durationMinutes: 30,
+      markPerQuestion: 1,
+      negativeMarkPerWrong: 0.25,
+      passPercentage: 50,
+      shuffleQuestions: false,
+      sections: [{ title: "GK, Everyday Science & Basic IT (Set 2)", subjectSlug: "general-science", questionIds: pickBy((q) => q.bookSource?.section === "Unique 50 GK & Basic IT", 50) }],
     },
     {
       slug: "assistant-programmer-prelim-01",
