@@ -103,10 +103,12 @@ g:\Projects\test-myself-govt\
     │   ├── seed-questions-fintech-datacenter.ts     # BD Payments/FinTech/CBDC (24 Qs) & Data Center/Big Data/5G (16 Qs) (40 Qs)
     │   ├── seed-questions-mist-past-tech.ts         # MIST/BUET Past Technical CSE (DMTCL, DESCO, BOF, Army AP, BTRC) (12 Qs)
     │   ├── seed-questions-mist-nontech.ts           # MIST/Power Sector Past Non-Tech (Bangla, Eng, Math, IQ, ICT GK, Intl, Sci) (48 Qs)
+    │   ├── seed-questions-bpsc-49th-special.ts      # 49th BCS (Special) CSE-971 & ICT-281 (Oct 2025) (45 Qs)
+    │   ├── seed-questions-bcs-prelim-2026.ts        # 50th BCS Prelim 2026 + 47th–40th BCS + Researched BPSC AP (32 Qs)
     │   ├── seed-questions-cse.ts          # Researched Track A CSE/IT (21 Qs)
     │   ├── seed-questions-ops.ts          # Researched Track B Computer Operator/Typist (12 Qs)
     │   ├── seed-questions-general.ts      # Researched Track C Strict Grade 9–11 General (23 Qs)
-    │   └── seed-runner.ts                 # Idempotent upserter (Admin/Super Admin + Subjects + 788 Qs + 16 Notes + 22 Preset Tests)
+    │   └── seed-runner.ts                 # Idempotent upserter (Admin/Super Admin + Subjects + 865 Qs + 17 Notes + 24 Preset Tests)
     ├── components/
     │   ├── AppShell.tsx                # Sidebar navigation, RBAC links, theme toggle
     │   ├── Icons.tsx                   # Central Material UI icon exports (subpath tree-shaken)

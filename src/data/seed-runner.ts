@@ -9,7 +9,9 @@ import { User } from "@/models/User";
 import { SEED_QUESTIONS_ACRONYMS_ALL } from "./seed-questions-acronyms-book";
 import { SEED_QUESTIONS_AI_ALL } from "./seed-questions-ai-book-researched";
 import { SEED_QUESTIONS_ARCH_ALL } from "./seed-questions-arch-book-researched";
+import { SEED_QUESTIONS_BCS_PRELIM_2026 } from "./seed-questions-bcs-prelim-2026";
 import { SEED_QUESTIONS_BP_BOOK } from "./seed-questions-bp-book";
+import { SEED_QUESTIONS_BPSC_49TH_SPECIAL } from "./seed-questions-bpsc-49th-special";
 import { SEED_QUESTIONS_CSE } from "./seed-questions-cse";
 import { SEED_QUESTIONS_DBMS_BOOK } from "./seed-questions-dbms-book";
 import { SEED_QUESTIONS_DBMS_RESEARCHED } from "./seed-questions-dbms-researched";
@@ -121,6 +123,8 @@ export async function runSeed() {
     ...SEED_QUESTIONS_DATACENTER_EMERGING_ALL,
     ...SEED_QUESTIONS_MIST_TECH_ALL,
     ...SEED_QUESTIONS_MIST_NONTECH_ALL,
+    ...SEED_QUESTIONS_BPSC_49TH_SPECIAL,
+    ...SEED_QUESTIONS_BCS_PRELIM_2026,
     ...SEED_QUESTIONS_CSE,
     ...SEED_QUESTIONS_OPS,
     ...SEED_QUESTIONS_GENERAL,
@@ -301,6 +305,14 @@ export async function runSeed() {
       markdown:
         "### Uptime Institute Data Center Tiers\n| Tier | Redundancy Level | Availability |\n| :---: | :--- | :---: |\n| **Tier I** | Basic Site Infrastructure | ~99.671% |\n| **Tier II** | Redundant Capacity Components | ~99.741% |\n| **Tier III** | Concurrently Maintainable | ~99.982% |\n| **Tier IV** | **Fault Tolerant** (BD National DC, 2019) | **~99.995%** |\n\n### Key Metrics & Stack\n- **PUE** = $\\text{Total Facility Energy} / \\text{IT Equipment Energy}$ (ideal $\\to 1.0$)\n- **RTO** = Max tolerable **downtime** • **RPO** = Max tolerable **data-loss age**\n- **Type 1 Hypervisor** (Bare-metal: ESXi, Hyper-V, KVM) vs **Type 2** (Hosted: VirtualBox)\n- **SAN** (Block-level FC/iSCSI) vs **NAS** (File-level NFS/SMB) vs **DAS**\n- **Big Data 5 Vs:** Volume, Velocity, Variety, Veracity, Value • **Spark** (in-memory) • **Kafka** (event streaming)",
       bookSource: { bookTitle: "Core IT Study Notes", page: 500 },
+    },
+    {
+      slug: "bpsc-bcs-latest-trends-cheat-sheet",
+      subjectSlug: "computer-fundamentals",
+      title: "BPSC & BCS Latest Exam Pattern Cheat Sheet (49th Special & 50th Prelim)",
+      markdown:
+        "### Must-Remember BPSC Formulas & Traps\n| Concept | Rule / Formula |\n| :--- | :--- |\n| **Queuing Delay ($k$-th packet)** | $(k - 1) \\times \\frac{\\text{Packet Size (bits)}}{\\text{Bandwidth (bps)}}$ |\n| **EAT (Cache + Memory)** | $h \\cdot t_c + (1 - h)(t_c + t_m)$ (non-simultaneous) |\n| **Shannon Capacity** | $C = B \\log_2(1 + \\text{SNR})$ |\n| **0-Based Heap / Tree** | Left $= 2i + 1$, Right $= 2i + 2$, Parent $= \\lfloor (i-1)/2 \\rfloor$ |\n| **Planar Graph / Tree** | Simple planar ($V\\ge 3$): $E \\le 3V - 6$ • Tree: $v = e + 1$ |\n| **8085 vs 8086** | 8085: 8-bit CPU, 16-bit addr (64 KB) • 8086: 16-bit CPU, 20-bit addr (1 MB) |\n| **IEEE Standards** | Ethernet `802.3` • Wi-Fi `802.11` • Bluetooth `802.15` • WiMAX `802.16` |",
+      bookSource: { bookTitle: "Core IT Study Notes", page: 831 },
     },
   ];
   for (const n of notes) {
@@ -809,6 +821,74 @@ export async function runSeed() {
             ...pickBy((q) => q.subjectSlug === "bangladesh-affairs", 3),
             ...pickBy((q) => q.subjectSlug === "general-science", 2),
           ],
+        },
+      ],
+    },
+    {
+      slug: "49th-bcs-special-cse-971",
+      title: "49th BCS (Special) CSE-971 — Past Exam Simulation (-0.50 Neg)",
+      titleBn: "৪৯তম বিসিএস (বিশেষ) CSE-971 — পূর্ণাঙ্গ প্যাটার্ন টেস্ট (-০.৫০ নেগেটিভ)",
+      description:
+        "Authentic BPSC CSE-971 & ICT-281 simulation (Exam: 10 Oct 2025) with strict -0.50 negative marking across Networking, DLD, Architecture, DSA, Numerical Analysis, Compiler, OS, DBMS & AI/ML.",
+      trackSlug: "technical-ict-8-10" as const,
+      examPattern: "bcs_bpsc" as const,
+      examType: "preset_model_test" as const,
+      durationMinutes: 40,
+      markPerQuestion: 1,
+      negativeMarkPerWrong: 0.5,
+      passPercentage: 50,
+      shuffleQuestions: false,
+      sections: [
+        {
+          title: "49th BCS (Special) CSE-971 & BPSC Pattern MCQs",
+          subjectSlug: "dsa",
+          questionIds: pickBy(
+            (q) =>
+              q.examPattern === "bcs_bpsc" &&
+              [
+                "computer-networking",
+                "data-communication",
+                "web-technology",
+                "computer-architecture",
+                "digital-logic",
+                "dsa",
+                "discrete-automata-compiler",
+                "programming-oop",
+                "operating-system",
+                "dbms-sql",
+                "ai-cloud-iot",
+                "software-engineering",
+              ].includes(q.subjectSlug),
+            45
+          ),
+        },
+      ],
+    },
+    {
+      slug: "bcs-prelim-ict-50th-to-40th",
+      title: "BCS Preliminary ICT (50th–40th BCS) — Past Paper Drill (-0.50 Neg)",
+      titleBn: "বিসিএস প্রিলিমিনারি আইসিটি (৫০তম–৪০তম বিসিএস) — বিগত প্রশ্ন ড্রিল",
+      description:
+        "Verified BCS Preliminary Computer & ICT MCQs from 50th BCS (2026), 47th (2025), 45th, 44th, 43rd, 41st & 40th BCS with strict -0.50 BPSC negative marking.",
+      trackSlug: "general-9-11" as const,
+      examPattern: "bcs_bpsc" as const,
+      examType: "preset_model_test" as const,
+      durationMinutes: 25,
+      markPerQuestion: 1,
+      negativeMarkPerWrong: 0.5,
+      passPercentage: 50,
+      shuffleQuestions: false,
+      sections: [
+        {
+          title: "50th–40th BCS Preliminary ICT & Computer",
+          subjectSlug: "computer-fundamentals",
+          questionIds: pickBy(
+            (q) =>
+              q.examPattern === "bcs_bpsc" &&
+              q.sourceCategory === "previous_year" &&
+              q.applicableTracks.includes("general-9-11"),
+            30
+          ),
         },
       ],
     },
