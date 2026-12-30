@@ -1,0 +1,68 @@
+# Book & Syllabus Ingestion Tracker
+
+This tracker records every book PDF received, what has already been extracted and seeded into MongoDB Atlas, and what chapters/books are planned next.
+
+---
+
+## 1. COMPACT IT Preliminary (2026 Edition) — Master Chapter Tracker
+
+> Source Book: *COMPACT IT Preliminary (2026)* — 40 topic sections, 10 Model Tests, 84 Past Exam Sets (2010–2026) + Non-Departmental Bangla/GK/English/Math.
+
+| # | Book Chapter / Section | Book Pages | Target `subjectSlug` | Status | Seed File / Notes |
+| :---: | :--- | :---: | :--- | :---: | :--- |
+| 1–2 | Computer Fundamental / Intro to Computer Systems + Website MCQ | 2–53 | `computer-fundamentals` | **Seeded (Sampled)** | `Compact_IT_CF.pdf` (51p) → [seed-questions-it-book.ts](../src/data/seed-questions-it-book.ts) (23 Qs + Ch. Test) |
+| 3–4 | Computer Programming (Structured & OOP — C/C++) + Website MCQ | 64–118 | `programming-oop` | **Seeded (Sampled)** | `Compact_IT_Basic_Programming.pdf` (46p) → [seed-questions-bp-book.ts](../src/data/seed-questions-bp-book.ts) (32 Qs + Ch. Test) |
+| 5–6 | Programming in Java + Website MCQ | 120–152 | `programming-java` | Pending PDF | — |
+| 7–8 | Data Structures & Algorithm + Website MCQ | 153–185 | `dsa` | Pending PDF | 3 researched Qs currently in `seed-questions-cse.ts` |
+| 9–11 | DBMS / Database Systems + Website MCQ + SQL Queries | 186–257 | `dbms-sql` | Pending PDF | 5 researched Qs currently in `seed-questions-cse.ts` |
+| 12 | Data Communication | 258–275 | `data-communication` | Pending PDF | — |
+| 13–14 | Computer Networking + Website MCQ | 276–333 | `computer-networking` | Pending PDF | 4 researched Qs currently seeded |
+| 15–16 | Digital Electronics / Digital Logic Design (DLD) + Website MCQ | 334–357 | `digital-logic` | Pending PDF | 2 researched Qs currently seeded |
+| 17–18 | Operating System + Website MCQ | 358–398 | `operating-system` | Pending PDF | 4 researched Qs currently seeded |
+| 19–20 | Basic Linux + Website MCQ | 399–407 | `operating-system` | Pending PDF | `chmod 755` Q seeded |
+| 21–23 | Software Engineering + Architecture / Info System Design | 408–442 | `software-engineering` | Pending PDF | 1 researched Q seeded |
+| 24–26 | Computer Architecture, Microprocessor & Assembly Language | 443–455 | `computer-architecture` | Pending PDF | — |
+| 27 | Web Technology (HTML, CSS, PHP & JavaScript) | 456–483 | `web-technology` | Pending PDF | — |
+| 28 | Cyber Security / Information Security | 484–490 | `cyber-security` | Pending PDF | 1 researched Q seeded |
+| 29–31 | IoT + Cloud Computing + Website MCQ | 491–498 | `ai-cloud-iot` | Pending PDF | 1 researched Q seeded |
+| 32 | Artificial Intelligence | 499–506 | `ai-cloud-iot` | Pending PDF | — |
+| 33–35 | Discrete Math + Compiler Design + Automata & Graph Theory | 507–527 | `discrete-automata-compiler` | Pending PDF | — |
+| 36–39 | VLSI + Numerical Analysis + Basic Electronics + Electrical Circuits | 528–546 | `digital-logic` | Pending PDF | — |
+| 40 | Acronym | 547–556 | `acronyms-it` | Pending PDF | 2 researched Qs seeded; also planned for Flashcards |
+| — | Model Tests 01–10 | 557–601 | Mixed CSE | Pending PDF | Each set maps cleanly to a `ModelTest` preset |
+| — | Bank Pattern Past Papers (38 Sets, 2012–2026) | 653–1008 | Mixed CSE | Pending PDF | Tag `examPattern: "bank"`, `sourceCategory: "past_paper_set"` |
+| — | BCS & BPSC Pattern Past Papers (17 Sets) | 831–910 | Mixed CSE | Pending PDF | Tag `examPattern: "bcs_bpsc"` |
+| — | BUET Pattern Past Papers (20 Sets — Power Sector/ICT) | 911–944 | Mixed CSE | Pending PDF | Tag `examPattern: "buet"` |
+| — | Others Pattern (9 Sets — PGCB, BREB, BCC, NSI, BTRC) | 945–971 | Mixed CSE | Pending PDF | Tag `examPattern: "others"` |
+| — | Extra Part: Non-Departmental MCQ (Bangla, GK, English, Math) | 972–1012 | General | Pending PDF | Shared across Track A, B, C |
+
+---
+
+## 2. General-Line (Strict Grade 9–11) & Computer Operator Books (Upcoming)
+
+| Category / Book Type | Target Subjects | Current Atlas Count | Status |
+| :--- | :--- | :---: | :--- |
+| **Computer Operator / Mudrakhorik / BCC Aptitude Guides** | `ms-office-ict`, `computer-fundamentals`, `acronyms-it` | 12 researched + 23 book | Expanding as PDFs arrive |
+| **Bangla Language & Literature (Gr 9–11 & BCS)** | `bangla` | 5 researched | Pending General Book PDFs |
+| **English Grammar & Vocabulary (BPSC & Bank SO)** | `english` | 5 researched | Pending General Book PDFs |
+| **General Mathematics & Mental Ability** | `general-math`, `mental-ability` | 5 researched | Pending General Book PDFs |
+| **Bangladesh & International Affairs + Constitution** | `bangladesh-affairs`, `international-affairs` | 5 researched | Pending General Book PDFs |
+| **Everyday Science & Banking/Finance/Audit** | `general-science`, `banking-finance` | 3 researched | Pending General Book PDFs |
+
+---
+
+## 3. Repeatable Workflow for Every New Book PDF
+
+1. **Extract Scanned Pages:**
+   ```powershell
+   npm.cmd run extract-pdf -- "C:\Users\Sazedur\Downloads\<BookFile>.pdf" "<scratch_or_extracted_pages_dir>"
+   ```
+2. **Transcribe / Parse into Validated Seed Module or Bulk JSON:**
+   - Either add a new typed module `src/data/seed-questions-<topic>-book.ts` (and register it in `src/data/seed-runner.ts` + add a Chapter Model Test preset), **OR** upload JSON batches directly in `/admin/import`.
+   - Follow every convention in [QUESTION_SCHEMA_GUIDE.md](./QUESTION_SCHEMA_GUIDE.md).
+   - Flag any margin-clipped `Ans:` or doubtful printed answer key as `reviewStatus: "needs_review"` so Super Admin can double-check it in `/admin`.
+3. **Sync to MongoDB Atlas (Idempotent):**
+   ```powershell
+   npm.cmd run seed
+   ```
+4. **Update This Tracker** and commit cleanly to `main`.

@@ -1,0 +1,135 @@
+# GEMINI.md — Test Myself Govt Project Context & Engineering Guide
+
+> **Repository:** `https://github.com/sazedur-siam/test-myself-govt`  
+> **Workspace:** `g:\Projects\test-myself-govt`  
+> **Purpose:** Personal-first Bangladesh Government Job Preparation & Model Test Platform covering **Computer/ICT Posts (Grades 8–16)** and **General-Line Graduate Posts (Strict Grades 9–11)**.
+
+Read this file first at the start of any session, along with:
+- [plan.md](./plan.md) — Original domain research, circular analysis (Forest Dept, LGED, DSCC, RNPL, CIID), and master architecture plan.
+- [docs/ROADMAP.md](./docs/ROADMAP.md) — Upcoming Phase 2 & Phase 3 modules, specs, and planned schemas.
+- [docs/BOOK_INGESTION_TRACKER.md](./docs/BOOK_INGESTION_TRACKER.md) — Book-by-book / chapter-by-chapter ingestion status (40 COMPACT IT sections + General/Operator books).
+- [docs/QUESTION_SCHEMA_GUIDE.md](./docs/QUESTION_SCHEMA_GUIDE.md) — Exact JSON schema, valid `subjectSlug`s, and formatting rules for adding/importing questions.
+
+---
+
+## 1. Locked Product & Technical Decisions
+
+| Dimension | Decision |
+| :--- | :--- |
+| **Audience** | Personal preparation platform (supports multiple users via Super Admin if shared later). |
+| **Target Tracks** | 1. `technical-ict-8-10`: Assistant Programmer, Bank IT, Power Sector AE (ICT — BUET/MIST), AME/ANE.<br>2. `computer-ops-11-16`: Computer Operator (Gr-11/13, 2019 Rules), Stenographer/Steno-Typist (Gr-13/14), Office Assistant cum Computer Typist (Gr-16).<br>3. `general-9-11`: **Strict Grades 9–11** general posts (Sub-Tax Officer Gr-9, BPSC Non-Cadre Gr 9–11, CAG Auditor Gr-11, Bank Senior Officer/Officer, JAM Gr-10, BCS Prelim foundation). *No Grade 14 general tracks.* |
+| **Tech Stack** | **Next.js 15 (App Router) + TypeScript + Tailwind CSS v4 + MongoDB Atlas (Mongoose ODM)**. |
+| **Auth** | Bangladeshi Mobile Number (`01[3-9]\d{8}`, stored as `+8801XXXXXXXXX` & `01XXXXXXXXX`) + Password (`bcryptjs`), `HttpOnly` JWT access/refresh cookies (`jose`), 6-digit Recovery PIN, login rate limiting & 5-attempt lockout. |
+| **Roles (RBAC)** | 3-tier hierarchy: `super_admin` > `admin` > `student`. Accounts also carry `isActive` for suspension/reactivation. |
+| **Database** | MongoDB Atlas database `test-myself-govt` configured in `.env.local` (**never commit `.env.local` or `cred/`**). |
+
+---
+
+## 2. Non-Negotiable UI/UX & Exam Rules (User Preferences)
+
+Preserve these exact rules on every future edit:
+
+1. **Strict Light Mode Default:** [ThemeProvider.tsx](./src/components/ThemeProvider.tsx) must ALWAYS default to Light Mode (`tmg_theme_v2`); Dark Mode is strictly opt-in via the sidebar toggle.
+2. **ZERO CSS Gradients:** Never use `bg-gradient-*`, `linear-gradient`, or `radial-gradient` anywhere in the codebase.
+3. **Flat Colorful Material Borders:** Use crisp white cards (`#FFFFFF`) on soft `#F4F6F9` page background with flat `2px` colored Material borders (`border-2 border-blue-200`, `teal`, `indigo`, `amber`, `rose`, `violet`, `green`) plus `4px` solid top/left accent borders (`border-t-4` / `border-l-4`).
+4. **Material UI Icons Only (`@mui/icons-material`):** Import all icons exclusively through [src/components/Icons.tsx](./src/components/Icons.tsx) using explicit subpath imports (e.g., `@mui/icons-material/DashboardOutlined`) for optimal Next.js tree-shaking. Do **not** re-introduce `lucide-react`.
+5. **Typography & Rich Content:** `Hind Siliguri` (Bangla), `Inter` (Latin UI), `JetBrains Mono` (code/timers/OMR), rendered via [MarkdownRenderer.tsx](./src/components/MarkdownRenderer.tsx) with GFM tables (`remark-gfm`) and KaTeX math (`remark-math` + `rehype-katex`).
+6. **Full-Page Exam Paper + Right-Side Virtual OMR Sheet:**
+   - **All questions render at once** on a scrollable read-only Question Paper (left column) for **both Main Exam and Timed Practice**.
+   - **Question options on the left are NOT clickable** — answers are bubbled exclusively on the **sticky right-side Virtual OMR Answer Sheet** (slide-over drawer on mobile).
+   - **Strict Countdown Timer** is enforced client-side and server-side (`expiresAt`) for **both Main Exam and Timed Practice**, auto-submitting at `00:00`.
+   - **Zero Spoilers Before Submit:** APIs must NEVER return `correctKey` or `explanation` while `status === "in_progress"` in either Main or Practice mode.
+
+---
+
+## 3. Current Project Structure
+
+```text
+g:\Projects\test-myself-govt\
+├── GEMINI.md                           # This context guide
+├── plan.md                             # Master product plan & circular research
+├── README.md                           # Setup & usage instructions
+├── .env.example                        # Safe env template (real creds live in gitignored .env.local & cred/)
+├── docs/
+│   ├── ROADMAP.md                      # Detailed Phase 2 & Phase 3 future modules
+│   ├── BOOK_INGESTION_TRACKER.md       # Chapter-by-chapter book PDF ingestion tracker
+│   └── QUESTION_SCHEMA_GUIDE.md        # Exact JSON schema & subject slugs for question imports
+├── scripts/
+│   ├── seed.ts                         # Idempotent DB seeder (`npm.cmd run seed`)
+│   └── extract-pdf-pages.mjs           # Fast pure-Node JPEG extractor for scanned book PDFs
+└── src/
+    ├── lib/
+    │   ├── db.ts                       # Cached Mongoose singleton for MongoDB Atlas
+    │   ├── auth.ts                     # BD mobile normalizer, bcrypt, jose JWT cookies, RBAC helpers, rate limiter
+    │   ├── tracks.ts                   # Official 3 Tracks, 6 Exam Patterns, Source Categories, Typing Benchmarks
+    │   ├── validators.ts               # Shared Zod schemas
+    │   ├── scoring.ts                  # Pure negative-marking scoring engine & SHA-256 contentHash
+    │   └── attempt-service.ts          # Atomic server-side scoring, expiry enforcement & Mistake Bank sync
+    ├── models/
+    │   ├── User.ts                     # super_admin / admin / student, mobile, isActive, lockout
+    │   ├── Subject.ts                  # 25 subjects + nested topics
+    │   ├── Question.ts                 # Bilingual MCQ/code/math + GFM Note + examTags + bookSource + text index
+    │   ├── QuestionReport.ts           # Wrong-answer / typo reports queue for Super Admin
+    │   ├── StudyNote.ts                # Chapter comparison tables & cheat sheets
+    │   ├── ModelTest.ts                # Published preset model test blueprints
+    │   ├── TestAttempt.ts              # Server-timed exam/practice sessions & score summaries
+    │   ├── UserQuestionProgress.ts     # Mistake Bank (2-streak graduation), bookmarks & personal notes
+    │   └── TypingAttempt.ts            # EN/BN Net WPM & accuracy history
+    ├── data/
+    │   ├── seed-subjects.ts            # 25 subjects (COMPACT IT + General 9–11 + MS Office)
+    │   ├── seed-questions-it-book.ts   # Book #1: Compact_IT_CF.pdf (23 verified Qs)
+    │   ├── seed-questions-bp-book.ts   # Book #2: Compact_IT_Basic_Programming.pdf (32 verified Qs)
+    │   ├── seed-questions-cse.ts       # Researched Track A CSE/IT (21 Qs)
+    │   ├── seed-questions-ops.ts       # Researched Track B Computer Operator/Typist (12 Qs)
+    │   ├── seed-questions-general.ts   # Researched Track C Strict Grade 9–11 General (23 Qs)
+    │   └── seed-runner.ts              # Idempotent upserter (Admin/Super Admin + Subjects + Qs + Notes + 6 Preset Tests)
+    ├── components/
+    │   ├── AppShell.tsx                # Sidebar navigation, RBAC links, theme toggle
+    │   ├── Icons.tsx                   # Central Material UI icon exports (subpath tree-shaken)
+    │   ├── MarkdownRenderer.tsx        # GFM tables + KaTeX math + Bangla typography
+    │   └── ThemeProvider.tsx           # Light-first theme state
+    └── app/
+        ├── page.tsx                    # Landing page (redirects logged-in users to /dashboard)
+        ├── login/page.tsx              # Mobile + Password login & 6-digit PIN reset
+        ├── register/page.tsx           # Registration + target track picker
+        ├── dashboard/page.tsx          # Overview KPIs, track readiness, subject accuracy, recent exams
+        ├── analytics/page.tsx          # Dedicated Exam Analytics module (trends, neg-mark impact, drills, history)
+        ├── exams/page.tsx              # Preset Model Tests + Custom Dynamic Test Builder
+        ├── exams/[attemptId]/page.tsx  # Full-page read-only Question Paper + Right-side Virtual OMR Sheet
+        ├── exams/[attemptId]/review/   # Scorecard, subject breakdown, solutions, notes & Report Wrong flow
+        ├── questions/page.tsx          # Searchable Question Bank + Report Wrong flow
+        ├── mistakes/page.tsx           # Active Mistake Bank + Bookmarks + One-click Re-Test
+        ├── typing/page.tsx             # BCC-style EN/BN Typing Simulator (30/25 & 20/20 WPM)
+        ├── admin/page.tsx              # Admin Question Studio (Create + Inline Edit Modal + Needs Review queue)
+        ├── admin/import/page.tsx       # Bulk JSON Importer (up to 500 Qs/batch with duplicate skipping)
+        ├── super-admin/page.tsx        # Super Admin Console (User Mgmt, Wrong Question Fixation, Model Tests)
+        └── api/                        # 19 REST Route Handlers (auth, subjects, questions, model-tests, attempts, progress, typing, analytics, reports, super-admin/users, health)
+```
+
+---
+
+## 4. Important Implementation Gotchas & Conventions
+
+1. **Windows PowerShell Execution Policy:** Always invoke `npm.cmd` and `npx.cmd` instead of `npm` / `npx` in Windows PowerShell 5.1, and chain commands with `;` + `$LASTEXITCODE` checks instead of `&&`.
+2. **MongoDB Bilingual Text Index:** Never create a plain `{ field: "text" }` index on `Question` without `{ default_language: "none", language_override: "textSearchLang" }` — MongoDB treats the document's `language: "mixed" | "bn"` field as a text-search language override and throws `MongoServerError 17262` otherwise.
+3. **Idempotent Seeding:** Every question is deduplicated by `contentHash` (SHA-256 of normalized stem + sorted options). Running `npm.cmd run seed` after adding new book files inserts ONLY new questions and updates preset model tests safely without wiping user attempts.
+4. **Secret Hygiene:** `.env.local` and `cred/` are strictly gitignored. Never stage or print raw MongoDB credentials or JWT secrets in commits or logs.
+
+---
+
+## 5. Essential Commands
+
+```powershell
+# Start local development server (http://localhost:3000)
+npm.cmd run dev
+
+# Type-check & production build
+npm.cmd run typecheck
+npm.cmd run build
+
+# Idempotently seed/sync new subjects, book questions & preset tests to MongoDB Atlas
+npm.cmd run seed
+
+# Extract JPEG page scans from a large scanned book PDF
+npm.cmd run extract-pdf -- "C:\path\to\Book.pdf" "extracted_pages/book_name"
+```
