@@ -12,6 +12,7 @@ import { SEED_QUESTIONS_ARCH_ALL } from "./seed-questions-arch-book-researched";
 import { SEED_QUESTIONS_BCS_PRELIM_2026 } from "./seed-questions-bcs-prelim-2026";
 import { SEED_QUESTIONS_BP_BOOK } from "./seed-questions-bp-book";
 import { SEED_QUESTIONS_BPSC_49TH_SPECIAL } from "./seed-questions-bpsc-49th-special";
+import { SEED_QUESTIONS_BUET_PATTERN } from "./seed-questions-buet-pattern";
 import { SEED_QUESTIONS_CSE } from "./seed-questions-cse";
 import { SEED_QUESTIONS_DBMS_BOOK } from "./seed-questions-dbms-book";
 import { SEED_QUESTIONS_DBMS_RESEARCHED } from "./seed-questions-dbms-researched";
@@ -125,6 +126,7 @@ export async function runSeed() {
     ...SEED_QUESTIONS_MIST_NONTECH_ALL,
     ...SEED_QUESTIONS_BPSC_49TH_SPECIAL,
     ...SEED_QUESTIONS_BCS_PRELIM_2026,
+    ...SEED_QUESTIONS_BUET_PATTERN,
     ...SEED_QUESTIONS_CSE,
     ...SEED_QUESTIONS_OPS,
     ...SEED_QUESTIONS_GENERAL,
@@ -313,6 +315,14 @@ export async function runSeed() {
       markdown:
         "### Must-Remember BPSC Formulas & Traps\n| Concept | Rule / Formula |\n| :--- | :--- |\n| **Queuing Delay ($k$-th packet)** | $(k - 1) \\times \\frac{\\text{Packet Size (bits)}}{\\text{Bandwidth (bps)}}$ |\n| **EAT (Cache + Memory)** | $h \\cdot t_c + (1 - h)(t_c + t_m)$ (non-simultaneous) |\n| **Shannon Capacity** | $C = B \\log_2(1 + \\text{SNR})$ |\n| **0-Based Heap / Tree** | Left $= 2i + 1$, Right $= 2i + 2$, Parent $= \\lfloor (i-1)/2 \\rfloor$ |\n| **Planar Graph / Tree** | Simple planar ($V\\ge 3$): $E \\le 3V - 6$ • Tree: $v = e + 1$ |\n| **8085 vs 8086** | 8085: 8-bit CPU, 16-bit addr (64 KB) • 8086: 16-bit CPU, 20-bit addr (1 MB) |\n| **IEEE Standards** | Ethernet `802.3` • Wi-Fi `802.11` • Bluetooth `802.15` • WiMAX `802.16` |",
       bookSource: { bookTitle: "Core IT Study Notes", page: 831 },
+    },
+    {
+      slug: "buet-pattern-power-sector-traps-cheat-sheet",
+      subjectSlug: "digital-logic",
+      title: "BUET Pattern Power Sector CSE & Digital Logic Traps Cheat Sheet",
+      markdown:
+        "### Frequent BUET Code & Hardware Traps\n| Topic | Quick Exam Rule |\n| :--- | :--- |\n| **C Remainder `%`** | In C99+, `5 % -2 = +1` (takes sign of dividend); `n % 1` is always `0` |\n| **Multiple Storage Classes** | `register static int i;` → **Compile-time error** |\n| **Constructor Order** | `A → B → C` (base first); Destructors run reverse `C → B → A` |\n| **IPv4 Header Max Size** | **60 bytes** (20B mandatory + 40B options) |\n| **Johnson Counter (`n` FF)** | Inverted feedback $\\overline{Q} \\to D$, exactly **$2n$ states** |\n| **MUX Expansion** | `16×1` using `4×1` MUXes = $4 + 1 =$ **`5`** |\n| **Balanced Y → Δ** | $R_\\Delta = 3 R_Y$ • **Max Power Transfer:** $R_L = R_{th}$ |",
+      bookSource: { bookTitle: "Core IT Study Notes", page: 937 },
     },
   ];
   for (const n of notes) {
@@ -888,6 +898,49 @@ export async function runSeed() {
               q.sourceCategory === "previous_year" &&
               q.applicableTracks.includes("general-9-11"),
             30
+          ),
+        },
+      ],
+    },
+    {
+      slug: "buet-power-sector-ap-ae-02",
+      title: "BUET Pattern (BCIC AP, BPDB, PGCB, DESCO) — Technical Drill #02",
+      titleBn: "বুয়েট প্যাটার্ন (BCIC AP, BPDB, PGCB, DESCO) — টেকনিক্যাল ড্রিল ০২",
+      description:
+        "Focused BUET-conducted Power Sector & Autonomous ICT exam simulation featuring C/C++ traps, CIDR/Supernetting, Flip-Flops, Counters, Circuits, DSA & Non-Tech highlights.",
+      trackSlug: "technical-ict-8-10" as const,
+      examPattern: "buet" as const,
+      examType: "preset_model_test" as const,
+      durationMinutes: 35,
+      markPerQuestion: 1,
+      negativeMarkPerWrong: 0.25,
+      passPercentage: 50,
+      shuffleQuestions: false,
+      sections: [
+        {
+          title: "BUET Technical CSE (C/C++, Networking, DLD, Arch & DSA)",
+          subjectSlug: "programming-oop",
+          questionIds: pickBy(
+            (q) =>
+              q.examPattern === "buet" &&
+              [
+                "programming-oop",
+                "computer-networking",
+                "digital-logic",
+                "computer-architecture",
+                "dsa",
+              ].includes(q.subjectSlug),
+            28
+          ),
+        },
+        {
+          title: "BUET Non-Tech Highlights (English, Math & BD Affairs)",
+          subjectSlug: "english",
+          questionIds: pickBy(
+            (q) =>
+              q.examPattern === "buet" &&
+              ["english", "general-math", "bangladesh-affairs"].includes(q.subjectSlug),
+            8
           ),
         },
       ],
