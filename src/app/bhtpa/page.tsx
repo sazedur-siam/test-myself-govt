@@ -29,7 +29,7 @@ interface ModelTestItem {
   totalMarks: number;
 }
 
-const EXAM_DATE_ISO = "2027-01-02T09:00:00+06:00";
+const EXAM_DATE_ISO = "2027-01-02T10:00:00+06:00";
 
 const PARK_GROUPS = [
   {
@@ -63,7 +63,8 @@ const QUICK_FACTS = [
   { label: "Target Post", value: "Assistant Programmer (Gr-9)", sub: "8 Posts • Scale 22,000–53,060/-" },
   { label: "Circular Memo", value: "26-150 (29 Aug 2026)", sub: "42 total posts • 14 categories" },
   { label: "Recruitment Rules", value: "2019 Computer Personnel", sub: "Same rules for AME (2 posts)" },
-  { label: "Exam Date", value: "02 January 2027", sub: "Apply portal: bhtpa.teletalk.com.bd" },
+  { label: "Exam Date & Time", value: "Sat, 02 Jan 2027 • 10:00–12:00", sub: "2-hr Written Exam (লিখিত পরীক্ষা)" },
+  { label: "Exam Notice Memo", value: "26-265 (21 Dec 2026)", sub: "All 10 Grade-9 posts incl. Sl. 10 AP" },
 ];
 
 const STUDY_CHECKLIST = [
@@ -178,15 +179,16 @@ export default function BhtpaSpecialPage() {
                 Bangladesh Hi-Tech Park Authority — Exam Hub
               </h1>
               <p className="text-sm text-[#00695C] dark:text-teal-200 leading-relaxed font-bangla">
-                সহকারী প্রোগ্রামার (গ্রেড-৯, ৮টি পদ • স্মারক নং ২৬-১৫০, ২৯ আগস্ট ২০২৬) — পরীক্ষা:
-                ০২ জানুয়ারি ২০২৭। BHTPA আইন, পার্ক, OSS (১৪৮টি সেবা), ইনসেন্টিভ ও টেকনিক্যাল
-                CSE মডেল টেস্ট এক জায়গায়।
+                সহকারী প্রোগ্রামার (গ্রেড-৯, ক্রম ১০ • ৮টি পদ • স্মারক নং ২৬-১৫০, ২৯ আগস্ট ২০২৬) —
+                লিখিত পরীক্ষা: <strong>০২ জানুয়ারি ২০২৭ (শনিবার), সকাল ১০:০০ – দুপুর ১২:০০</strong>
+                (নোটিশ স্মারক: ২৬-২৬৫, ২১/১২/২০২৬)। BHTPA আইন, পার্ক, OSS (১৪৮টি সেবা), ইনসেন্টিভ
+                ও টেকনিক্যাল CSE মডেল টেস্ট এক জায়গায়।
               </p>
             </div>
             <div className="shrink-0 rounded-xl bg-white dark:bg-slate-900 border border-[#80CBC4] dark:border-teal-700 px-5 py-4 text-center">
               <div className="flex items-center justify-center gap-1.5 text-xs font-semibold text-[#00695C] dark:text-teal-300">
                 <AccessTimeIcon sx={{ fontSize: 15 }} />
-                Countdown to 02 Jan 2027
+                Sat, 02 Jan 2027 • 10:00 AM
               </div>
               <div className="mt-1 text-xl font-bold font-mono-code text-[#004D40] dark:text-teal-100">
                 {countdown || "Loading..."}
@@ -194,7 +196,7 @@ export default function BhtpaSpecialPage() {
             </div>
           </div>
 
-          <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
             {QUICK_FACTS.map((f) => (
               <div
                 key={f.label}
@@ -466,17 +468,19 @@ export default function BhtpaSpecialPage() {
         {/* Circular Snapshot */}
         <section className="rounded-xl border border-[#C8E6C9] dark:border-emerald-900 border-t-4 border-t-[#2E7D32] bg-[var(--bg-card)] p-6 text-xs sm:text-sm text-[var(--text-main)] space-y-2">
           <div className="font-bold text-[#1B5E20] dark:text-emerald-200">
-            4. August 2026 Recruitment Circular Summary (Memo: 56.02.0000.000.023.11.0004.26-150)
+            4. Official Exam Notice &amp; Circular Summary (Memo: 26-265 dated 21 Dec 2026)
           </div>
           <p className="text-[var(--text-muted)] leading-relaxed">
-            Covers <strong>42 Grade 9/10 posts</strong> across 14 categories including{" "}
-            <strong>Assistant Programmer (Gr-9, 8 posts)</strong> and{" "}
-            <strong>Assistant Maintenance Engineer (Gr-9, 2 posts)</strong> under the{" "}
-            <strong>Government Computer Personnel Recruitment Rules, 2019</strong> (pay scale Tk
-            22,000–53,060/-). For general Grade-9 posts (Sl. 2–9), total marks are{" "}
-            <strong>200</strong> (170 written in 120 min: Bangla 45, English 45, Math/Technical 50,
-            GK 30 + 30 viva) with a <strong>50% minimum pass mark</strong>. Written exam for the
-            August 2026 circular is scheduled for <strong>02 January 2027</strong>.
+            Per official BHTPA Notice <strong>56.02.0000.000.023.11.0004.26-265</strong> (dated{" "}
+            <strong>21 December 2026</strong>, referencing circulars of 08 Oct 2025, 12 Oct 2025,
+            and 29 Aug 2026 Memo <code>26-150</code>), the <strong>Written Exam (লিখিত পরীক্ষা)</strong>{" "}
+            for all <strong>10 Grade-9 categories</strong> — including{" "}
+            <strong>Sl. 10: Assistant Programmer (8 posts, scale Tk 22,000–53,060/-)</strong> and{" "}
+            <strong>Sl. 1: Assistant Maintenance Engineer (2 posts)</strong> under the{" "}
+            <strong>Government Computer Personnel Recruitment Rules, 2019</strong> — will be held on{" "}
+            <strong>Saturday, 02 January 2027 from 10:00 AM to 12:00 PM (2 hours)</strong>.
+            Admit card download SMS notifications are sent to eligible applicants via{" "}
+            <code>bhtpa.teletalk.com.bd</code>.
           </p>
         </section>
       </div>
