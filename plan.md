@@ -506,6 +506,11 @@ flowchart TB
   - **Comparison Tables & Study Notes** (`++a` vs `a++`, `getch()` vs `getche()` in Bangla/English) stored in `studyNotes`.
   - **Dedicated Model Test Seeded:** `COMPACT IT — Computer Programming (C/C++ & OOP) Test` (30+ questions, `-0.25`, 30 mins).
 
+### Book #3 Analyzed & Seeded: `Javar MCQ.pdf` (*COMPACT IT Preliminary — Ch. 6: Programming in Java*)
+- **File Profile:** 29.4 MB, **23 scanned JPEG pages** (Book pp. 130–152: *Website Based Practice MCQ — Programming in Java*).
+- **Topics Captured:** Java block scoping, widening type conversion, boolean literals, case-sensitive identifiers, `static` rules, `short` arithmetic promotion, String Constant Pool vs `new String()`, floating-point `%`, compound assignment & `+` concatenation precedence, JVM Stack vs Heap, `super()` constructor rules, overload resolution (widening vs varargs), abstract classes & interfaces, `Throwable`/`java.lang`/`throw`/`throws`/`finally`/multiple `catch`, and Multithreading (`Thread`/`Runnable`/`run()`/`notifyAll()`/`synchronized`).
+- **Dedicated Model Test Seeded:** `COMPACT IT — Programming in Java Drill` (30+ Java Qs, `-0.25`, 30 mins).
+
 ### Pending Book PDFs to Analyze Next
 - *(Ready for your next PDFs — e.g., remaining COMPACT IT chapters, Bangla/English/Math/GK general books, Written/BUET books, or Computer Operator guides. Each new PDF will be logged here so our schema handles 100% of your material before we begin scaffolding!)*
 

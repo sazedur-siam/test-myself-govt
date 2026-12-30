@@ -10,6 +10,7 @@ import { SEED_QUESTIONS_BP_BOOK } from "./seed-questions-bp-book";
 import { SEED_QUESTIONS_CSE } from "./seed-questions-cse";
 import { SEED_QUESTIONS_GENERAL } from "./seed-questions-general";
 import { SEED_QUESTIONS_IT_BOOK, type SeedQuestionInput } from "./seed-questions-it-book";
+import { SEED_QUESTIONS_JAVA_BOOK } from "./seed-questions-java-book";
 import { SEED_QUESTIONS_OPS } from "./seed-questions-ops";
 import { SEED_SUBJECTS } from "./seed-subjects";
 
@@ -57,6 +58,7 @@ export async function runSeed() {
   const allQuestions: SeedQuestionInput[] = [
     ...SEED_QUESTIONS_IT_BOOK,
     ...SEED_QUESTIONS_BP_BOOK,
+    ...SEED_QUESTIONS_JAVA_BOOK,
     ...SEED_QUESTIONS_CSE,
     ...SEED_QUESTIONS_OPS,
     ...SEED_QUESTIONS_GENERAL,
@@ -134,6 +136,14 @@ export async function runSeed() {
         "### `++a` (Pre-increment) vs `a++` (Post-increment)\n| Feature | `++a` | `a++` |\n| :--- | :--- | :--- |\n| **Operation** | Increment first | Use value first, then increment |\n| **Value Assigned** | After increment | Before increment |\n\n### `getch()` vs `getche()` (`conio.h`)\n| বিষয় | `getch()` | `getche()` |\n| :--- | :--- | :--- |\n| **Output display** | না (hidden / no echo) | হ্যাঁ (visible / echo present) |\n| **Use case** | Password input | Normal char input |",
       bookSource: { bookTitle: "COMPACT IT Preliminary (2026)", page: 89 },
     },
+    {
+      slug: "java-exceptions-and-threads-cheat-sheet",
+      subjectSlug: "programming-java",
+      title: "Java Core Cheat Sheet: String Pool, Exceptions & Threads",
+      markdown:
+        "| Concept | Exam Rule to Remember |\n| :--- | :--- |\n| **String Pool** | Literals share one pooled object (`==` is `true`); `new String(...)` always creates a new Heap object |\n| **`throw` vs `throws`** | `throw` triggers one exception inside body; `throws` declares exceptions in method signature |\n| **Exception Hierarchy** | `Object → Throwable → Error / Exception` (all in `java.lang`) |\n| **Multiple `catch`** | Subclass exception MUST appear before Superclass exception |\n| **Threads** | Extend `Thread` or implement `Runnable`; override `run()`, invoke `start()`, lock with `synchronized` |",
+      bookSource: { bookTitle: "COMPACT IT Preliminary (2026)", page: 151 },
+    },
   ];
   for (const n of notes) {
     await StudyNote.findOneAndUpdate({ slug: n.slug }, { $set: n }, { upsert: true });
@@ -194,8 +204,32 @@ export async function runSeed() {
           title: "C/C++ Structured & OOP Programming (Book Ch-3 & 4)",
           subjectSlug: "programming-oop",
           questionIds: pickBy(
-            (q) =>
-              ["programming-oop", "programming-java"].includes(q.subjectSlug),
+            (q) => q.subjectSlug === "programming-oop",
+            35
+          ),
+        },
+      ],
+    },
+    {
+      slug: "compact-it-java-chapter-test",
+      title: "COMPACT IT — Programming in Java Drill",
+      titleBn: "কম্প্যাক্ট আইটি — জাভা প্রোগ্রামিং অধ্যায় টেস্ট",
+      description:
+        "30+ authentic Java code-tracing & OOP questions covering String Pool, static rules, overloading, Exceptions, and Multithreading (COMPACT IT Ch-5 & 6).",
+      trackSlug: "technical-ict-8-10" as const,
+      examPattern: "bank" as const,
+      examType: "chapter_model_test" as const,
+      durationMinutes: 30,
+      markPerQuestion: 1,
+      negativeMarkPerWrong: 0.25,
+      passPercentage: 50,
+      shuffleQuestions: false,
+      sections: [
+        {
+          title: "Programming in Java (Book Ch-5 & 6)",
+          subjectSlug: "programming-java",
+          questionIds: pickBy(
+            (q) => q.subjectSlug === "programming-java",
             35
           ),
         },

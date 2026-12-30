@@ -79,10 +79,11 @@ g:\Projects\test-myself-govt\
     │   ├── seed-subjects.ts            # 25 subjects (COMPACT IT + General 9–11 + MS Office)
     │   ├── seed-questions-it-book.ts   # Book #1: Compact_IT_CF.pdf (23 verified Qs)
     │   ├── seed-questions-bp-book.ts   # Book #2: Compact_IT_Basic_Programming.pdf (32 verified Qs)
+    │   ├── seed-questions-java-book.ts # Book #3: Javar MCQ.pdf (32 verified Java Qs)
     │   ├── seed-questions-cse.ts       # Researched Track A CSE/IT (21 Qs)
     │   ├── seed-questions-ops.ts       # Researched Track B Computer Operator/Typist (12 Qs)
     │   ├── seed-questions-general.ts   # Researched Track C Strict Grade 9–11 General (23 Qs)
-    │   └── seed-runner.ts              # Idempotent upserter (Admin/Super Admin + Subjects + Qs + Notes + 6 Preset Tests)
+    │   └── seed-runner.ts              # Idempotent upserter (Admin/Super Admin + Subjects + Qs + Notes + 7 Preset Tests)
     ├── components/
     │   ├── AppShell.tsx                # Sidebar navigation, RBAC links, theme toggle
     │   ├── Icons.tsx                   # Central Material UI icon exports (subpath tree-shaken)

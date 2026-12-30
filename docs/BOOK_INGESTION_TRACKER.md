@@ -12,7 +12,7 @@ This tracker records every book PDF received, what has already been extracted an
 | :---: | :--- | :---: | :--- | :---: | :--- |
 | 1–2 | Computer Fundamental / Intro to Computer Systems + Website MCQ | 2–53 | `computer-fundamentals` | **Seeded (Sampled)** | `Compact_IT_CF.pdf` (51p) → [seed-questions-it-book.ts](../src/data/seed-questions-it-book.ts) (23 Qs + Ch. Test) |
 | 3–4 | Computer Programming (Structured & OOP — C/C++) + Website MCQ | 64–118 | `programming-oop` | **Seeded (Sampled)** | `Compact_IT_Basic_Programming.pdf` (46p) → [seed-questions-bp-book.ts](../src/data/seed-questions-bp-book.ts) (32 Qs + Ch. Test) |
-| 5–6 | Programming in Java + Website MCQ | 120–152 | `programming-java` | Pending PDF | — |
+| 5–6 | Programming in Java + Website MCQ | 120–152 | `programming-java` | **Seeded (Sampled)** | `Javar MCQ.pdf` (23p, pp. 130–152) → [seed-questions-java-book.ts](../src/data/seed-questions-java-book.ts) (32 Qs + Java Test) |
 | 7–8 | Data Structures & Algorithm + Website MCQ | 153–185 | `dsa` | Pending PDF | 3 researched Qs currently in `seed-questions-cse.ts` |
 | 9–11 | DBMS / Database Systems + Website MCQ + SQL Queries | 186–257 | `dbms-sql` | Pending PDF | 5 researched Qs currently in `seed-questions-cse.ts` |
 | 12 | Data Communication | 258–275 | `data-communication` | Pending PDF | — |
