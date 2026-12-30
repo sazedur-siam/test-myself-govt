@@ -6,6 +6,7 @@ import { Question } from "@/models/Question";
 import { StudyNote } from "@/models/StudyNote";
 import { Subject } from "@/models/Subject";
 import { User } from "@/models/User";
+import { SEED_QUESTIONS_BP_BOOK } from "./seed-questions-bp-book";
 import { SEED_QUESTIONS_CSE } from "./seed-questions-cse";
 import { SEED_QUESTIONS_GENERAL } from "./seed-questions-general";
 import { SEED_QUESTIONS_IT_BOOK, type SeedQuestionInput } from "./seed-questions-it-book";
@@ -55,6 +56,7 @@ export async function runSeed() {
   // 3. Upsert Questions idempotently via contentHash
   const allQuestions: SeedQuestionInput[] = [
     ...SEED_QUESTIONS_IT_BOOK,
+    ...SEED_QUESTIONS_BP_BOOK,
     ...SEED_QUESTIONS_CSE,
     ...SEED_QUESTIONS_OPS,
     ...SEED_QUESTIONS_GENERAL,
@@ -124,6 +126,14 @@ export async function runSeed() {
         "| Layer | Name | PDU | Key Protocols / Devices |\n| :--- | :--- | :--- | :--- |\n| **7** | Application | Data | HTTP/HTTPS, DNS, SMTP, FTP |\n| **4** | Transport | Segment | TCP (reliable), UDP (fast) |\n| **3** | Network | Packet | IP, ICMP, **Router** |\n| **2** | Data Link | Frame | Ethernet/MAC, **Switch**, Bridge |\n| **1** | Physical | Bits | Cables, **Hub**, Repeater |",
       bookSource: { bookTitle: "COMPACT IT Preliminary (2026)", page: 42 },
     },
+    {
+      slug: "c-increment-and-getch-comparison",
+      subjectSlug: "programming-oop",
+      title: "C Quick Reference: ++a vs a++ and getch() vs getche()",
+      markdown:
+        "### `++a` (Pre-increment) vs `a++` (Post-increment)\n| Feature | `++a` | `a++` |\n| :--- | :--- | :--- |\n| **Operation** | Increment first | Use value first, then increment |\n| **Value Assigned** | After increment | Before increment |\n\n### `getch()` vs `getche()` (`conio.h`)\n| বিষয় | `getch()` | `getche()` |\n| :--- | :--- | :--- |\n| **Output display** | না (hidden / no echo) | হ্যাঁ (visible / echo present) |\n| **Use case** | Password input | Normal char input |",
+      bookSource: { bookTitle: "COMPACT IT Preliminary (2026)", page: 89 },
+    },
   ];
   for (const n of notes) {
     await StudyNote.findOneAndUpdate({ slug: n.slug }, { $set: n }, { upsert: true });
@@ -161,6 +171,32 @@ export async function runSeed() {
               q.subjectSlug === "computer-fundamentals" &&
               q.sourceCategory !== "custom",
             25
+          ),
+        },
+      ],
+    },
+    {
+      slug: "compact-it-programming-oop-test",
+      title: "COMPACT IT — Computer Programming (C/C++ & OOP) Test",
+      titleBn: "কম্প্যাক্ট আইটি — কম্পিউটার প্রোগ্রামিং (সি/সি++ ও ওওপি) অধ্যায় টেস্ট",
+      description:
+        "30+ authentic Bank, BPSC & BUET output-tracing C/C++ programs, pointers, macros, and OOP constructor/destructor questions from COMPACT IT (Ch-3 & 4).",
+      trackSlug: "technical-ict-8-10" as const,
+      examPattern: "buet" as const,
+      examType: "chapter_model_test" as const,
+      durationMinutes: 30,
+      markPerQuestion: 1,
+      negativeMarkPerWrong: 0.25,
+      passPercentage: 50,
+      shuffleQuestions: false,
+      sections: [
+        {
+          title: "C/C++ Structured & OOP Programming (Book Ch-3 & 4)",
+          subjectSlug: "programming-oop",
+          questionIds: pickBy(
+            (q) =>
+              ["programming-oop", "programming-java"].includes(q.subjectSlug),
+            35
           ),
         },
       ],

@@ -1,0 +1,1040 @@
+import type { SeedQuestionInput } from "./seed-questions-it-book";
+
+/**
+ * Authentic questions extracted & verified directly from `Compact_IT_Basic_Programming.pdf`
+ * (COMPACT IT Preliminary — 2026 Edition, Chapter 3 & 4: Computer Programming — Structured & OOP).
+ */
+export const SEED_QUESTIONS_BP_BOOK: SeedQuestionInput[] = [
+  {
+    language: "en",
+    sourceCategory: "previous_year",
+    examPattern: "bank",
+    stem: {
+      markdown: "Which one is the first high level programming language?",
+    },
+    options: [
+      { key: "A", markdown: "C" },
+      { key: "B", markdown: "COBOL" },
+      { key: "C", markdown: "FORTRAN" },
+      { key: "D", markdown: "C++" },
+    ],
+    correctKey: "C",
+    explanation: {
+      markdown:
+        "**FORTRAN** (*Formula Translation*, developed by IBM in 1957) is widely recognized as the first commercial high-level programming language.",
+    },
+    subjectSlug: "programming-oop",
+    topicSlugs: ["c-cpp-basics"],
+    applicableTracks: ["technical-ict-8-10", "computer-ops-11-16", "general-9-11"],
+    difficulty: "easy",
+    examTags: [
+      { org: "Combined Bank", post: "O (IT)", year: 2020, raw: "Combined Bank O (IT) 2020" },
+    ],
+    bookSource: {
+      bookTitle: "COMPACT IT Preliminary (2026)",
+      chapter: "Computer Programming (Structured & OOP)",
+      section: "Previous Year Questions",
+      page: 65,
+      questionNo: 1,
+    },
+  },
+  {
+    language: "en",
+    sourceCategory: "previous_year",
+    examPattern: "bank",
+    stem: {
+      markdown: "Which of the following language does not need any translation?",
+    },
+    options: [
+      { key: "A", markdown: "Machine language" },
+      { key: "B", markdown: "4GL" },
+      { key: "C", markdown: "3GL" },
+      { key: "D", markdown: "Assembly language" },
+    ],
+    correctKey: "A",
+    explanation: {
+      markdown:
+        "**Machine language** consists directly of binary (`0` and `1`) instructions executed natively by the CPU without any compiler, interpreter, or assembler.",
+    },
+    subjectSlug: "programming-oop",
+    topicSlugs: ["c-cpp-basics"],
+    applicableTracks: ["technical-ict-8-10", "computer-ops-11-16", "general-9-11"],
+    difficulty: "easy",
+    examTags: [
+      { org: "Combined Bank", post: "O (IT)", year: 2020, raw: "Combined Bank O (IT) 2020" },
+    ],
+    bookSource: {
+      bookTitle: "COMPACT IT Preliminary (2026)",
+      chapter: "Computer Programming (Structured & OOP)",
+      section: "Previous Year Questions",
+      page: 65,
+      questionNo: 2,
+    },
+  },
+  {
+    language: "en",
+    sourceCategory: "previous_year",
+    examPattern: "bank",
+    stem: {
+      markdown: "A ______ translates a file of program source code into machine language.",
+    },
+    options: [
+      { key: "A", markdown: "Cluster" },
+      { key: "B", markdown: "Datagram" },
+      { key: "C", markdown: "Decoding" },
+      { key: "D", markdown: "Compiler" },
+    ],
+    correctKey: "D",
+    explanation: {
+      markdown:
+        "A **Compiler** translates an entire high-level source file into machine code before execution, whereas an **Interpreter** translates and executes line by line, and an **Assembler** translates assembly language into machine code.",
+    },
+    subjectSlug: "programming-oop",
+    topicSlugs: ["c-cpp-basics"],
+    applicableTracks: ["technical-ict-8-10", "computer-ops-11-16"],
+    difficulty: "easy",
+    examTags: [
+      { org: "Combined Bank", post: "O (IT)", year: 2020, raw: "Combined Bank O (IT) 2020" },
+    ],
+    bookSource: {
+      bookTitle: "COMPACT IT Preliminary (2026)",
+      chapter: "Computer Programming (Structured & OOP)",
+      section: "Previous Year Questions",
+      page: 65,
+      questionNo: 4,
+    },
+  },
+  {
+    language: "en",
+    sourceCategory: "previous_year",
+    examPattern: "buet",
+    stem: {
+      markdown: "In C, the format specifier `%i` is used for the ______ data type too.",
+    },
+    options: [
+      { key: "A", markdown: "char" },
+      { key: "B", markdown: "int" },
+      { key: "C", markdown: "none of the above" },
+      { key: "D", markdown: "float" },
+    ],
+    correctKey: "B",
+    explanation: {
+      markdown:
+        "Both `%d` and `%i` format signed `int` values. In `scanf()`, `%i` also auto-detects base (`0x` hex, leading `0` octal, otherwise decimal).",
+    },
+    subjectSlug: "programming-oop",
+    topicSlugs: ["c-cpp-basics"],
+    applicableTracks: ["technical-ict-8-10"],
+    difficulty: "easy",
+    examTags: [{ org: "BUET", post: "M.Sc ICT", year: 2021, raw: "BUET M.Sc 2021" }],
+    bookSource: {
+      bookTitle: "COMPACT IT Preliminary (2026)",
+      chapter: "Computer Programming (Structured & OOP)",
+      section: "Previous Year Questions",
+      page: 71,
+      questionNo: 60,
+    },
+  },
+  {
+    language: "en",
+    sourceCategory: "previous_year",
+    examPattern: "bank",
+    stem: {
+      markdown: "In C++, the operator that **cannot** be overloaded is ______.",
+    },
+    options: [
+      { key: "A", markdown: "`++`" },
+      { key: "B", markdown: "`()`" },
+      { key: "C", markdown: "`~`" },
+      { key: "D", markdown: "`::`" },
+    ],
+    correctKey: "D",
+    explanation: {
+      markdown:
+        "Operators that **cannot** be overloaded in C++: **Scope resolution (`::`)**, Member access (`.`), Pointer-to-member (`.*`), Ternary (`?:`), and `sizeof`.",
+    },
+    subjectSlug: "programming-oop",
+    topicSlugs: ["oop-concepts"],
+    applicableTracks: ["technical-ict-8-10"],
+    difficulty: "easy",
+    examTags: [
+      { org: "SBL / JBL", post: "O (IT/ICT)", year: 2019, raw: "SBL, JBL O(IT/ICT) 2019" },
+    ],
+    bookSource: {
+      bookTitle: "COMPACT IT Preliminary (2026)",
+      chapter: "Computer Programming (Structured & OOP)",
+      section: "Previous Year Questions",
+      page: 71,
+      questionNo: 61,
+    },
+  },
+  {
+    language: "en",
+    sourceCategory: "previous_year",
+    examPattern: "others",
+    stem: {
+      markdown: "Which format specifier is used for reading `double` data in C (`scanf`)?",
+    },
+    options: [
+      { key: "A", markdown: "`%f`" },
+      { key: "B", markdown: "`%lf`" },
+      { key: "C", markdown: "`%d`" },
+      { key: "D", markdown: "`%s`" },
+    ],
+    correctKey: "B",
+    explanation: {
+      markdown:
+        "In C `scanf()`, `%f` reads `float`, **`%lf`** reads `double`, and `%Lf` reads `long double`.",
+    },
+    subjectSlug: "programming-oop",
+    topicSlugs: ["c-cpp-basics"],
+    applicableTracks: ["technical-ict-8-10"],
+    difficulty: "easy",
+    examTags: [{ org: "BREB", post: "AJE", year: 2019, raw: "BREB AJE 2019" }],
+    bookSource: {
+      bookTitle: "COMPACT IT Preliminary (2026)",
+      chapter: "Computer Programming (Structured & OOP)",
+      section: "Previous Year Questions",
+      page: 71,
+      questionNo: 63,
+    },
+  },
+  {
+    language: "en",
+    sourceCategory: "practice_mcq",
+    examPattern: null,
+    stem: {
+      markdown: "What will be the output of `printf(\"%c\", 97);` in C?",
+    },
+    options: [
+      { key: "A", markdown: "97" },
+      { key: "B", markdown: "A" },
+      { key: "C", markdown: "a" },
+      { key: "D", markdown: "Error" },
+    ],
+    correctKey: "C",
+    explanation: {
+      markdown:
+        "ASCII `97` corresponds to lowercase **`'a'`** (`65` is uppercase `'A'`, `48` is `'0'`).",
+    },
+    subjectSlug: "programming-oop",
+    topicSlugs: ["c-cpp-basics"],
+    applicableTracks: ["technical-ict-8-10"],
+    difficulty: "easy",
+    examTags: [],
+    bookSource: {
+      bookTitle: "COMPACT IT Preliminary (2026)",
+      chapter: "Computer Programming (Structured & OOP)",
+      section: "Practice MCQ",
+      page: 71,
+      questionNo: 71,
+    },
+  },
+  {
+    language: "en",
+    sourceCategory: "practice_mcq",
+    examPattern: null,
+    stem: {
+      markdown: "Which format specifier prints a pointer / memory address in C?",
+    },
+    options: [
+      { key: "A", markdown: "`%a`" },
+      { key: "B", markdown: "`%m`" },
+      { key: "C", markdown: "`%p`" },
+      { key: "D", markdown: "`%addr`" },
+    ],
+    correctKey: "C",
+    explanation: {
+      markdown:
+        "**`%p`** formats a `void*` pointer / memory address in hexadecimal representation.",
+    },
+    subjectSlug: "programming-oop",
+    topicSlugs: ["c-cpp-basics"],
+    applicableTracks: ["technical-ict-8-10"],
+    difficulty: "easy",
+    examTags: [],
+    bookSource: {
+      bookTitle: "COMPACT IT Preliminary (2026)",
+      chapter: "Computer Programming (Structured & OOP)",
+      section: "Practice MCQ",
+      page: 71,
+      questionNo: 73,
+    },
+  },
+  {
+    language: "en",
+    sourceCategory: "practice_mcq",
+    examPattern: "buet",
+    stem: {
+      markdown: "Determine the output of the following C program:",
+      code: "void main() {\n    int i = 3;\n    switch (i) {\n        default: printf(\"zero\");\n        case 1: printf(\"one\"); break;\n        case 2: printf(\"two\"); break;\n        case 3: printf(\"three\"); break;\n    }\n}",
+      codeLang: "c",
+    },
+    options: [
+      { key: "A", markdown: "zero" },
+      { key: "B", markdown: "three" },
+      { key: "C", markdown: "Error" },
+      { key: "D", markdown: "None of these" },
+    ],
+    correctKey: "B",
+    explanation: {
+      markdown:
+        "Even when `default:` is placed at the top of a `switch` block, it only runs if **no `case` label matches**. Since `i == 3`, control jumps directly to `case 3:` and prints **`three`**.",
+    },
+    subjectSlug: "programming-oop",
+    topicSlugs: ["c-cpp-basics"],
+    applicableTracks: ["technical-ict-8-10"],
+    difficulty: "easy",
+    examTags: [],
+    bookSource: {
+      bookTitle: "COMPACT IT Preliminary (2026)",
+      chapter: "Computer Programming (Structured & OOP)",
+      section: "Practice MCQ",
+      page: 79,
+      questionNo: 109,
+    },
+  },
+  {
+    language: "en",
+    sourceCategory: "practice_mcq",
+    examPattern: null,
+    stem: {
+      markdown: "What happens in the **dangling else** problem in C/C++?",
+    },
+    options: [
+      { key: "A", markdown: "Compiler error" },
+      { key: "B", markdown: "`else` matches the nearest unmatched `if`" },
+      { key: "C", markdown: "Program stops" },
+      { key: "D", markdown: "Infinite loop" },
+    ],
+    correctKey: "B",
+    explanation: {
+      markdown:
+        "Without braces `{}`, C/C++/Java resolve an ambiguous `else` by binding it to the **nearest preceding unmatched `if`**.",
+    },
+    subjectSlug: "programming-oop",
+    topicSlugs: ["c-cpp-basics"],
+    applicableTracks: ["technical-ict-8-10"],
+    difficulty: "easy",
+    examTags: [],
+    bookSource: {
+      bookTitle: "COMPACT IT Preliminary (2026)",
+      chapter: "Computer Programming (Structured & OOP)",
+      section: "Practice MCQ",
+      page: 79,
+      questionNo: 122,
+    },
+  },
+  {
+    language: "en",
+    sourceCategory: "practice_mcq",
+    examPattern: "buet",
+    stem: {
+      markdown: "What does the C declaration `int (*ptr)[10];` mean?",
+    },
+    options: [
+      { key: "A", markdown: "`ptr` is an array of pointers to 10 integers" },
+      { key: "B", markdown: "`ptr` is a pointer to an array of 10 integers" },
+      { key: "C", markdown: "`ptr` is an array of 10 integers" },
+      { key: "D", markdown: "`ptr` is an invalid declaration" },
+    ],
+    correctKey: "B",
+    explanation: {
+      markdown:
+        "Because parentheses bind `*` to `ptr` first, `(*ptr)` is a **pointer** to an array of 10 `int`s. *(Without parentheses, `int *ptr[10]` would be an array of 10 integer pointers.)*",
+    },
+    subjectSlug: "programming-oop",
+    topicSlugs: ["c-cpp-basics"],
+    applicableTracks: ["technical-ict-8-10"],
+    difficulty: "medium",
+    examTags: [],
+    bookSource: {
+      bookTitle: "COMPACT IT Preliminary (2026)",
+      chapter: "Computer Programming (Structured & OOP)",
+      section: "Practice MCQ",
+      page: 83,
+      questionNo: 142,
+    },
+  },
+  {
+    language: "en",
+    sourceCategory: "practice_mcq",
+    examPattern: null,
+    stem: {
+      markdown: "Given `int a[5] = {1, 2, 3};` in C, what is the value of `a[4]`?",
+    },
+    options: [
+      { key: "A", markdown: "3" },
+      { key: "B", markdown: "1" },
+      { key: "C", markdown: "Garbage Value" },
+      { key: "D", markdown: "0" },
+    ],
+    correctKey: "D",
+    explanation: {
+      markdown:
+        "When an array is **partially initialized** at declaration time, C automatically zero-initializes all remaining unspecified elements (`a[3] = 0`, `a[4] = 0`).",
+    },
+    subjectSlug: "programming-oop",
+    topicSlugs: ["c-cpp-basics"],
+    applicableTracks: ["technical-ict-8-10"],
+    difficulty: "easy",
+    examTags: [],
+    bookSource: {
+      bookTitle: "COMPACT IT Preliminary (2026)",
+      chapter: "Computer Programming (Structured & OOP)",
+      section: "Practice MCQ",
+      page: 83,
+      questionNo: 143,
+    },
+  },
+  {
+    language: "en",
+    sourceCategory: "previous_year",
+    examPattern: "buet",
+    stem: {
+      markdown:
+        "If class `C` inherits class `B`, and `B` inherits class `A`, what is the sequence of constructors called when creating an object of class `C`?",
+    },
+    options: [
+      { key: "A", markdown: "Constructor of C, then B, finally A" },
+      { key: "B", markdown: "Constructor of A, then C, finally B" },
+      { key: "C", markdown: "Constructor of A, then B, finally C" },
+      { key: "D", markdown: "Constructor of C, then A, finally B" },
+    ],
+    correctKey: "C",
+    explanation: {
+      markdown:
+        "Constructors execute **top-down** from base class to derived class (**A → B → C**), while destructors execute in **reverse order** (**C → B → A**).",
+    },
+    subjectSlug: "programming-oop",
+    topicSlugs: ["oop-concepts"],
+    applicableTracks: ["technical-ict-8-10"],
+    difficulty: "easy",
+    examTags: [{ org: "BUET", post: "M.Sc ICT", year: 2021, raw: "BUET M.Sc 2021" }],
+    bookSource: {
+      bookTitle: "COMPACT IT Preliminary (2026)",
+      chapter: "Computer Programming (Structured & OOP)",
+      section: "Previous Year Questions",
+      page: 87,
+      questionNo: 187,
+    },
+  },
+  {
+    language: "en",
+    sourceCategory: "previous_year",
+    examPattern: "buet",
+    stem: {
+      markdown: "In C++, if an object is passed by value to a function, ______.",
+    },
+    options: [
+      { key: "A", markdown: "Copy constructor is used to copy values into a temporary object only" },
+      { key: "B", markdown: "Copy constructor is used to copy values into another object parameter in the function" },
+      { key: "C", markdown: "Reference to the object is used directly" },
+      { key: "D", markdown: "Destructor is called before entering the function" },
+    ],
+    correctKey: "B",
+    explanation: {
+      markdown:
+        "**Copy Constructor** is invoked automatically in 3 situations: (1) initializing a new object from an existing object, (2) passing an object **by value** to a function, and (3) returning an object by value.",
+    },
+    subjectSlug: "programming-oop",
+    topicSlugs: ["oop-concepts"],
+    applicableTracks: ["technical-ict-8-10"],
+    difficulty: "medium",
+    examTags: [{ org: "BUET", post: "M.Sc ICT", year: 2021, raw: "BUET M.Sc 2021" }],
+    bookSource: {
+      bookTitle: "COMPACT IT Preliminary (2026)",
+      chapter: "Computer Programming (Structured & OOP)",
+      section: "Previous Year Questions",
+      page: 87,
+      questionNo: 188,
+    },
+  },
+  {
+    language: "en",
+    sourceCategory: "previous_year",
+    examPattern: "bank",
+    stem: {
+      markdown: "Which statement is **NOT** correct for a constructor of a Java class?",
+    },
+    options: [
+      { key: "A", markdown: "Constructor is not inherited" },
+      { key: "B", markdown: "Constructor has no return type" },
+      { key: "C", markdown: "Constructor can be `final`" },
+      { key: "D", markdown: "Constructor can be overloaded" },
+    ],
+    correctKey: "C",
+    explanation: {
+      markdown:
+        "In Java, constructors **cannot** be `final`, `static`, or `abstract` (because constructors are never inherited or overridden). They *can* be overloaded.",
+    },
+    subjectSlug: "programming-java",
+    topicSlugs: ["jvm-collections"],
+    applicableTracks: ["technical-ict-8-10"],
+    difficulty: "easy",
+    examTags: [{ org: "Sonali Bank", post: "ADA", year: 2020, raw: "SBL ADA 2020" }],
+    bookSource: {
+      bookTitle: "COMPACT IT Preliminary (2026)",
+      chapter: "Computer Programming (Structured & OOP)",
+      section: "Previous Year Questions",
+      page: 87,
+      questionNo: 189,
+    },
+  },
+  {
+    language: "en",
+    sourceCategory: "previous_year",
+    examPattern: "bank",
+    stem: {
+      markdown: "Which keyword is used in a subclass to call the constructor of its superclass in Java?",
+    },
+    options: [
+      { key: "A", markdown: "`extent`" },
+      { key: "B", markdown: "`extends`" },
+      { key: "C", markdown: "`super`" },
+      { key: "D", markdown: "`this`" },
+    ],
+    correctKey: "C",
+    explanation: {
+      markdown:
+        "`super(...)` invokes the parent class constructor (must be the first statement in the subclass constructor). `this(...)` calls another constructor in the same class.",
+    },
+    subjectSlug: "programming-java",
+    topicSlugs: ["jvm-collections"],
+    applicableTracks: ["technical-ict-8-10"],
+    difficulty: "easy",
+    examTags: [
+      { org: "Combined Bank", post: "AP", year: 2018, raw: "Combined Bank AP 2018" },
+    ],
+    bookSource: {
+      bookTitle: "COMPACT IT Preliminary (2026)",
+      chapter: "Computer Programming (Structured & OOP)",
+      section: "Previous Year Questions",
+      page: 87,
+      questionNo: 190,
+    },
+  },
+  {
+    language: "en",
+    sourceCategory: "previous_year",
+    examPattern: "bank",
+    stem: {
+      markdown: "Which of the following is the valid destructor declaration for class `vehicle` in C++?",
+    },
+    options: [
+      { key: "A", markdown: "`*vehicle()`" },
+      { key: "B", markdown: "`*vehicle(int value)`" },
+      { key: "C", markdown: "`~vehicle()`" },
+      { key: "D", markdown: "`~vehicle(int value)`" },
+    ],
+    correctKey: "C",
+    explanation: {
+      markdown:
+        "A C++ **Destructor** starts with a tilde (`~`), shares the exact class name, has **no return type**, takes **no parameters**, and cannot be overloaded.",
+    },
+    subjectSlug: "programming-oop",
+    topicSlugs: ["oop-concepts"],
+    applicableTracks: ["technical-ict-8-10"],
+    difficulty: "easy",
+    examTags: [
+      { org: "SBL / JBL", post: "O (IT/ICT)", year: 2019, raw: "SBL, JBL O(IT/ICT) 2019" },
+      { org: "PKB / ICB", post: "AP", year: 2018, raw: "PKB AP 2018, ICB AP 2017" },
+    ],
+    bookSource: {
+      bookTitle: "COMPACT IT Preliminary (2026)",
+      chapter: "Computer Programming (Structured & OOP)",
+      section: "Previous Year Questions",
+      page: 87,
+      questionNo: 191,
+    },
+  },
+  {
+    language: "en",
+    sourceCategory: "practice_mcq",
+    examPattern: "buet",
+    stem: {
+      markdown: "Find the output of the following C program:",
+      code: "void main() {\n    int i = 065, j = 65;\n    printf(\"%d %d\", i, j);\n}",
+      codeLang: "c",
+    },
+    options: [
+      { key: "A", markdown: "`53 65`" },
+      { key: "B", markdown: "`65 65`" },
+      { key: "C", markdown: "`065 65`" },
+      { key: "D", markdown: "Syntax error" },
+    ],
+    correctKey: "A",
+    explanation: {
+      markdown:
+        "A leading `0` marks an **octal** integer literal in C. Therefore `065` (base 8) $= 6 \\times 8^1 + 5 \\times 8^0 = 48 + 5 = \\mathbf{53}$. Output: **`53 65`**.",
+    },
+    subjectSlug: "programming-oop",
+    topicSlugs: ["c-cpp-basics"],
+    applicableTracks: ["technical-ict-8-10"],
+    difficulty: "medium",
+    examTags: [],
+    bookSource: {
+      bookTitle: "COMPACT IT Preliminary (2026)",
+      chapter: "Computer Programming (Structured & OOP)",
+      section: "Practice MCQ",
+      page: 94,
+      questionNo: 230,
+    },
+  },
+  {
+    language: "en",
+    sourceCategory: "practice_mcq",
+    examPattern: "buet",
+    stem: {
+      markdown: "What will be the output of the following C program?",
+      code: "#include <stdio.h>\nvoid main() {\n    printf(5 + \"Good Morning\\n\");\n}",
+      codeLang: "c",
+    },
+    options: [
+      { key: "A", markdown: "`Good Morning`" },
+      { key: "B", markdown: "`M`" },
+      { key: "C", markdown: "`Good`" },
+      { key: "D", markdown: "`Morning`" },
+    ],
+    correctKey: "D",
+    explanation: {
+      markdown:
+        "Adding `5` to the string literal's base pointer skips the first 5 characters (`'G','o','o','d',' '`) and passes a pointer starting at `'M'`, printing **`Morning`**.",
+    },
+    subjectSlug: "programming-oop",
+    topicSlugs: ["c-cpp-basics"],
+    applicableTracks: ["technical-ict-8-10"],
+    difficulty: "medium",
+    examTags: [],
+    bookSource: {
+      bookTitle: "COMPACT IT Preliminary (2026)",
+      chapter: "Computer Programming (Structured & OOP)",
+      section: "Practice MCQ",
+      page: 94,
+      questionNo: 231,
+    },
+  },
+  {
+    language: "en",
+    sourceCategory: "chapter_model_test",
+    examPattern: "buet",
+    stem: {
+      markdown: "What does the following recursive C function compute (for non-negative `y`)?",
+      code: "int fun(int x, int y) {\n    if (y == 0) return 0;\n    return (x + fun(x, y - 1));\n}",
+      codeLang: "c",
+    },
+    options: [
+      { key: "A", markdown: "`x + y`" },
+      { key: "B", markdown: "`x + x * y`" },
+      { key: "C", markdown: "`x * y`" },
+      { key: "D", markdown: "`x^y`" },
+    ],
+    correctKey: "C",
+    explanation: {
+      markdown:
+        "The recursion adds `x` to itself `y` times until `y == 0`, which equals **`x * y`**.",
+    },
+    subjectSlug: "programming-oop",
+    topicSlugs: ["c-cpp-basics"],
+    applicableTracks: ["technical-ict-8-10"],
+    difficulty: "easy",
+    examTags: [],
+    bookSource: {
+      bookTitle: "COMPACT IT Preliminary (2026)",
+      chapter: "Computer Programming (Structured & OOP)",
+      section: "Chapter Model Test",
+      page: 94,
+      questionNo: 1,
+    },
+  },
+  {
+    language: "en",
+    sourceCategory: "chapter_model_test",
+    examPattern: "buet",
+    stem: {
+      markdown: "Which function in the following C/C++ expression is guaranteed to be called first?",
+      code: "a = func3(6) - func2(4, 5) / func1(1, 2, 3);",
+      codeLang: "c",
+    },
+    options: [
+      { key: "A", markdown: "`func1()`" },
+      { key: "B", markdown: "`func2()`" },
+      { key: "C", markdown: "`func3()`" },
+      { key: "D", markdown: "Cannot be predicted" },
+    ],
+    correctKey: "D",
+    explanation: {
+      markdown:
+        "Operator precedence dictates that `/` happens before `-`, **not** the evaluation order of function operands! In C/C++, the order in which `func1`, `func2`, and `func3` are called is **unspecified (cannot be predicted)**.",
+    },
+    subjectSlug: "programming-oop",
+    topicSlugs: ["c-cpp-basics"],
+    applicableTracks: ["technical-ict-8-10"],
+    difficulty: "hard",
+    examTags: [{ org: "BUET", post: "M.Sc ICT", year: 2021, raw: "BUET M.Sc 2021" }],
+    bookSource: {
+      bookTitle: "COMPACT IT Preliminary (2026)",
+      chapter: "Computer Programming (Structured & OOP)",
+      section: "Chapter Model Test",
+      page: 94,
+      questionNo: 6,
+    },
+  },
+  {
+    language: "en",
+    sourceCategory: "chapter_model_test",
+    examPattern: "bank",
+    stem: {
+      markdown: "What will be the output of the following C pointer code?",
+      code: "#include <stdio.h>\nvoid main() {\n    int i = 3, *j, **k;\n    j = &i;\n    k = &j;\n    printf(\"%d%d%d\", *j, **k, *(*k));\n}",
+      codeLang: "c",
+    },
+    options: [
+      { key: "A", markdown: "444" },
+      { key: "B", markdown: "000" },
+      { key: "C", markdown: "333" },
+      { key: "D", markdown: "433" },
+    ],
+    correctKey: "C",
+    explanation: {
+      markdown:
+        "`*j` dereferences `j` → `3`. `**k` and `*(*k)` both dereference `k` twice (`k → j → i`) → `3`. Output: **`333`**.",
+    },
+    subjectSlug: "programming-oop",
+    topicSlugs: ["c-cpp-basics"],
+    applicableTracks: ["technical-ict-8-10"],
+    difficulty: "easy",
+    examTags: [],
+    bookSource: {
+      bookTitle: "COMPACT IT Preliminary (2026)",
+      chapter: "Computer Programming (Structured & OOP)",
+      section: "Chapter Model Test",
+      page: 94,
+      questionNo: 9,
+    },
+  },
+  {
+    language: "en",
+    sourceCategory: "chapter_model_test",
+    examPattern: "bank",
+    stem: {
+      markdown: "When a function is recursively called, all its automatic local variables are stored in a ______.",
+    },
+    options: [
+      { key: "A", markdown: "Stack" },
+      { key: "B", markdown: "Queue" },
+      { key: "C", markdown: "Array" },
+      { key: "D", markdown: "Linked list" },
+    ],
+    correctKey: "A",
+    explanation: {
+      markdown:
+        "Each recursive call pushes a new activation record (stack frame) onto the **Call Stack** containing its local automatic variables and return address.",
+    },
+    subjectSlug: "programming-oop",
+    topicSlugs: ["c-cpp-basics"],
+    applicableTracks: ["technical-ict-8-10"],
+    difficulty: "easy",
+    examTags: [],
+    bookSource: {
+      bookTitle: "COMPACT IT Preliminary (2026)",
+      chapter: "Computer Programming (Structured & OOP)",
+      section: "Chapter Model Test",
+      page: 95,
+      questionNo: 12,
+    },
+  },
+  {
+    language: "en",
+    sourceCategory: "chapter_model_test",
+    examPattern: "bank",
+    stem: {
+      markdown: "Which operator from the following has the **lowest precedence (priority)** in C?",
+    },
+    options: [
+      { key: "A", markdown: "Assignment operator (`=`)" },
+      { key: "B", markdown: "Division operator (`/`)" },
+      { key: "C", markdown: "Comma operator (`,`)" },
+      { key: "D", markdown: "Conditional operator (`?:`)" },
+    ],
+    correctKey: "C",
+    explanation: {
+      markdown:
+        "The **Comma operator (`,`)** has the absolute lowest precedence of all operators in C (even lower than assignment `=`).",
+    },
+    subjectSlug: "programming-oop",
+    topicSlugs: ["c-cpp-basics"],
+    applicableTracks: ["technical-ict-8-10"],
+    difficulty: "easy",
+    examTags: [],
+    bookSource: {
+      bookTitle: "COMPACT IT Preliminary (2026)",
+      chapter: "Computer Programming (Structured & OOP)",
+      section: "Chapter Model Test",
+      page: 95,
+      questionNo: 16,
+    },
+  },
+  {
+    language: "en",
+    sourceCategory: "website_practice_mcq",
+    examPattern: "buet",
+    stem: {
+      markdown: "Determine the output of the following C code:",
+      code: "void main() {\n    char p[] = \"%d\\n\";\n    p[1] = 'c';\n    printf(p, 65);\n}",
+      codeLang: "c",
+    },
+    options: [
+      { key: "A", markdown: "65" },
+      { key: "B", markdown: "c" },
+      { key: "C", markdown: "A" },
+      { key: "D", markdown: "Error" },
+    ],
+    correctKey: "C",
+    explanation: {
+      markdown:
+        "`p[1] = 'c'` mutates the format string from `\"%d\\n\"` to `\"%c\\n\"`. Printing ASCII `65` with `%c` outputs **`A`**.",
+    },
+    subjectSlug: "programming-oop",
+    topicSlugs: ["c-cpp-basics"],
+    applicableTracks: ["technical-ict-8-10"],
+    difficulty: "medium",
+    examTags: [],
+    bookSource: {
+      bookTitle: "COMPACT IT Preliminary (2026)",
+      chapter: "Computer Programming (Structured & OOP)",
+      section: "Website Based Practice MCQ",
+      page: 101,
+      questionNo: 25,
+    },
+  },
+  {
+    language: "en",
+    sourceCategory: "website_practice_mcq",
+    examPattern: "buet",
+    stem: {
+      markdown: "What will be printed by the following C program?",
+      code: "void main() {\n    char str1[] = \"abcd\";\n    char str2[] = \"abcd\";\n    if (str1 == str2)\n        printf(\"Equal\");\n    else\n        printf(\"Unequal\");\n}",
+      codeLang: "c",
+    },
+    options: [
+      { key: "A", markdown: "Equal" },
+      { key: "B", markdown: "Unequal" },
+      { key: "C", markdown: "Error" },
+      { key: "D", markdown: "None of these" },
+    ],
+    correctKey: "B",
+    explanation: {
+      markdown:
+        "`str1` and `str2` are two distinct arrays at different memory addresses, so `str1 == str2` compares **addresses** (false) and prints **`Unequal`**. Always use `strcmp(str1, str2) == 0` to compare C string contents.",
+    },
+    subjectSlug: "programming-oop",
+    topicSlugs: ["c-cpp-basics"],
+    applicableTracks: ["technical-ict-8-10"],
+    difficulty: "easy",
+    examTags: [],
+    bookSource: {
+      bookTitle: "COMPACT IT Preliminary (2026)",
+      chapter: "Computer Programming (Structured & OOP)",
+      section: "Website Based Practice MCQ",
+      page: 104,
+      questionNo: 39,
+    },
+  },
+  {
+    language: "en",
+    sourceCategory: "website_practice_mcq",
+    examPattern: "buet",
+    stem: {
+      markdown: "What will be the output of the following C code?",
+      code: "void main() {\n    int a = 10, b = 20;\n    char x = 1, y = 0;\n    if (a, b, x, y) {\n        printf(\"EXAM\");\n    }\n}",
+      codeLang: "c",
+    },
+    options: [
+      { key: "A", markdown: "XAM is printed" },
+      { key: "B", markdown: "exam is printed" },
+      { key: "C", markdown: "Compiler Error" },
+      { key: "D", markdown: "Nothing is printed" },
+    ],
+    correctKey: "D",
+    explanation: {
+      markdown:
+        "The **comma operator** evaluates left-to-right and returns the value of the **rightmost expression** (`y`, which is `0`/false). Therefore the `if` body does not execute and **nothing is printed**.",
+    },
+    subjectSlug: "programming-oop",
+    topicSlugs: ["c-cpp-basics"],
+    applicableTracks: ["technical-ict-8-10"],
+    difficulty: "medium",
+    examTags: [],
+    bookSource: {
+      bookTitle: "COMPACT IT Preliminary (2026)",
+      chapter: "Computer Programming (Structured & OOP)",
+      section: "Website Based Practice MCQ",
+      page: 108,
+      questionNo: 60,
+    },
+  },
+  {
+    language: "en",
+    sourceCategory: "website_practice_mcq",
+    examPattern: "buet",
+    stem: {
+      markdown: "Find the output of the following C program:",
+      code: "#include <stdio.h>\nvoid main() {\n    int y = 10;\n    if (y++ > 9 && y++ != 10 && y++ > 11)\n        printf(\"%d\", y);\n    else\n        printf(\"%d\", y);\n}",
+      codeLang: "c",
+    },
+    options: [
+      { key: "A", markdown: "11" },
+      { key: "B", markdown: "12" },
+      { key: "C", markdown: "13" },
+      { key: "D", markdown: "14" },
+    ],
+    correctKey: "C",
+    explanation: {
+      markdown:
+        "Short-circuit `&&` evaluates strictly left to right:\n1. `y++ > 9`: `10 > 9` (true), `y` becomes `11`.\n2. `y++ != 10`: `11 != 10` (true), `y` becomes `12`.\n3. `y++ > 11`: `12 > 11` (true), `y` becomes **`13`**.\nPrints **`13`**.",
+    },
+    subjectSlug: "programming-oop",
+    topicSlugs: ["c-cpp-basics"],
+    applicableTracks: ["technical-ict-8-10"],
+    difficulty: "medium",
+    examTags: [],
+    bookSource: {
+      bookTitle: "COMPACT IT Preliminary (2026)",
+      chapter: "Computer Programming (Structured & OOP)",
+      section: "Website Based Practice MCQ",
+      page: 108,
+      questionNo: 63,
+    },
+  },
+  {
+    language: "en",
+    sourceCategory: "website_practice_mcq",
+    examPattern: "buet",
+    stem: {
+      markdown: "What is the output of the following C program?",
+      code: "#include <stdio.h>\nint c[10] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};\nint main() {\n    int a, b = 0;\n    for (a = 0; a < 10; ++a)\n        if (c[a] % 2 == 1)\n            b += c[a];\n    printf(\"%d\", b);\n}",
+      codeLang: "c",
+    },
+    options: [
+      { key: "A", markdown: "20" },
+      { key: "B", markdown: "24" },
+      { key: "C", markdown: "25" },
+      { key: "D", markdown: "30" },
+    ],
+    correctKey: "C",
+    explanation: {
+      markdown:
+        "The condition `c[a] % 2 == 1` sums only the odd elements: $1 + 3 + 5 + 7 + 9 = \\mathbf{25}$.",
+    },
+    subjectSlug: "programming-oop",
+    topicSlugs: ["c-cpp-basics"],
+    applicableTracks: ["technical-ict-8-10"],
+    difficulty: "easy",
+    examTags: [],
+    bookSource: {
+      bookTitle: "COMPACT IT Preliminary (2026)",
+      chapter: "Computer Programming (Structured & OOP)",
+      section: "Website Based Practice MCQ",
+      page: 113,
+      questionNo: 83,
+    },
+  },
+  {
+    language: "en",
+    sourceCategory: "website_practice_mcq",
+    examPattern: "buet",
+    stem: {
+      markdown: "What will be the output of the following C macro program?",
+      code: "#include <stdio.h>\n#define square(x) x*x\nvoid main() {\n    int i;\n    i = 64 / square(4);\n    printf(\"%d\", i);\n}",
+      codeLang: "c",
+    },
+    options: [
+      { key: "A", markdown: "4" },
+      { key: "B", markdown: "64" },
+      { key: "C", markdown: "16" },
+      { key: "D", markdown: "None of these" },
+    ],
+    correctKey: "B",
+    explanation: {
+      markdown:
+        "Macros perform pure **textual substitution**: `64 / square(4)` expands to `64 / 4 * 4`. Since `/` and `*` share equal precedence and associate left-to-right: `(64 / 4) * 4 = 16 * 4 = 64`.",
+    },
+    subjectSlug: "programming-oop",
+    topicSlugs: ["c-cpp-basics"],
+    applicableTracks: ["technical-ict-8-10"],
+    difficulty: "medium",
+    examTags: [],
+    bookSource: {
+      bookTitle: "COMPACT IT Preliminary (2026)",
+      chapter: "Computer Programming (Structured & OOP)",
+      section: "Website Based Practice MCQ",
+      page: 116,
+      questionNo: 114,
+    },
+  },
+  {
+    language: "en",
+    sourceCategory: "website_practice_mcq",
+    examPattern: "buet",
+    stem: {
+      markdown: "What will be the output of the following C macro code?",
+      code: "#include <stdio.h>\n#define prod(a, b) a*b\nvoid main() {\n    int x = 3, y = 4;\n    printf(\"%d\", prod(x + 2, y - 1));\n}",
+      codeLang: "c",
+    },
+    options: [
+      { key: "A", markdown: "15" },
+      { key: "B", markdown: "12" },
+      { key: "C", markdown: "10" },
+      { key: "D", markdown: "11" },
+    ],
+    correctKey: "C",
+    explanation: {
+      markdown:
+        "`prod(x + 2, y - 1)` textually expands to `x + 2 * y - 1` = `3 + (2 * 4) - 1` = `3 + 8 - 1` = **`10`** *(not `(3+2)*(4-1) = 15` because the macro lacks parentheses around `a` and `b`)!*",
+    },
+    subjectSlug: "programming-oop",
+    topicSlugs: ["c-cpp-basics"],
+    applicableTracks: ["technical-ict-8-10"],
+    difficulty: "medium",
+    examTags: [],
+    bookSource: {
+      bookTitle: "COMPACT IT Preliminary (2026)",
+      chapter: "Computer Programming (Structured & OOP)",
+      section: "Website Based Practice MCQ",
+      page: 116,
+      questionNo: 116,
+    },
+  },
+  {
+    language: "en",
+    sourceCategory: "website_practice_mcq",
+    examPattern: "bank",
+    stem: {
+      markdown: "In C, which command skips the rest of the current loop iteration and jumps directly to the next iteration?",
+    },
+    options: [
+      { key: "A", markdown: "`break`" },
+      { key: "B", markdown: "`resume`" },
+      { key: "C", markdown: "`continue`" },
+      { key: "D", markdown: "`skip`" },
+    ],
+    correctKey: "C",
+    explanation: {
+      markdown:
+        "**`continue`** skips the remaining statements in the current iteration and moves to the next iteration, whereas **`break`** exits the innermost loop or `switch` completely.",
+    },
+    subjectSlug: "programming-oop",
+    topicSlugs: ["c-cpp-basics"],
+    applicableTracks: ["technical-ict-8-10"],
+    difficulty: "easy",
+    examTags: [],
+    bookSource: {
+      bookTitle: "COMPACT IT Preliminary (2026)",
+      chapter: "Computer Programming (Structured & OOP)",
+      section: "Website Based Practice MCQ",
+      page: 113,
+      questionNo: 82,
+    },
+  },
+];

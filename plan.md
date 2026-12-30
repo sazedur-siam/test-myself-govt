@@ -498,6 +498,14 @@ flowchart TB
 3. **Chapter Model Test Answer Matcher:** Automatically joins unanswered Model Test blocks with their trailing `Model Test Answer:` grid.
 4. **Admin Review & Bulk Upsert:** Upload JSON batch in `/admin/import` → deduplicate via `contentHash` → spot-check any `needs_review` items → publish to MongoDB Atlas.
 
+### Book #2 Analyzed & Seeded: `Compact_IT_Basic_Programming.pdf` (*COMPACT IT Preliminary — Ch. 3 & 4*)
+- **File Profile:** 60.3 MB, **46 scanned JPEG pages** (Book pp. 65–118: *Computer Programming — Structured & OOP* + *Website Based Practice MCQ*).
+- **New Content Patterns Captured:**
+  - Multi-line **C/C++ code-output tracing questions** (macros `#define`, pointer arithmetic, `switch` fall-through, short-circuit `&&`, octal literals `065`, array partial zero-initialization, pointer-to-pointer `**k`).
+  - **OOP Theory & Bank/BUET Previous Year Questions** (C++ operator overloading restrictions `::`, constructor inheritance sequence `A→B→C`, copy constructors, destructors `~vehicle()`, Java `super` & `final` constructor rules).
+  - **Comparison Tables & Study Notes** (`++a` vs `a++`, `getch()` vs `getche()` in Bangla/English) stored in `studyNotes`.
+  - **Dedicated Model Test Seeded:** `COMPACT IT — Computer Programming (C/C++ & OOP) Test` (30+ questions, `-0.25`, 30 mins).
+
 ### Pending Book PDFs to Analyze Next
 - *(Ready for your next PDFs — e.g., remaining COMPACT IT chapters, Bangla/English/Math/GK general books, Written/BUET books, or Computer Operator guides. Each new PDF will be logged here so our schema handles 100% of your material before we begin scaffolding!)*
 
