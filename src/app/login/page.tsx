@@ -7,7 +7,6 @@ import {
   KeyIcon,
   LockIcon,
   PhoneIcon,
-  SchoolIcon,
   SyncIcon,
 } from "@/components/Icons";
 
@@ -79,15 +78,17 @@ export default function LoginPage() {
     <div className="min-h-screen flex items-center justify-center px-4 py-12 bg-[var(--bg-page)]">
       <div className="w-full max-w-md rounded-xl border border-[#B2DFDB] dark:border-slate-700 border-t-4 border-t-[#00796B] bg-[var(--bg-card)] p-8 shadow-xs">
         <div className="flex items-center gap-3 mb-6">
-          <div className="h-10 w-10 rounded-lg bg-[#00796B] text-white flex items-center justify-center">
-            <SchoolIcon fontSize="small" />
-          </div>
+          <img
+            src="/logo.jpg"
+            alt="GovByte BD Logo"
+            className="h-11 w-11 rounded-lg object-cover border border-[#80CBC4] dark:border-teal-700 shrink-0"
+          />
           <div>
             <h1 className="text-xl font-bold leading-tight">
               {showReset ? "Reset Password" : "Sign In"}
             </h1>
             <p className="text-xs text-[var(--text-muted)]">
-              Test Myself Govt — Mobile Number Login
+              GovByte BD — Mobile Number Login
             </p>
           </div>
         </div>

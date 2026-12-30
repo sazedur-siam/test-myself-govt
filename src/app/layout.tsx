@@ -23,9 +23,13 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Test Myself Govt — BD Govt IT & Grade 9–11 Model Test Platform",
+  title: "GovByte BD — BD Govt IT & Grade 9–11 Model Test Platform",
   description:
-    "Focused Bangladesh government job preparation platform for Assistant Programmer, Computer Operator, Typist, and Strict Grade 9–11 General posts.",
+    "GovByte BD — Focused Bangladesh government job preparation platform for Assistant Programmer, Computer Operator, Typist, and Strict Grade 9–11 General posts.",
+  icons: {
+    icon: "/logo.jpg",
+    apple: "/logo.jpg",
+  },
 };
 
 export default function RootLayout({

@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { CheckIcon, SchoolIcon, SyncIcon } from "@/components/Icons";
+import { CheckIcon, SyncIcon } from "@/components/Icons";
 import { EXAM_TRACKS, type TrackSlug } from "@/lib/tracks";
 
 export default function RegisterPage() {
@@ -64,13 +64,15 @@ export default function RegisterPage() {
     <div className="min-h-screen flex items-center justify-center px-4 py-10 bg-[var(--bg-page)]">
       <div className="w-full max-w-lg rounded-xl border border-[#B2DFDB] dark:border-slate-700 border-t-4 border-t-[#00796B] bg-[var(--bg-card)] p-8 shadow-xs">
         <div className="flex items-center gap-3 mb-6">
-          <div className="h-10 w-10 rounded-lg bg-[#00796B] text-white flex items-center justify-center">
-            <SchoolIcon fontSize="small" />
-          </div>
+          <img
+            src="/logo.jpg"
+            alt="GovByte BD Logo"
+            className="h-11 w-11 rounded-lg object-cover border border-[#80CBC4] dark:border-teal-700 shrink-0"
+          />
           <div>
             <h1 className="text-xl font-bold leading-tight">Create Account</h1>
             <p className="text-xs text-[var(--text-muted)]">
-              Register with your Bangladeshi mobile number &amp; password
+              GovByte BD — Register with your BD mobile number &amp; password
             </p>
           </div>
         </div>

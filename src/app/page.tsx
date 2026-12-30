@@ -6,7 +6,6 @@ import {
   CheckCircleIcon,
   KeyboardIcon,
   MenuBookIcon,
-  SchoolIcon,
   VerifiedUserIcon,
 } from "@/components/Icons";
 import { getSessionPayload } from "@/lib/auth";
@@ -24,11 +23,13 @@ export default async function HomePage() {
       <header className="border-t-4 border-t-[#00796B] border-b border-[#B2DFDB] dark:border-slate-800 bg-[#E0F2F1] dark:bg-slate-900 text-[#004D40] dark:text-teal-100 sticky top-0 z-20">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="h-9 w-9 rounded-lg bg-[#00796B] text-white flex items-center justify-center">
-              <SchoolIcon fontSize="small" />
-            </div>
+            <img
+              src="/logo.jpg"
+              alt="GovByte BD Logo"
+              className="h-10 w-10 rounded-lg object-cover border border-[#80CBC4] dark:border-teal-700 shrink-0"
+            />
             <div>
-              <div className="font-bold text-base leading-none">Test Myself Govt</div>
+              <div className="font-bold text-base leading-none">GovByte BD</div>
               <div className="text-xs text-[#00695C] dark:text-teal-300 mt-0.5">
                 BD Govt IT &amp; Grade 9–11 Exam Prep
               </div>

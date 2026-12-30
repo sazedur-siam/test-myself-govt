@@ -17,7 +17,6 @@ import {
   LogoutIcon,
   MenuBookIcon,
   MenuIcon,
-  SchoolIcon,
   SupervisorAccountIcon,
   UploadFileIcon,
 } from "./Icons";
@@ -108,11 +107,13 @@ export function AppShell({ children, user: initialUser }: AppShellProps) {
       {/* Desktop Sidebar */}
       <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 border-r border-[#CFD8DC] dark:border-slate-800 bg-[var(--bg-card)]">
         <div className="px-5 py-4 bg-[#E0F2F1] dark:bg-teal-950/60 text-[#004D40] dark:text-teal-100 border-t-4 border-t-[#00796B] border-b border-[#B2DFDB] dark:border-teal-900 flex items-center gap-3">
-          <div className="h-9 w-9 rounded-lg bg-[#00796B] text-white flex items-center justify-center shrink-0">
-            <SchoolIcon fontSize="small" />
-          </div>
+          <img
+            src="/logo.jpg"
+            alt="GovByte BD Logo"
+            className="h-10 w-10 rounded-lg object-cover border border-[#80CBC4] dark:border-teal-700 shrink-0"
+          />
           <div>
-            <div className="font-bold text-sm leading-tight">Test Myself Govt</div>
+            <div className="font-bold text-sm leading-tight">GovByte BD</div>
             <div className="text-xs text-[#00695C] dark:text-teal-300">IT &amp; Grade 9–11 Prep</div>
           </div>
         </div>
@@ -210,10 +211,12 @@ export function AppShell({ children, user: initialUser }: AppShellProps) {
       {/* Mobile Top Bar */}
       <header className="lg:hidden sticky top-0 z-30 border-t-4 border-t-[#00796B] border-b border-[#B2DFDB] dark:border-slate-800 bg-[#E0F2F1] dark:bg-slate-900 text-[#004D40] dark:text-teal-100 px-4 py-3 flex items-center justify-between">
         <Link href="/dashboard" className="flex items-center gap-2.5">
-          <div className="h-8 w-8 rounded-lg bg-[#00796B] text-white flex items-center justify-center">
-            <SchoolIcon sx={{ fontSize: 18 }} />
-          </div>
-          <span className="font-bold text-sm">Test Myself Govt</span>
+          <img
+            src="/logo.jpg"
+            alt="GovByte BD Logo"
+            className="h-8 w-8 rounded-lg object-cover border border-[#80CBC4] dark:border-teal-700 shrink-0"
+          />
+          <span className="font-bold text-sm">GovByte BD</span>
         </Link>
         <div className="flex items-center gap-2">
           <button
