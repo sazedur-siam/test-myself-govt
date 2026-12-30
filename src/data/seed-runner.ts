@@ -8,6 +8,8 @@ import { Subject } from "@/models/Subject";
 import { User } from "@/models/User";
 import { SEED_QUESTIONS_BP_BOOK } from "./seed-questions-bp-book";
 import { SEED_QUESTIONS_CSE } from "./seed-questions-cse";
+import { SEED_QUESTIONS_DSA_BOOK } from "./seed-questions-dsa-book";
+import { SEED_QUESTIONS_DSA_RESEARCHED } from "./seed-questions-dsa-researched";
 import { SEED_QUESTIONS_GENERAL } from "./seed-questions-general";
 import { SEED_QUESTIONS_IT_BOOK, type SeedQuestionInput } from "./seed-questions-it-book";
 import { SEED_QUESTIONS_IT_RESEARCHED } from "./seed-questions-it-researched";
@@ -75,6 +77,8 @@ export async function runSeed() {
     ...SEED_QUESTIONS_BP_BOOK,
     ...SEED_QUESTIONS_JAVA_BOOK,
     ...SEED_QUESTIONS_JAVA_RESEARCHED,
+    ...SEED_QUESTIONS_DSA_BOOK,
+    ...SEED_QUESTIONS_DSA_RESEARCHED,
     ...SEED_QUESTIONS_CSE,
     ...SEED_QUESTIONS_OPS,
     ...SEED_QUESTIONS_GENERAL,
@@ -159,6 +163,14 @@ export async function runSeed() {
       markdown:
         "| Concept | Exam Rule to Remember |\n| :--- | :--- |\n| **String Pool** | Literals share one pooled object (`==` is `true`); `new String(...)` always creates a new Heap object |\n| **`throw` vs `throws`** | `throw` triggers one exception inside body; `throws` declares exceptions in method signature |\n| **Exception Hierarchy** | `Object → Throwable → Error / Exception` (all in `java.lang`) |\n| **Multiple `catch`** | Subclass exception MUST appear before Superclass exception |\n| **Threads** | Extend `Thread` or implement `Runnable`; override `run()`, invoke `start()`, lock with `synchronized` |",
       bookSource: { bookTitle: "Core IT Study Notes", page: 151 },
+    },
+    {
+      slug: "dsa-sorting-graphs-cheat-sheet",
+      subjectSlug: "dsa",
+      title: "DSA Quick Reference: Sorting, Searching & Graph Complexities",
+      markdown:
+        "| Algorithm | Best | Average | Worst | Space | Stable |\n| :--- | :--- | :--- | :--- | :--- | :--- |\n| **Binary Search** | $O(1)$ | $O(\\log n)$ | $O(\\log n)$ | $O(1)$ | N/A |\n| **Bubble Sort (opt)** | $O(n)$ | $O(n^2)$ | $O(n^2)$ | $O(1)$ | Yes |\n| **Insertion Sort** | $O(n)$ | $O(n^2)$ | $O(n^2)$ | $O(1)$ | Yes |\n| **Selection Sort** | $O(n^2)$ | $O(n^2)$ | $O(n^2)$ | $O(1)$ | No |\n| **Merge Sort** | $O(n\\log n)$ | $O(n\\log n)$ | $O(n\\log n)$ | $O(n)$ | Yes |\n| **Quick Sort** | $O(n\\log n)$ | $O(n\\log n)$ | $O(n^2)$ | $O(\\log n)$ | No |\n| **Heap Sort** | $O(n\\log n)$ | $O(n\\log n)$ | $O(n\\log n)$ | $O(1)$ | No |",
+      bookSource: { bookTitle: "Core IT Study Notes", page: 169 },
     },
   ];
   for (const n of notes) {
@@ -247,6 +259,31 @@ export async function runSeed() {
           questionIds: pickBy(
             (q) => q.subjectSlug === "programming-java",
             60
+          ),
+        },
+      ],
+    },
+    {
+      slug: "dsa-algorithms-chapter-test",
+      title: "Data Structures & Algorithms — Chapter Model Test",
+      titleBn: "ডেটা স্ট্রাকচার ও অ্যালগরিদম — অধ্যায়ভিত্তিক মডেল টেস্ট",
+      description:
+        "60+ Bank, BPSC & BUET MCQs covering Asymptotic & Master Theorem analysis, Linked Lists, Stack/Queue, AVL/BST/Heap, Graphs (Dijkstra/Bellman-Ford/MST/Topo), Sorting, Expression Parsing, DP & KMP.",
+      trackSlug: "technical-ict-8-10" as const,
+      examPattern: "buet" as const,
+      examType: "chapter_model_test" as const,
+      durationMinutes: 45,
+      markPerQuestion: 1,
+      negativeMarkPerWrong: 0.25,
+      passPercentage: 50,
+      shuffleQuestions: false,
+      sections: [
+        {
+          title: "Data Structures & Algorithms (Complexity, Trees, Graphs, Sorting & DP)",
+          subjectSlug: "dsa",
+          questionIds: pickBy(
+            (q) => q.subjectSlug === "dsa",
+            65
           ),
         },
       ],
