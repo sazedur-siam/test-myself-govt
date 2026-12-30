@@ -114,28 +114,28 @@ export default function DashboardPage() {
   return (
     <AppShell>
       <div className="space-y-6">
-        {/* Solid Color Hero Header Banner */}
-        <div className="rounded-xl bg-blue-700 text-white border-2 border-blue-800 p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        {/* Demo D Soft Tinted Hero Header Banner */}
+        <div className="rounded-xl bg-[#E0F2F1] dark:bg-teal-950/40 text-[#004D40] dark:text-teal-100 border border-[#B2DFDB] dark:border-teal-800 border-t-4 border-t-[#00796B] p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <div className="text-[11px] font-bold uppercase tracking-wider text-blue-200">
+            <div className="text-[11px] font-bold uppercase tracking-wider text-[#00695C] dark:text-teal-300">
               Preparation Command Center
             </div>
             <h1 className="text-2xl font-bold tracking-tight mt-0.5">Dashboard</h1>
-            <p className="text-xs sm:text-sm text-blue-100 mt-0.5">
+            <p className="text-xs sm:text-sm text-[#00695C] dark:text-teal-200 mt-0.5">
               Overview of your IT/CSE, Computer Operator, and Strict Grade 9–11 preparation.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
             <Link
               href="/topics"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-white text-blue-700 text-xs sm:text-sm font-bold hover:bg-blue-50 transition-colors"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-white dark:bg-slate-900 border border-[#80CBC4] text-[#00695C] dark:text-teal-200 text-xs sm:text-sm font-bold hover:bg-[#F0FDF9] transition-colors"
             >
               <CategoryIcon sx={{ fontSize: 18 }} />
               Topics &amp; Study
             </Link>
             <Link
               href="/exams"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-amber-400 text-slate-950 text-xs sm:text-sm font-bold hover:bg-amber-300 transition-colors"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#00796B] text-white text-xs sm:text-sm font-bold hover:bg-[#00695C] transition-colors"
             >
               <PlayArrowIcon fontSize="small" />
               Take Model Test
@@ -145,7 +145,7 @@ export default function DashboardPage() {
                 type="button"
                 onClick={startMistakeDrill}
                 disabled={startingDrill}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-orange-600 text-white border border-orange-400 text-xs sm:text-sm font-bold hover:bg-orange-700 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#455A64] text-white text-xs sm:text-sm font-bold hover:bg-[#37474F] transition-colors cursor-pointer"
               >
                 <ErrorOutlineIcon sx={{ fontSize: 18 }} />
                 Drill {data.overview.activeMistakes} Mistakes
@@ -160,15 +160,15 @@ export default function DashboardPage() {
           </div>
         ) : (
           <>
-            {/* Top KPI Cards — Solid Color-Header EdTech Classic */}
+            {/* Top KPI Cards — Demo D Soft Tinted MUI Headers */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border-2 border-blue-600 shadow-xs">
-                <div className="px-4 py-2 bg-blue-600 text-white flex items-center justify-between text-xs font-bold">
+              <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[#B2DFDB] dark:border-teal-800 border-t-4 border-t-[#00796B] shadow-xs">
+                <div className="px-4 py-2 bg-[#E0F2F1] dark:bg-teal-950/50 text-[#004D40] dark:text-teal-100 border-b border-[#B2DFDB] dark:border-teal-900 flex items-center justify-between text-xs font-bold">
                   <span>Exams Completed</span>
                   <AssignmentIcon sx={{ fontSize: 17 }} />
                 </div>
                 <div className="p-4">
-                  <div className="text-2xl font-bold font-mono-code text-blue-700 dark:text-blue-400">
+                  <div className="text-2xl font-bold font-mono-code text-[#00695C] dark:text-teal-300">
                     {data.overview.totalExamsTaken}
                   </div>
                   <div className="mt-1 text-xs text-[var(--text-muted)]">
@@ -177,13 +177,13 @@ export default function DashboardPage() {
                 </div>
               </div>
 
-              <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border-2 border-teal-600 shadow-xs">
-                <div className="px-4 py-2 bg-teal-600 text-white flex items-center justify-between text-xs font-bold">
+              <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[#C8E6C9] dark:border-emerald-800 border-t-4 border-t-[#2E7D32] shadow-xs">
+                <div className="px-4 py-2 bg-[#E8F5E9] dark:bg-emerald-950/50 text-[#1B5E20] dark:text-emerald-100 border-b border-[#C8E6C9] dark:border-emerald-900 flex items-center justify-between text-xs font-bold">
                   <span>Overall Accuracy</span>
                   <TrackChangesIcon sx={{ fontSize: 17 }} />
                 </div>
                 <div className="p-4">
-                  <div className="text-2xl font-bold font-mono-code text-teal-700 dark:text-teal-400">
+                  <div className="text-2xl font-bold font-mono-code text-[#2E7D32] dark:text-emerald-300">
                     {data.overview.overallAccuracy}%
                   </div>
                   <div className="mt-1 text-xs text-[var(--text-muted)]">
@@ -192,13 +192,13 @@ export default function DashboardPage() {
                 </div>
               </div>
 
-              <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border-2 border-orange-600 shadow-xs">
-                <div className="px-4 py-2 bg-orange-600 text-white flex items-center justify-between text-xs font-bold">
+              <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[#CFD8DC] dark:border-slate-700 border-t-4 border-t-[#455A64] shadow-xs">
+                <div className="px-4 py-2 bg-[#ECEFF1] dark:bg-slate-800/70 text-[#263238] dark:text-slate-100 border-b border-[#CFD8DC] dark:border-slate-700 flex items-center justify-between text-xs font-bold">
                   <span>Mistake Bank</span>
                   <ErrorOutlineIcon sx={{ fontSize: 17 }} />
                 </div>
                 <div className="p-4">
-                  <div className="text-2xl font-bold font-mono-code text-orange-700 dark:text-orange-400">
+                  <div className="text-2xl font-bold font-mono-code text-[#37474F] dark:text-slate-200">
                     {data.overview.activeMistakes}
                   </div>
                   <div className="mt-1 text-xs text-[var(--text-muted)]">
@@ -207,13 +207,13 @@ export default function DashboardPage() {
                 </div>
               </div>
 
-              <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border-2 border-indigo-600 shadow-xs">
-                <div className="px-4 py-2 bg-indigo-600 text-white flex items-center justify-between text-xs font-bold">
+              <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[#B2EBF2] dark:border-cyan-800 border-t-4 border-t-[#00838F] shadow-xs">
+                <div className="px-4 py-2 bg-[#E0F7FA] dark:bg-cyan-950/50 text-[#006064] dark:text-cyan-100 border-b border-[#B2EBF2] dark:border-cyan-900 flex items-center justify-between text-xs font-bold">
                   <span>Best Net Typing</span>
                   <KeyboardIcon sx={{ fontSize: 17 }} />
                 </div>
                 <div className="p-4">
-                  <div className="text-2xl font-bold font-mono-code text-indigo-700 dark:text-indigo-400">
+                  <div className="text-2xl font-bold font-mono-code text-[#006064] dark:text-cyan-300">
                     {data.overview.bestEnWpm || "—"}{" "}
                     <span className="text-xs font-normal text-[var(--text-muted)]">EN</span>
                     {" / "}
@@ -222,7 +222,7 @@ export default function DashboardPage() {
                   </div>
                   <Link
                     href="/typing"
-                    className="mt-1 inline-block text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
+                    className="mt-1 inline-block text-xs font-semibold text-[#00838F] dark:text-cyan-300 hover:underline"
                   >
                     Open typing test →
                   </Link>
@@ -230,29 +230,32 @@ export default function DashboardPage() {
               </div>
             </div>
 
-            {/* 3 Target Track Cards — Solid Color-Header Style */}
+            {/* 3 Target Track Cards — Demo D Soft Tinted Style */}
             <div className="grid md:grid-cols-3 gap-4">
               {data.trackReadiness.map((t, idx) => {
                 const accent =
                   idx === 0
                     ? {
-                        border: "border-2 border-blue-600",
-                        header: "bg-blue-600 text-white",
-                        bar: "bg-blue-600",
-                        link: "text-blue-700 dark:text-blue-400",
+                        border: "border border-[#B2DFDB] border-t-4 border-t-[#00796B] dark:border-teal-800",
+                        header: "bg-[#E0F2F1] dark:bg-teal-950/50 text-[#004D40] dark:text-teal-100 border-b border-[#B2DFDB] dark:border-teal-900",
+                        sub: "text-[#00695C] dark:text-teal-300",
+                        bar: "bg-[#00796B]",
+                        link: "text-[#00695C] dark:text-teal-300",
                       }
                     : idx === 1
                     ? {
-                        border: "border-2 border-teal-600",
-                        header: "bg-teal-600 text-white",
-                        bar: "bg-teal-600",
-                        link: "text-teal-700 dark:text-teal-400",
+                        border: "border border-[#C8E6C9] border-t-4 border-t-[#2E7D32] dark:border-emerald-800",
+                        header: "bg-[#E8F5E9] dark:bg-emerald-950/50 text-[#1B5E20] dark:text-emerald-100 border-b border-[#C8E6C9] dark:border-emerald-900",
+                        sub: "text-[#2E7D32] dark:text-emerald-300",
+                        bar: "bg-[#2E7D32]",
+                        link: "text-[#2E7D32] dark:text-emerald-300",
                       }
                     : {
-                        border: "border-2 border-indigo-600",
-                        header: "bg-indigo-600 text-white",
-                        bar: "bg-indigo-600",
-                        link: "text-indigo-700 dark:text-indigo-400",
+                        border: "border border-[#CFD8DC] border-t-4 border-t-[#455A64] dark:border-slate-700",
+                        header: "bg-[#ECEFF1] dark:bg-slate-800/70 text-[#263238] dark:text-slate-100 border-b border-[#CFD8DC] dark:border-slate-700",
+                        sub: "text-[#455A64] dark:text-slate-300",
+                        bar: "bg-[#455A64]",
+                        link: "text-[#37474F] dark:text-slate-200",
                       };
                 return (
                   <div
@@ -262,15 +265,15 @@ export default function DashboardPage() {
                     <div>
                       <div className={`px-4 py-3 ${accent.header}`}>
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-[11px] font-bold px-2.5 py-0.5 rounded bg-white text-slate-900">
+                          <span className="text-[11px] font-bold px-2.5 py-0.5 rounded bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 border border-black/10">
                             {t.gradeRange}
                           </span>
-                          <span className="text-xs font-mono-code text-white/90 font-semibold">
+                          <span className={`text-xs font-mono-code font-semibold ${accent.sub}`}>
                             {t.attemptsCount} exam(s)
                           </span>
                         </div>
                         <h2 className="mt-2 font-bold text-base leading-snug">{t.titleEn}</h2>
-                        <p className="text-xs text-white/85 font-bangla">{t.titleBn}</p>
+                        <p className={`text-xs font-bangla ${accent.sub}`}>{t.titleBn}</p>
                       </div>
 
                       <div className="p-4">
@@ -305,13 +308,13 @@ export default function DashboardPage() {
 
             {/* Subject Accuracy + Recent Exams */}
             <div className="grid lg:grid-cols-2 gap-6">
-              <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border-2 border-blue-600 shadow-xs">
-                <div className="px-5 py-3 bg-blue-600 text-white flex items-center justify-between">
+              <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[#B2DFDB] dark:border-teal-800 border-t-4 border-t-[#00796B] shadow-xs">
+                <div className="px-5 py-3 bg-[#E0F2F1] dark:bg-teal-950/50 text-[#004D40] dark:text-teal-100 border-b border-[#B2DFDB] dark:border-teal-900 flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <TrendingUpIcon sx={{ fontSize: 18 }} />
                     <h2 className="font-bold text-sm">Subject Accuracy</h2>
                   </div>
-                  <span className="text-xs text-blue-100 font-medium">Weakest first</span>
+                  <span className="text-xs text-[#00695C] dark:text-teal-300 font-medium">Weakest first</span>
                 </div>
                 <div className="p-5">
 
@@ -331,7 +334,7 @@ export default function DashboardPage() {
                         className="block group"
                       >
                         <div className="flex items-center justify-between text-xs mb-1">
-                          <span className="font-semibold truncate pr-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                          <span className="font-semibold truncate pr-2 group-hover:text-[#00796B] dark:group-hover:text-teal-300 transition-colors">
                             {sub.subjectName}
                           </span>
                           <span className="font-mono-code shrink-0 font-bold">
@@ -342,10 +345,10 @@ export default function DashboardPage() {
                           <div
                             className={`h-full rounded-full ${
                               sub.level === "strong"
-                                ? "bg-emerald-600"
+                                ? "bg-[#2E7D32]"
                                 : sub.level === "moderate"
-                                ? "bg-orange-500"
-                                : "bg-rose-600"
+                                ? "bg-[#00838F]"
+                                : "bg-[#C62828]"
                             }`}
                             style={{ width: `${Math.max(4, sub.accuracy)}%` }}
                           />
@@ -357,12 +360,12 @@ export default function DashboardPage() {
                 </div>
               </div>
 
-              <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border-2 border-teal-600 shadow-xs">
-                <div className="px-5 py-3 bg-teal-600 text-white flex items-center justify-between">
+              <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[#C8E6C9] dark:border-emerald-800 border-t-4 border-t-[#2E7D32] shadow-xs">
+                <div className="px-5 py-3 bg-[#E8F5E9] dark:bg-emerald-950/50 text-[#1B5E20] dark:text-emerald-100 border-b border-[#C8E6C9] dark:border-emerald-900 flex items-center justify-between">
                   <h2 className="font-bold text-sm">Recent Attempts</h2>
                   <Link
                     href="/analytics"
-                    className="text-xs font-bold px-2.5 py-0.5 rounded bg-white text-teal-700 hover:bg-teal-50"
+                    className="text-xs font-bold px-2.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-[#A5D6A7] text-[#1B5E20] dark:text-emerald-200 hover:bg-[#F1F8E9]"
                   >
                     Full Analytics →
                   </Link>

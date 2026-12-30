@@ -154,26 +154,26 @@ function ExamsContent() {
 
   return (
     <div className="space-y-6">
-      {/* Solid Blue Hero Banner */}
-      <div className="rounded-xl bg-blue-700 text-white border-2 border-blue-800 p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      {/* Demo D Soft Green Hero Banner */}
+      <div className="rounded-xl bg-[#E8F5E9] dark:bg-emerald-950/40 text-[#1B5E20] dark:text-emerald-100 border border-[#C8E6C9] dark:border-emerald-800 border-t-4 border-t-[#2E7D32] p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <div className="text-[11px] font-bold uppercase tracking-wider text-blue-200">
+          <div className="text-[11px] font-bold uppercase tracking-wider text-[#2E7D32] dark:text-emerald-300">
             Full-Page Question Paper + Right-Side OMR Sheet
           </div>
           <h1 className="text-2xl font-bold tracking-tight mt-0.5">Model Tests</h1>
-          <p className="text-xs sm:text-sm text-blue-100 mt-0.5">
+          <p className="text-xs sm:text-sm text-[#2E7D32] dark:text-emerald-200 mt-0.5">
             Take preset exams or build a custom test from any subjects or your Mistake Bank.
           </p>
         </div>
 
-        <div className="inline-flex rounded-lg border-2 border-blue-500 bg-blue-800 p-1 self-start shrink-0">
+        <div className="inline-flex rounded-lg border border-[#A5D6A7] dark:border-emerald-800 bg-white dark:bg-slate-900 p-1 self-start shrink-0">
           <button
             type="button"
             onClick={() => setTab("presets")}
             className={`px-3.5 py-2 rounded-md text-xs font-bold transition-colors flex items-center gap-1.5 cursor-pointer ${
               tab === "presets"
-                ? "bg-amber-400 text-slate-950"
-                : "text-blue-100 hover:text-white"
+                ? "bg-[#2E7D32] text-white"
+                : "text-[#2E7D32] dark:text-emerald-200 hover:bg-[#E8F5E9] dark:hover:bg-emerald-950/40"
             }`}
           >
             <QuizIcon sx={{ fontSize: 16 }} />
@@ -184,8 +184,8 @@ function ExamsContent() {
             onClick={() => setTab("custom")}
             className={`px-3.5 py-2 rounded-md text-xs font-bold transition-colors flex items-center gap-1.5 cursor-pointer ${
               tab === "custom"
-                ? "bg-amber-400 text-slate-950"
-                : "text-blue-100 hover:text-white"
+                ? "bg-[#2E7D32] text-white"
+                : "text-[#2E7D32] dark:text-emerald-200 hover:bg-[#E8F5E9] dark:hover:bg-emerald-950/40"
             }`}
           >
             <TuneIcon sx={{ fontSize: 16 }} />
@@ -209,7 +209,7 @@ function ExamsContent() {
               onClick={() => setTrackFilter("all")}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
                 trackFilter === "all"
-                  ? "bg-blue-600 text-white border-blue-600"
+                  ? "bg-[#00796B] text-white border-[#00796B]"
                   : "border-[var(--border-subtle)] bg-[var(--bg-card)] hover:bg-[var(--bg-subtle)]"
               }`}
             >
@@ -222,7 +222,7 @@ function ExamsContent() {
                 onClick={() => setTrackFilter(tr.slug)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
                   trackFilter === tr.slug
-                    ? "bg-blue-600 text-white border-blue-600"
+                    ? "bg-[#00796B] text-white border-[#00796B]"
                     : "border-[var(--border-subtle)] bg-[var(--bg-card)] hover:bg-[var(--bg-subtle)]"
                 }`}
               >
@@ -246,26 +246,29 @@ function ExamsContent() {
                 const accent =
                   t.trackSlug === "technical-ict-8-10"
                     ? {
-                        border: "border-2 border-blue-600",
-                        header: "bg-blue-600 text-white",
-                        pillText: "text-blue-700",
-                        btnMain: "bg-blue-600 hover:bg-blue-700 text-white",
-                        btnAlt: "border-blue-600 text-blue-700 dark:text-blue-300 hover:bg-blue-50 dark:hover:bg-blue-950/50",
+                        border: "border border-[#B2DFDB] border-t-4 border-t-[#00796B] dark:border-teal-800",
+                        header: "bg-[#E0F2F1] dark:bg-teal-950/50 text-[#004D40] dark:text-teal-100 border-b border-[#B2DFDB] dark:border-teal-900",
+                        sub: "text-[#00695C] dark:text-teal-300",
+                        pill: "bg-white dark:bg-slate-900 border border-[#B2DFDB] text-[#004D40] dark:text-teal-200",
+                        btnMain: "bg-[#00796B] hover:bg-[#00695C] text-white",
+                        btnAlt: "border-[#80CBC4] text-[#00695C] dark:text-teal-300 hover:bg-[#E0F2F1] dark:hover:bg-teal-950/50",
                       }
                     : t.trackSlug === "computer-ops-11-16"
                     ? {
-                        border: "border-2 border-teal-600",
-                        header: "bg-teal-600 text-white",
-                        pillText: "text-teal-700",
-                        btnMain: "bg-teal-600 hover:bg-teal-700 text-white",
-                        btnAlt: "border-teal-600 text-teal-700 dark:text-teal-300 hover:bg-teal-50 dark:hover:bg-teal-950/50",
+                        border: "border border-[#C8E6C9] border-t-4 border-t-[#2E7D32] dark:border-emerald-800",
+                        header: "bg-[#E8F5E9] dark:bg-emerald-950/50 text-[#1B5E20] dark:text-emerald-100 border-b border-[#C8E6C9] dark:border-emerald-900",
+                        sub: "text-[#2E7D32] dark:text-emerald-300",
+                        pill: "bg-white dark:bg-slate-900 border border-[#C8E6C9] text-[#1B5E20] dark:text-emerald-200",
+                        btnMain: "bg-[#2E7D32] hover:bg-[#1B5E20] text-white",
+                        btnAlt: "border-[#A5D6A7] text-[#1B5E20] dark:text-emerald-300 hover:bg-[#E8F5E9] dark:hover:bg-emerald-950/50",
                       }
                     : {
-                        border: "border-2 border-indigo-600",
-                        header: "bg-indigo-600 text-white",
-                        pillText: "text-indigo-700",
-                        btnMain: "bg-indigo-600 hover:bg-indigo-700 text-white",
-                        btnAlt: "border-indigo-600 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-50 dark:hover:bg-indigo-950/50",
+                        border: "border border-[#CFD8DC] border-t-4 border-t-[#455A64] dark:border-slate-700",
+                        header: "bg-[#ECEFF1] dark:bg-slate-800/70 text-[#263238] dark:text-slate-100 border-b border-[#CFD8DC] dark:border-slate-700",
+                        sub: "text-[#455A64] dark:text-slate-300",
+                        pill: "bg-white dark:bg-slate-900 border border-[#CFD8DC] text-[#263238] dark:text-slate-200",
+                        btnMain: "bg-[#455A64] hover:bg-[#37474F] text-white",
+                        btnAlt: "border-[#B0BEC5] text-[#37474F] dark:text-slate-200 hover:bg-[#ECEFF1] dark:hover:bg-slate-800/60",
                       };
                 return (
                   <div
@@ -275,10 +278,10 @@ function ExamsContent() {
                     <div>
                       <div className={`px-5 py-3.5 ${accent.header}`}>
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded bg-white ${accent.pillText}`}>
+                          <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded ${accent.pill}`}>
                             {track?.gradeRange ?? t.trackSlug}
                           </span>
-                          <div className="flex items-center gap-2 text-xs font-mono-code font-semibold text-white/95">
+                          <div className={`flex items-center gap-2 text-xs font-mono-code font-semibold ${accent.sub}`}>
                             <span>{t.questionCount} Qs</span>
                             <span>•</span>
                             <span className="inline-flex items-center gap-1">
@@ -291,7 +294,7 @@ function ExamsContent() {
 
                         <h2 className="text-base font-bold leading-snug mt-2.5">{t.title}</h2>
                         {t.titleBn && (
-                          <p className="text-xs text-white/85 font-bangla mt-0.5">
+                          <p className={`text-xs font-bangla mt-0.5 ${accent.sub}`}>
                             {t.titleBn}
                           </p>
                         )}
@@ -337,7 +340,7 @@ function ExamsContent() {
                         type="button"
                         onClick={() => startPreset(t.id, "practice")}
                         disabled={startingId !== null}
-                        className={`px-4 py-2 rounded-lg border-2 bg-[var(--bg-card)] text-xs font-bold disabled:opacity-60 transition-colors cursor-pointer ${accent.btnAlt}`}
+                        className={`px-4 py-2 rounded-lg border bg-[var(--bg-card)] text-xs font-bold disabled:opacity-60 transition-colors cursor-pointer ${accent.btnAlt}`}
                       >
                         {startingId === `${t.id}:practice` ? "Starting..." : `Practice (${t.durationMinutes}m)`}
                       </button>
@@ -351,13 +354,13 @@ function ExamsContent() {
       ) : (
         <form
           onSubmit={startCustom}
-          className="rounded-xl overflow-hidden bg-[var(--bg-card)] border-2 border-indigo-600 shadow-xs"
+          className="rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[#B2DFDB] dark:border-teal-800 border-t-4 border-t-[#00796B] shadow-xs"
         >
-          <div className="px-6 py-4 bg-indigo-600 text-white flex items-center gap-2.5">
+          <div className="px-6 py-4 bg-[#E0F2F1] dark:bg-teal-950/50 text-[#004D40] dark:text-teal-100 border-b border-[#B2DFDB] dark:border-teal-900 flex items-center gap-2.5">
             <AutoAwesomeIcon fontSize="small" />
             <div>
               <h2 className="font-bold text-base">Custom Dynamic Test Generator</h2>
-              <p className="text-xs text-indigo-100">
+              <p className="text-xs text-[#00695C] dark:text-teal-300">
                 Combine subjects, exam patterns, or your Mistake Bank into a timed OMR test.
               </p>
             </div>
@@ -504,7 +507,7 @@ function ExamsContent() {
                 <button
                   type="button"
                   onClick={() => setSelectedSubjects([])}
-                  className="text-xs text-blue-600 hover:underline cursor-pointer"
+                  className="text-xs text-[#00796B] hover:underline cursor-pointer"
                 >
                   Clear ({selectedSubjects.length})
                 </button>
@@ -520,7 +523,7 @@ function ExamsContent() {
                     onClick={() => toggleSubject(s.slug)}
                     className={`px-3 py-1.5 rounded-lg text-xs border transition-colors cursor-pointer ${
                       active
-                        ? "bg-blue-600 text-white border-blue-600 font-semibold"
+                        ? "bg-[#00796B] text-white border-[#00796B] font-semibold"
                         : "border-[var(--border-subtle)] bg-[var(--bg-page)] hover:bg-[var(--bg-subtle)]"
                     }`}
                   >
@@ -535,7 +538,7 @@ function ExamsContent() {
           <button
             type="submit"
             disabled={startingId !== null}
-            className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 disabled:opacity-60 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg bg-[#00796B] text-white text-sm font-semibold hover:bg-[#00695C] disabled:opacity-60 transition-colors cursor-pointer"
           >
             {startingId === "custom" ? (
               <SyncIcon fontSize="small" className="animate-spin" />

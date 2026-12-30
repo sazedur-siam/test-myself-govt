@@ -100,14 +100,14 @@ export default function MistakesPage() {
   return (
     <AppShell>
       <div className="space-y-6">
-        {/* Solid Orange Hero Banner */}
-        <div className="rounded-xl bg-orange-600 text-white border-2 border-orange-700 p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        {/* Demo D Soft Blue Grey Hero Banner */}
+        <div className="rounded-xl bg-[#ECEFF1] dark:bg-slate-800/70 text-[#263238] dark:text-slate-100 border border-[#CFD8DC] dark:border-slate-700 border-t-4 border-t-[#455A64] p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <div className="text-[11px] font-bold uppercase tracking-wider text-orange-100">
+            <div className="text-[11px] font-bold uppercase tracking-wider text-[#455A64] dark:text-slate-300">
               Spaced Mastery &amp; Bookmarks
             </div>
             <h1 className="text-2xl font-bold tracking-tight mt-0.5">Mistake Bank &amp; Bookmarks</h1>
-            <p className="text-xs sm:text-sm text-orange-100 mt-0.5">
+            <p className="text-xs sm:text-sm text-[#455A64] dark:text-slate-300 mt-0.5">
               Wrong answers save automatically and clear after 2 consecutive correct re-tests.
             </p>
           </div>
@@ -116,7 +116,7 @@ export default function MistakesPage() {
               type="button"
               onClick={startRetest}
               disabled={starting}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-white text-orange-700 text-xs font-bold hover:bg-orange-50 disabled:opacity-60 cursor-pointer self-start shrink-0"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#00796B] text-white text-xs font-bold hover:bg-[#00695C] disabled:opacity-60 cursor-pointer self-start shrink-0"
             >
               {starting ? (
                 <SyncIcon sx={{ fontSize: 16 }} className="animate-spin" />
@@ -134,7 +134,7 @@ export default function MistakesPage() {
             onClick={() => setTab("mistakes")}
             className={`px-4 py-2 rounded-md text-xs font-semibold flex items-center gap-1.5 cursor-pointer ${
               tab === "mistakes"
-                ? "bg-blue-600 text-white"
+                ? "bg-[#00796B] text-white"
                 : "text-[var(--text-muted)]"
             }`}
           >
@@ -145,7 +145,7 @@ export default function MistakesPage() {
             onClick={() => setTab("bookmarked")}
             className={`px-4 py-2 rounded-md text-xs font-semibold flex items-center gap-1.5 cursor-pointer ${
               tab === "bookmarked"
-                ? "bg-blue-600 text-white"
+                ? "bg-[#00796B] text-white"
                 : "text-[var(--text-muted)]"
             }`}
           >
@@ -168,7 +168,7 @@ export default function MistakesPage() {
             {items.map((item) => (
               <div
                 key={item.progressId}
-                className="rounded-xl bg-[var(--bg-card)] border-2 border-amber-200 dark:border-amber-900 border-l-4 border-l-amber-600 p-5 shadow-xs space-y-3"
+                className="rounded-xl bg-[var(--bg-card)] border border-[#CFD8DC] dark:border-slate-700 border-l-4 border-l-[#455A64] p-5 shadow-xs space-y-3"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2 text-xs">

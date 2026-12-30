@@ -287,17 +287,17 @@ export default function SuperAdminPage() {
   return (
     <AppShell>
       <div className="space-y-6">
-        {/* Solid Indigo Super Admin Hero Banner */}
-        <div className="rounded-xl bg-indigo-700 text-white border-2 border-indigo-800 p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        {/* Demo D Soft Blue Grey Super Admin Hero Banner */}
+        <div className="rounded-xl bg-[#ECEFF1] dark:bg-slate-800/70 text-[#263238] dark:text-slate-100 border border-[#CFD8DC] dark:border-slate-700 border-t-4 border-t-[#455A64] p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <div className="text-[11px] font-bold uppercase tracking-wider text-indigo-200">
+            <div className="text-[11px] font-bold uppercase tracking-wider text-[#455A64] dark:text-slate-300">
               Platform Governance &amp; QA Control
             </div>
             <h1 className="text-2xl font-bold tracking-tight flex items-center gap-2 mt-0.5">
               <SupervisorAccountIcon />
               Super Admin Console
             </h1>
-            <p className="text-xs sm:text-sm text-indigo-100 mt-0.5">
+            <p className="text-xs sm:text-sm text-[#455A64] dark:text-slate-300 mt-0.5">
               Manage users &amp; admin roles, fix wrong questions/reports, and configure model tests.
             </p>
           </div>
@@ -310,7 +310,7 @@ export default function SuperAdminPage() {
             onClick={() => setTab("users")}
             className={`px-4 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5 cursor-pointer ${
               tab === "users"
-                ? "bg-indigo-600 text-white"
+                ? "bg-[#455A64] text-white"
                 : "text-[var(--text-muted)] hover:bg-[var(--bg-subtle)]"
             }`}
           >
@@ -321,7 +321,7 @@ export default function SuperAdminPage() {
             onClick={() => setTab("reports")}
             className={`px-4 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5 cursor-pointer ${
               tab === "reports"
-                ? "bg-amber-600 text-white"
+                ? "bg-[#00838F] text-white"
                 : "text-[var(--text-muted)] hover:bg-[var(--bg-subtle)]"
             }`}
           >
@@ -332,7 +332,7 @@ export default function SuperAdminPage() {
             onClick={() => setTab("tests")}
             className={`px-4 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5 cursor-pointer ${
               tab === "tests"
-                ? "bg-blue-600 text-white"
+                ? "bg-[#00796B] text-white"
                 : "text-[var(--text-muted)] hover:bg-[var(--bg-subtle)]"
             }`}
           >
@@ -360,10 +360,10 @@ export default function SuperAdminPage() {
             {/* Create User/Admin Card */}
             <form
               onSubmit={handleCreateUser}
-              className="m-card rounded-xl border-t-4 border-t-indigo-600 p-5 space-y-4"
+              className="m-card rounded-xl border-t-4 border-t-[#455A64] p-5 space-y-4"
             >
               <div className="font-bold text-sm flex items-center gap-1.5">
-                <PersonAddIcon sx={{ fontSize: 18 }} className="text-indigo-600" />
+                <PersonAddIcon sx={{ fontSize: 18 }} className="text-[#455A64]" />
                 Add User or Admin Account
               </div>
               <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
@@ -403,7 +403,7 @@ export default function SuperAdminPage() {
                 </select>
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-lg bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700 cursor-pointer"
+                  className="px-4 py-2 rounded-lg bg-[#00796B] text-white text-xs font-semibold hover:bg-[#00695C] cursor-pointer"
                 >
                   Create Account
                 </button>
@@ -507,7 +507,7 @@ export default function SuperAdminPage() {
                                 setResetTarget(u);
                                 setResetPwd("");
                               }}
-                              className="p-1.5 rounded border border-[var(--border-subtle)] text-blue-600 hover:bg-blue-50 cursor-pointer"
+                              className="p-1.5 rounded border border-[var(--border-subtle)] text-[#00796B] hover:bg-[#E0F2F1] cursor-pointer"
                               title="Reset Password"
                             >
                               <KeyIcon sx={{ fontSize: 16 }} />
@@ -552,7 +552,7 @@ export default function SuperAdminPage() {
                   onClick={() => setReportFilter(s)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-semibold border capitalize cursor-pointer ${
                     reportFilter === s
-                      ? "bg-amber-600 text-white border-amber-600"
+                      ? "bg-[#00838F] text-white border-[#00838F]"
                       : "border-[var(--border-subtle)] bg-[var(--bg-card)]"
                   }`}
                 >
@@ -619,7 +619,7 @@ export default function SuperAdminPage() {
                       <button
                         type="button"
                         onClick={() => openFixEditor(r)}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#00796B] text-white text-xs font-semibold hover:bg-[#00695C] cursor-pointer"
                       >
                         <EditIcon sx={{ fontSize: 15 }} /> Fix Question &amp; Resolve
                       </button>
@@ -641,7 +641,7 @@ export default function SuperAdminPage() {
             {tests.map((t) => (
               <div
                 key={t.id}
-                className="m-card rounded-xl border-l-4 border-l-blue-600 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                className="m-card rounded-xl border-l-4 border-l-[#00796B] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
               >
                 <div>
                   <div className="font-bold text-base">{t.title}</div>
@@ -675,7 +675,7 @@ export default function SuperAdminPage() {
       {/* Password Reset Modal */}
       {resetTarget && (
         <div className="fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-4">
-          <div className="m-card w-full max-w-sm rounded-xl border-t-4 border-t-blue-600 p-6 space-y-4">
+          <div className="m-card w-full max-w-sm rounded-xl border-t-4 border-t-[#00796B] p-6 space-y-4">
             <h2 className="font-bold text-base">
               Reset Password — {resetTarget.name}
             </h2>
@@ -706,7 +706,7 @@ export default function SuperAdminPage() {
                   );
                   setResetTarget(null);
                 }}
-                className="px-4 py-2 rounded-lg bg-blue-600 text-white text-xs font-semibold disabled:opacity-50 cursor-pointer"
+                className="px-4 py-2 rounded-lg bg-[#00796B] text-white text-xs font-semibold hover:bg-[#00695C] disabled:opacity-50 cursor-pointer"
               >
                 Save Password
               </button>
@@ -791,7 +791,7 @@ export default function SuperAdminPage() {
         <div className="fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-4">
           <form
             onSubmit={saveModelTest}
-            className="m-card w-full max-w-md rounded-xl border-t-4 border-t-blue-600 p-6 space-y-4"
+            className="m-card w-full max-w-md rounded-xl border-t-4 border-t-[#00796B] p-6 space-y-4"
           >
             <h2 className="font-bold text-base">Edit Model Test</h2>
             <div>
@@ -863,7 +863,7 @@ export default function SuperAdminPage() {
               </button>
               <button
                 type="submit"
-                className="inline-flex items-center gap-1.5 px-5 py-2 rounded-lg bg-blue-600 text-white text-xs font-semibold cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-5 py-2 rounded-lg bg-[#00796B] text-white text-xs font-semibold hover:bg-[#00695C] cursor-pointer"
               >
                 <SaveIcon sx={{ fontSize: 16 }} /> Save Changes
               </button>

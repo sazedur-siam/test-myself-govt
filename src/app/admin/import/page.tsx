@@ -108,21 +108,21 @@ export default function BulkImportPage() {
   return (
     <AppShell>
       <div className="space-y-6">
-        <div className="rounded-xl bg-blue-700 text-white border-2 border-blue-800 p-5 sm:p-6 shadow-xs space-y-2">
+        <div className="rounded-xl bg-[#ECEFF1] dark:bg-slate-800/70 text-[#263238] dark:text-slate-100 border border-[#CFD8DC] dark:border-slate-700 border-t-4 border-t-[#455A64] p-5 sm:p-6 shadow-xs space-y-2">
           <Link
             href="/admin"
-            className="inline-flex items-center gap-1 text-xs font-bold text-blue-200 hover:text-white"
+            className="inline-flex items-center gap-1 text-xs font-bold text-[#455A64] dark:text-slate-300 hover:underline"
           >
             <ArrowBackIcon sx={{ fontSize: 15 }} /> Back to Question Studio
           </Link>
           <h1 className="text-2xl font-bold tracking-tight">Bulk JSON Question Importer</h1>
-          <p className="text-xs sm:text-sm text-blue-100">
+          <p className="text-xs sm:text-sm text-[#455A64] dark:text-slate-300">
             Import batches of up to 500 structured MCQs with automatic duplicate skipping.
           </p>
         </div>
 
-        <div className="rounded-xl overflow-hidden border-2 border-blue-600 bg-[var(--bg-card)] shadow-xs">
-          <div className="px-6 py-3 bg-blue-600 text-white text-xs font-bold">
+        <div className="rounded-xl overflow-hidden border border-[#B2DFDB] dark:border-teal-800 border-t-4 border-t-[#00796B] bg-[var(--bg-card)] shadow-xs">
+          <div className="px-6 py-3 bg-[#E0F2F1] dark:bg-teal-950/50 text-[#004D40] dark:text-teal-100 border-b border-[#B2DFDB] dark:border-teal-900 text-xs font-bold">
             JSON Batch Payload (max 500 questions)
           </div>
           <div className="p-6 space-y-4">
@@ -151,7 +151,7 @@ export default function BulkImportPage() {
               type="button"
               onClick={handleImport}
               disabled={loading || !rawJson.trim()}
-              className="inline-flex items-center gap-1.5 px-5 py-2 rounded-lg bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 disabled:opacity-50 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-5 py-2 rounded-lg bg-[#00796B] text-white text-xs font-semibold hover:bg-[#00695C] disabled:opacity-50 cursor-pointer"
             >
               {loading ? (
                 <SyncIcon sx={{ fontSize: 16 }} className="animate-spin" />
@@ -183,7 +183,7 @@ export default function BulkImportPage() {
             value={rawJson}
             onChange={(e) => setRawJson(e.target.value)}
             placeholder='Paste JSON array [...] or { "questions": [...] } here...'
-            className="w-full p-4 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-xs font-mono-code focus:outline-none focus:ring-2 focus:ring-blue-600"
+            className="w-full p-4 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-xs font-mono-code focus:outline-none focus:ring-2 focus:ring-[#00796B]"
           />
           </div>
         </div>

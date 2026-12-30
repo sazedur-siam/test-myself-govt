@@ -147,28 +147,36 @@ export default function ExamReviewPage() {
             </Link>
             <Link
               href="/mistakes"
-              className="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline"
+              className="text-xs font-semibold text-[#00796B] dark:text-teal-300 hover:underline"
             >
               View Mistake Bank →
             </Link>
           </div>
 
           <div
-            className={`rounded-xl overflow-hidden bg-[var(--bg-card)] border-2 ${
-              summary.passed ? "border-emerald-600" : "border-rose-600"
+            className={`rounded-xl overflow-hidden bg-[var(--bg-card)] border border-t-4 ${
+              summary.passed
+                ? "border-[#C8E6C9] border-t-[#2E7D32] dark:border-emerald-800"
+                : "border-rose-200 border-t-[#C62828] dark:border-rose-900"
             } shadow-xs`}
           >
             <div
-              className={`px-6 py-4 text-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 ${
-                summary.passed ? "bg-emerald-600" : "bg-rose-600"
+              className={`px-6 py-4 border-b flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 ${
+                summary.passed
+                  ? "bg-[#E8F5E9] dark:bg-emerald-950/50 text-[#1B5E20] dark:text-emerald-100 border-[#C8E6C9] dark:border-emerald-900"
+                  : "bg-[#FFEBEE] dark:bg-rose-950/50 text-[#B71C1C] dark:text-rose-100 border-rose-200 dark:border-rose-900"
               }`}
             >
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="px-2.5 py-0.5 rounded text-xs font-extrabold bg-white text-slate-900">
+                  <span
+                    className={`px-2.5 py-0.5 rounded text-xs font-extrabold text-white ${
+                      summary.passed ? "bg-[#2E7D32]" : "bg-[#C62828]"
+                    }`}
+                  >
                     {summary.passed ? "PASSED" : "NEEDS MORE PRACTICE"}
                   </span>
-                  <span className="text-xs text-white/90 font-semibold">
+                  <span className="text-xs font-semibold opacity-85">
                     Neg: -{summary.negativeMarkPerWrong} per wrong
                   </span>
                 </div>
@@ -179,7 +187,7 @@ export default function ExamReviewPage() {
                 <div className="text-3xl font-bold font-mono-code">
                   {summary.netScore} / {summary.maxScore}
                 </div>
-                <div className="text-xs text-white/90">
+                <div className="text-xs opacity-90">
                   Score: <strong>{summary.percentage}%</strong> • Accuracy:{" "}
                   <strong>{summary.accuracyPercent}%</strong>
                 </div>
@@ -188,25 +196,25 @@ export default function ExamReviewPage() {
 
             <div className="p-6">
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <div className="rounded-lg border-2 border-emerald-600 bg-emerald-50/70 dark:bg-emerald-950/30 p-3">
-                  <div className="text-xs font-semibold text-emerald-800 dark:text-emerald-300">Correct</div>
-                  <div className="text-lg font-bold font-mono-code text-emerald-700 dark:text-emerald-400">
+                <div className="rounded-lg border border-[#C8E6C9] dark:border-emerald-800 bg-[#E8F5E9]/70 dark:bg-emerald-950/30 p-3">
+                  <div className="text-xs font-semibold text-[#1B5E20] dark:text-emerald-300">Correct</div>
+                  <div className="text-lg font-bold font-mono-code text-[#2E7D32] dark:text-emerald-400">
                     +{summary.correct}
                   </div>
                 </div>
-                <div className="rounded-lg border-2 border-rose-600 bg-rose-50/70 dark:bg-rose-950/30 p-3">
-                  <div className="text-xs font-semibold text-rose-800 dark:text-rose-300">Wrong</div>
-                  <div className="text-lg font-bold font-mono-code text-rose-700 dark:text-rose-400">
+                <div className="rounded-lg border border-rose-200 dark:border-rose-900 bg-[#FFEBEE]/70 dark:bg-rose-950/30 p-3">
+                  <div className="text-xs font-semibold text-[#B71C1C] dark:text-rose-300">Wrong</div>
+                  <div className="text-lg font-bold font-mono-code text-[#C62828] dark:text-rose-400">
                     {summary.wrong} (-{summary.negativePenalty})
                   </div>
                 </div>
-                <div className="rounded-lg border-2 border-slate-400 dark:border-slate-600 bg-[var(--bg-page)] p-3">
+                <div className="rounded-lg border border-[#CFD8DC] dark:border-slate-700 bg-[#ECEFF1]/60 dark:bg-slate-800/40 p-3">
                   <div className="text-xs font-semibold text-[var(--text-muted)]">Skipped</div>
                   <div className="text-lg font-bold font-mono-code">{summary.skipped}</div>
                 </div>
-                <div className="rounded-lg border-2 border-blue-600 bg-blue-50/70 dark:bg-blue-950/30 p-3">
-                  <div className="text-xs font-semibold text-blue-800 dark:text-blue-300">Attempted</div>
-                  <div className="text-lg font-bold font-mono-code text-blue-700 dark:text-blue-400">
+                <div className="rounded-lg border border-[#B2DFDB] dark:border-teal-800 bg-[#E0F2F1]/70 dark:bg-teal-950/30 p-3">
+                  <div className="text-xs font-semibold text-[#004D40] dark:text-teal-300">Attempted</div>
+                  <div className="text-lg font-bold font-mono-code text-[#00695C] dark:text-teal-300">
                     {summary.attempted}/{summary.totalQuestions}
                   </div>
                 </div>
@@ -271,7 +279,7 @@ export default function ExamReviewPage() {
                 onClick={() => setFilter(key)}
                 className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
                   filter === key
-                    ? "bg-blue-600 text-white border-blue-600"
+                    ? "bg-[#00796B] text-white border-[#00796B]"
                     : "border-[var(--border-subtle)] bg-[var(--bg-card)] hover:bg-[var(--bg-subtle)]"
                 }`}
               >
@@ -289,12 +297,12 @@ export default function ExamReviewPage() {
               return (
                 <div
                   key={q.id}
-                  className={`rounded-xl bg-[var(--bg-card)] border-2 border-l-4 shadow-xs ${
+                  className={`rounded-xl bg-[var(--bg-card)] border border-l-4 shadow-xs ${
                     isSkipped
-                      ? "border-slate-300 dark:border-slate-700 border-l-slate-500"
+                      ? "border-[#CFD8DC] dark:border-slate-700 border-l-[#78909C]"
                       : isCorrect
-                      ? "border-green-200 dark:border-green-900 border-l-green-600"
-                      : "border-rose-200 dark:border-rose-900 border-l-rose-600"
+                      ? "border-[#C8E6C9] dark:border-emerald-900 border-l-[#2E7D32]"
+                      : "border-rose-200 dark:border-rose-900 border-l-[#C62828]"
                   } p-5 space-y-4`}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
@@ -341,7 +349,7 @@ export default function ExamReviewPage() {
                         onClick={() => toggleBookmark(q.id, q.bookmarked)}
                         className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-xs cursor-pointer ${
                           q.bookmarked
-                            ? "bg-blue-50 dark:bg-blue-950/50 border-blue-500 text-blue-600 dark:text-blue-400"
+                            ? "bg-[#E0F2F1] dark:bg-teal-950/50 border-[#00796B] text-[#00695C] dark:text-teal-300"
                             : "border-[var(--border-subtle)]"
                         }`}
                       >
@@ -445,7 +453,7 @@ export default function ExamReviewPage() {
 
                   {q.explanation?.markdown && (
                     <div className="rounded-lg bg-[var(--bg-subtle)] p-4 text-sm">
-                      <div className="text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400 mb-1.5">
+                      <div className="text-xs font-bold uppercase tracking-wider text-[#00695C] dark:text-teal-300 mb-1.5">
                         Explanation / ব্যাখ্যা
                       </div>
                       <MarkdownRenderer content={q.explanation.markdown} />

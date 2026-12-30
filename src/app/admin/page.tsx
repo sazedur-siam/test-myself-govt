@@ -235,20 +235,20 @@ export default function AdminStudioPage() {
   return (
     <AppShell>
       <div className="space-y-6">
-        {/* Solid Blue Hero Banner */}
-        <div className="rounded-xl bg-blue-700 text-white border-2 border-blue-800 p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        {/* Demo D Soft Blue Grey Hero Banner */}
+        <div className="rounded-xl bg-[#ECEFF1] dark:bg-slate-800/70 text-[#263238] dark:text-slate-100 border border-[#CFD8DC] dark:border-slate-700 border-t-4 border-t-[#455A64] p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <div className="text-[11px] font-bold uppercase tracking-wider text-blue-200">
+            <div className="text-[11px] font-bold uppercase tracking-wider text-[#455A64] dark:text-slate-300">
               Admin Authoring &amp; Verification
             </div>
             <h1 className="text-2xl font-bold tracking-tight mt-0.5">Question Studio</h1>
-            <p className="text-xs sm:text-sm text-blue-100 mt-0.5">
+            <p className="text-xs sm:text-sm text-[#455A64] dark:text-slate-300 mt-0.5">
               Add Bangla/English/KaTeX questions or verify imported question sets.
             </p>
           </div>
           <Link
             href="/admin/import"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-amber-400 text-slate-950 text-xs font-bold hover:bg-amber-300 self-start shrink-0"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#00796B] text-white text-xs font-bold hover:bg-[#00695C] self-start shrink-0"
           >
             <UploadFileIcon sx={{ fontSize: 16 }} /> Bulk JSON Importer
           </Link>
@@ -256,9 +256,9 @@ export default function AdminStudioPage() {
 
         <form
           onSubmit={handleCreate}
-          className="rounded-xl overflow-hidden bg-[var(--bg-card)] border-2 border-blue-600 shadow-xs"
+          className="rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[#B2DFDB] dark:border-teal-800 border-t-4 border-t-[#00796B] shadow-xs"
         >
-          <div className="px-6 py-3 bg-blue-600 text-white font-bold text-sm flex items-center gap-1.5">
+          <div className="px-6 py-3 bg-[#E0F2F1] dark:bg-teal-950/50 text-[#004D40] dark:text-teal-100 border-b border-[#B2DFDB] dark:border-teal-900 font-bold text-sm flex items-center gap-1.5">
             <AddIcon sx={{ fontSize: 18 }} /> Add New Question
           </div>
           <div className="p-6 space-y-4">
@@ -434,7 +434,7 @@ export default function AdminStudioPage() {
                   onClick={() => toggleTrack(t.slug)}
                   className={`px-2.5 py-1 rounded-lg text-xs border cursor-pointer ${
                     tracks.includes(t.slug)
-                      ? "bg-blue-600 text-white border-blue-600 font-semibold"
+                      ? "bg-[#00796B] text-white border-[#00796B] font-semibold"
                       : "border-[var(--border-subtle)]"
                   }`}
                 >
@@ -445,7 +445,7 @@ export default function AdminStudioPage() {
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex items-center gap-1.5 px-5 py-2 rounded-lg bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 disabled:opacity-60 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-5 py-2 rounded-lg bg-[#00796B] text-white text-xs font-semibold hover:bg-[#00695C] disabled:opacity-60 cursor-pointer"
             >
               {saving && <SyncIcon sx={{ fontSize: 15 }} className="animate-spin" />}
               Save Question
@@ -454,17 +454,17 @@ export default function AdminStudioPage() {
           </div>
         </form>
 
-        <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border-2 border-teal-600 shadow-xs">
-          <div className="px-5 py-3 bg-teal-600 text-white flex items-center justify-between">
+        <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[#CFD8DC] dark:border-slate-700 border-t-4 border-t-[#455A64] shadow-xs">
+          <div className="px-5 py-3 bg-[#ECEFF1] dark:bg-slate-800/70 text-[#263238] dark:text-slate-100 border-b border-[#CFD8DC] dark:border-slate-700 flex items-center justify-between">
             <h2 className="font-bold text-sm">Question Management Queue</h2>
             <div className="flex gap-1.5">
               <button
                 type="button"
                 onClick={() => setReviewFilter("all")}
-                className={`px-3 py-1 rounded-lg text-xs font-bold cursor-pointer ${
+                className={`px-3 py-1 rounded-lg text-xs font-bold cursor-pointer border ${
                   reviewFilter === "all"
-                    ? "bg-white text-teal-800"
-                    : "bg-teal-700 text-teal-100 hover:bg-teal-800"
+                    ? "bg-[#455A64] text-white border-[#455A64]"
+                    : "bg-white dark:bg-slate-900 text-[#37474F] dark:text-slate-200 border-[#CFD8DC]"
                 }`}
               >
                 Latest
@@ -472,10 +472,10 @@ export default function AdminStudioPage() {
               <button
                 type="button"
                 onClick={() => setReviewFilter("needs_review")}
-                className={`px-3 py-1 rounded-lg text-xs font-bold cursor-pointer ${
+                className={`px-3 py-1 rounded-lg text-xs font-bold cursor-pointer border ${
                   reviewFilter === "needs_review"
-                    ? "bg-amber-400 text-slate-950"
-                    : "bg-teal-700 text-teal-100 hover:bg-teal-800"
+                    ? "bg-[#FEF3C7] text-[#92400E] border-[#F59E0B]"
+                    : "bg-white dark:bg-slate-900 text-[#37474F] dark:text-slate-200 border-[#CFD8DC]"
                 }`}
               >
                 Needs Review
@@ -516,7 +516,7 @@ export default function AdminStudioPage() {
                     <button
                       type="button"
                       onClick={() => openEdit(q)}
-                      className="p-1.5 rounded-lg border border-[var(--border-subtle)] text-blue-600 hover:bg-blue-50 cursor-pointer"
+                      className="p-1.5 rounded-lg border border-[var(--border-subtle)] text-[#00796B] hover:bg-[#E0F2F1] cursor-pointer"
                       title="Edit Question"
                     >
                       <EditIcon sx={{ fontSize: 18 }} />
@@ -553,7 +553,7 @@ export default function AdminStudioPage() {
         <div className="fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-4 overflow-y-auto">
           <form
             onSubmit={saveEdit}
-            className="m-card w-full max-w-2xl rounded-xl border-t-4 border-t-blue-600 p-6 space-y-4 my-8"
+            className="m-card w-full max-w-2xl rounded-xl border-t-4 border-t-[#00796B] p-6 space-y-4 my-8"
           >
             <h2 className="font-bold text-base">Edit &amp; Fix Question</h2>
             <textarea
@@ -625,7 +625,7 @@ export default function AdminStudioPage() {
               </button>
               <button
                 type="submit"
-                className="inline-flex items-center gap-1.5 px-5 py-2 rounded-lg bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-5 py-2 rounded-lg bg-[#00796B] text-white text-xs font-semibold hover:bg-[#00695C] cursor-pointer"
               >
                 <SaveIcon sx={{ fontSize: 16 }} /> Save Changes
               </button>

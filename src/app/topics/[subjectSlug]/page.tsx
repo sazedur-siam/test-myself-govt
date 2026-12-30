@@ -254,7 +254,7 @@ function TopicDetailContent() {
         <div className="font-bold text-base">Topic not found</div>
         <Link
           href="/topics"
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-600 text-white text-xs font-semibold"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#00796B] text-white text-xs font-semibold"
         >
           <ArrowBackIcon sx={{ fontSize: 16 }} /> Back to Topics
         </Link>
@@ -264,32 +264,32 @@ function TopicDetailContent() {
 
   return (
     <div className="space-y-6">
-      {/* Solid Indigo Topic Hero Header */}
-      <div className="rounded-xl bg-indigo-700 text-white border-2 border-indigo-800 p-5 sm:p-6 shadow-xs space-y-3">
+      {/* Demo D Soft Tinted Topic Hero Header */}
+      <div className="rounded-xl bg-[#E0F2F1] dark:bg-teal-950/40 text-[#004D40] dark:text-teal-100 border border-[#B2DFDB] dark:border-teal-800 border-t-4 border-t-[#00796B] p-5 sm:p-6 shadow-xs space-y-3">
         <Link
           href="/topics"
-          className="inline-flex items-center gap-1 text-xs font-bold text-indigo-200 hover:text-white"
+          className="inline-flex items-center gap-1 text-xs font-bold text-[#00695C] dark:text-teal-300 hover:underline"
         >
           <ArrowBackIcon sx={{ fontSize: 15 }} /> Back to All Topics
         </Link>
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
           <div>
             <h1 className="text-2xl font-bold tracking-tight">{subject.nameEn}</h1>
-            <p className="text-sm text-indigo-100 font-bangla mt-0.5">
+            <p className="text-sm text-[#00695C] dark:text-teal-200 font-bangla mt-0.5">
               {subject.nameBn}
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2 text-xs font-mono-code">
-            <span className="px-2.5 py-1 rounded-lg bg-white text-indigo-700 font-bold">
+            <span className="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-[#B2DFDB] dark:border-teal-800 text-[#004D40] dark:text-teal-200 font-bold">
               {subject.questionCount} Questions
             </span>
             {subject.prevYearCount > 0 && (
-              <span className="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 font-bold">
+              <span className="px-2.5 py-1 rounded-lg bg-[#FEF3C7] text-[#92400E] border border-[#FDE68A] font-bold">
                 {subject.prevYearCount} Previous Year
               </span>
             )}
             {subject.userStats && (
-              <span className="px-2.5 py-1 rounded-lg bg-teal-500 text-white font-bold">
+              <span className="px-2.5 py-1 rounded-lg bg-[#E8F5E9] dark:bg-emerald-950/60 text-[#1B5E20] dark:text-emerald-200 border border-[#C8E6C9] dark:border-emerald-800 font-bold">
                 Practiced: {subject.userStats.attemptedCount}/{subject.questionCount}
                 {subject.userStats.accuracyPercent !== null
                   ? ` (${subject.userStats.accuracyPercent}%)`
@@ -300,21 +300,21 @@ function TopicDetailContent() {
         </div>
       </div>
 
-      {/* Topic-Wise Exam Launcher Card — Solid Blue Header */}
-      <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border-2 border-blue-600 shadow-xs">
-        <div className="px-5 py-3 bg-blue-600 text-white flex flex-wrap items-center justify-between gap-2">
+      {/* Topic-Wise Exam Launcher Card — Demo D Green 50 Header */}
+      <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[#C8E6C9] dark:border-emerald-800 border-t-4 border-t-[#2E7D32] shadow-xs">
+        <div className="px-5 py-3 bg-[#E8F5E9] dark:bg-emerald-950/50 text-[#1B5E20] dark:text-emerald-100 border-b border-[#C8E6C9] dark:border-emerald-900 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <PlayArrowIcon fontSize="small" />
             <div>
               <h2 className="font-bold text-sm">
                 Take Timed OMR Exam on{" "}
-                <span className="underline decoration-amber-300 decoration-2">
+                <span className="underline decoration-[#2E7D32] decoration-2">
                   {activeSubTopicMeta ? activeSubTopicMeta.nameEn : subject.nameEn}
                 </span>
               </h2>
             </div>
           </div>
-          <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded bg-blue-800 text-blue-100">
+          <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-[#C8E6C9] dark:border-emerald-800 text-[#2E7D32] dark:text-emerald-200">
             <AccessTimeIcon sx={{ fontSize: 14 }} /> Full-Page Paper + Right OMR Sheet
           </span>
         </div>
@@ -328,7 +328,7 @@ function TopicDetailContent() {
               onClick={() => handleSelectSubTopic("all")}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer transition-colors ${
                 selectedTopic === "all"
-                  ? "bg-indigo-600 text-white border-indigo-600"
+                  ? "bg-[#00796B] text-white border-[#00796B]"
                   : "border-[var(--border-subtle)] bg-[var(--bg-page)] hover:bg-[var(--bg-subtle)]"
               }`}
             >
@@ -341,7 +341,7 @@ function TopicDetailContent() {
                 onClick={() => handleSelectSubTopic(tp.slug)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer transition-colors ${
                   selectedTopic === tp.slug
-                    ? "bg-indigo-600 text-white border-indigo-600"
+                    ? "bg-[#00796B] text-white border-[#00796B]"
                     : "border-[var(--border-subtle)] bg-[var(--bg-page)] hover:bg-[var(--bg-subtle)]"
                 }`}
               >
@@ -435,7 +435,7 @@ function TopicDetailContent() {
             type="button"
             disabled={startingMode !== null || subject.questionCount === 0}
             onClick={() => startTopicTest("exam")}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#2E7D32] text-white text-xs font-semibold hover:bg-[#1B5E20] disabled:opacity-50 cursor-pointer"
           >
             {startingMode === "exam" ? (
               <SyncIcon sx={{ fontSize: 16 }} className="animate-spin" />
@@ -448,7 +448,7 @@ function TopicDetailContent() {
             type="button"
             disabled={startingMode !== null || subject.questionCount === 0}
             onClick={() => startTopicTest("practice")}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border-2 border-teal-600 bg-teal-50/70 dark:bg-teal-950/40 text-teal-700 dark:text-teal-300 text-xs font-semibold hover:bg-teal-100 dark:hover:bg-teal-950/70 disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-[#80CBC4] bg-[#E0F2F1] dark:bg-teal-950/40 text-[#00695C] dark:text-teal-200 text-xs font-semibold hover:bg-[#B2DFDB]/60 dark:hover:bg-teal-950/70 disabled:opacity-50 cursor-pointer"
           >
             {startingMode === "practice" ? (
               <SyncIcon sx={{ fontSize: 16 }} className="animate-spin" />
@@ -461,10 +461,10 @@ function TopicDetailContent() {
         </div>
       </div>
 
-      {/* Topic Study Notes / Cheat Sheets — Solid Teal Header */}
+      {/* Topic Study Notes / Cheat Sheets — Demo D Cyan 50 Header */}
       {subject.studyNotes && subject.studyNotes.length > 0 && (
-        <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border-2 border-teal-600 shadow-xs">
-          <div className="px-5 py-3 bg-teal-600 text-white flex items-center justify-between gap-2">
+        <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[#B2EBF2] dark:border-cyan-800 border-t-4 border-t-[#00838F] shadow-xs">
+          <div className="px-5 py-3 bg-[#E0F7FA] dark:bg-cyan-950/50 text-[#006064] dark:text-cyan-100 border-b border-[#B2EBF2] dark:border-cyan-900 flex items-center justify-between gap-2">
             <h2 className="font-bold text-sm flex items-center gap-1.5">
               <AutoStoriesIcon sx={{ fontSize: 18 }} />
               Topic Quick Cheat Sheet ({subject.studyNotes.length})
@@ -472,7 +472,7 @@ function TopicDetailContent() {
             <button
               type="button"
               onClick={() => setShowNotes((v) => !v)}
-              className="text-xs font-bold px-2.5 py-0.5 rounded bg-white text-teal-700 hover:bg-teal-50 cursor-pointer"
+              className="text-xs font-bold px-2.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-[#80DEEA] text-[#006064] dark:text-cyan-200 hover:bg-[#E0F7FA] cursor-pointer"
             >
               {showNotes ? "Hide Notes" : "Show Notes"}
             </button>
@@ -496,7 +496,7 @@ function TopicDetailContent() {
       )}
 
       {/* Topic Question Reader Controls */}
-      <div className="rounded-xl bg-[var(--bg-card)] border-2 border-blue-200 dark:border-blue-900 p-4 shadow-xs flex flex-wrap items-center justify-between gap-3">
+      <div className="rounded-xl bg-[var(--bg-card)] border border-[#CFD8DC] dark:border-slate-700 p-4 shadow-xs flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2.5 flex-1 min-w-[240px]">
           <div className="relative flex-1 min-w-[200px]">
             <span className="text-[var(--text-muted)] absolute left-3 top-2">
@@ -550,8 +550,8 @@ function TopicDetailContent() {
           onClick={() => setRevealAll((v) => !v)}
           className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer transition-colors ${
             revealAll
-              ? "bg-green-600 text-white border-green-600"
-              : "border-blue-300 dark:border-blue-800 bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300"
+              ? "bg-[#2E7D32] text-white border-[#2E7D32]"
+              : "border-[#80CBC4] dark:border-teal-800 bg-[#E0F2F1] dark:bg-teal-950/40 text-[#00695C] dark:text-teal-200"
           }`}
         >
           {revealAll ? (
@@ -599,7 +599,7 @@ function TopicDetailContent() {
             return (
               <div
                 key={q.id}
-                className="rounded-xl bg-[var(--bg-card)] border-2 border-blue-200 dark:border-blue-900 border-l-4 border-l-blue-600 p-5 shadow-xs space-y-3.5"
+                className="rounded-xl bg-[var(--bg-card)] border border-[#B2DFDB] dark:border-teal-900 border-l-4 border-l-[#00796B] p-5 shadow-xs space-y-3.5"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-1.5 text-xs">
@@ -647,7 +647,7 @@ function TopicDetailContent() {
                       onClick={() => toggleBookmark(q.id)}
                       className={`p-1.5 rounded-lg border cursor-pointer ${
                         bookmarkedIds[q.id]
-                          ? "border-blue-600 bg-blue-50 dark:bg-blue-950/40 text-blue-600"
+                          ? "border-[#00796B] bg-[#E0F2F1] dark:bg-teal-950/40 text-[#00695C]"
                           : "border-[var(--border-subtle)]"
                       }`}
                       title="Bookmark"
@@ -712,7 +712,7 @@ function TopicDetailContent() {
 
                 {shown && q.explanation?.markdown && (
                   <div className="rounded-lg bg-[var(--bg-subtle)] p-4 text-sm">
-                    <div className="text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400 mb-1">
+                    <div className="text-xs font-bold uppercase tracking-wider text-[#00695C] dark:text-teal-300 mb-1">
                       Answer: {q.correctKey} • Note / ব্যাখ্যা
                     </div>
                     <MarkdownRenderer content={q.explanation.markdown} />

@@ -98,22 +98,22 @@ export function AppShell({ children, user: initialUser }: AppShellProps) {
 
   const roleBadge =
     user?.role === "super_admin"
-      ? { label: "Super Admin", cls: "bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300" }
+      ? { label: "Super Admin", cls: "bg-[#ECEFF1] text-[#37474F] border border-[#CFD8DC] dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700" }
       : user?.role === "admin"
-      ? { label: "Admin", cls: "bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300" }
-      : { label: "Student", cls: "bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200" };
+      ? { label: "Admin", cls: "bg-[#E0F2F1] text-[#00695C] border border-[#B2DFDB] dark:bg-teal-950 dark:text-teal-200 dark:border-teal-800" }
+      : { label: "Student", cls: "bg-[#E8F5E9] text-[#2E7D32] border border-[#C8E6C9] dark:bg-emerald-950 dark:text-emerald-200 dark:border-emerald-800" };
 
   return (
     <div className="min-h-screen flex flex-col lg:flex-row bg-[var(--bg-page)] text-[var(--text-main)]">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 border-r-2 border-slate-200 dark:border-slate-800 bg-[var(--bg-card)]">
-        <div className="px-5 py-4 bg-blue-700 text-white border-b-2 border-blue-800 flex items-center gap-3">
-          <div className="h-9 w-9 rounded-lg bg-white text-blue-700 flex items-center justify-center shrink-0">
+      <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 border-r border-[#CFD8DC] dark:border-slate-800 bg-[var(--bg-card)]">
+        <div className="px-5 py-4 bg-[#E0F2F1] dark:bg-teal-950/60 text-[#004D40] dark:text-teal-100 border-t-4 border-t-[#00796B] border-b border-[#B2DFDB] dark:border-teal-900 flex items-center gap-3">
+          <div className="h-9 w-9 rounded-lg bg-[#00796B] text-white flex items-center justify-center shrink-0">
             <SchoolIcon fontSize="small" />
           </div>
           <div>
             <div className="font-bold text-sm leading-tight">Test Myself Govt</div>
-            <div className="text-xs text-blue-100">IT &amp; Grade 9–11 Prep</div>
+            <div className="text-xs text-[#00695C] dark:text-teal-300">IT &amp; Grade 9–11 Prep</div>
           </div>
         </div>
 
@@ -127,10 +127,10 @@ export function AppShell({ children, user: initialUser }: AppShellProps) {
               <Link
                 key={href}
                 href={href}
-                className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold transition-colors border-2 ${
+                className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold transition-colors border ${
                   active
-                    ? "bg-blue-600 border-blue-700 text-white shadow-xs"
-                    : "border-transparent text-[var(--text-muted)] hover:bg-blue-50 dark:hover:bg-blue-950/40 hover:text-blue-700 dark:hover:text-blue-300"
+                    ? "bg-[#E0F2F1] border-[#80CBC4] text-[#00695C] dark:bg-teal-950/70 dark:border-teal-700 dark:text-teal-200"
+                    : "border-transparent text-[var(--text-muted)] hover:bg-[#F0F7F6] dark:hover:bg-teal-950/30 hover:text-[#00695C] dark:hover:text-teal-200"
                 }`}
               >
                 <Icon fontSize="small" />
@@ -146,17 +146,14 @@ export function AppShell({ children, user: initialUser }: AppShellProps) {
               </div>
               {adminItems.map(({ href, label, Icon }) => {
                 const active = pathname === href;
-                const isSuper = href === "/super-admin";
                 return (
                   <Link
                     key={href}
                     href={href}
-                    className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold transition-colors border-2 ${
+                    className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold transition-colors border ${
                       active
-                        ? isSuper
-                          ? "bg-indigo-600 border-indigo-700 text-white shadow-xs"
-                          : "bg-blue-600 border-blue-700 text-white shadow-xs"
-                        : "border-transparent text-[var(--text-muted)] hover:bg-indigo-50 dark:hover:bg-indigo-950/40 hover:text-indigo-700 dark:hover:text-indigo-300"
+                        ? "bg-[#ECEFF1] border-[#B0BEC5] text-[#263238] dark:bg-slate-800 dark:border-slate-600 dark:text-slate-100"
+                        : "border-transparent text-[var(--text-muted)] hover:bg-[#ECEFF1]/70 dark:hover:bg-slate-800/60 hover:text-[#263238] dark:hover:text-slate-100"
                     }`}
                   >
                     <Icon fontSize="small" />
@@ -211,9 +208,9 @@ export function AppShell({ children, user: initialUser }: AppShellProps) {
       </aside>
 
       {/* Mobile Top Bar */}
-      <header className="lg:hidden sticky top-0 z-30 border-b-2 border-blue-800 bg-blue-700 text-white px-4 py-3 flex items-center justify-between">
+      <header className="lg:hidden sticky top-0 z-30 border-t-4 border-t-[#00796B] border-b border-[#B2DFDB] dark:border-slate-800 bg-[#E0F2F1] dark:bg-slate-900 text-[#004D40] dark:text-teal-100 px-4 py-3 flex items-center justify-between">
         <Link href="/dashboard" className="flex items-center gap-2.5">
-          <div className="h-8 w-8 rounded-lg bg-white text-blue-700 flex items-center justify-center">
+          <div className="h-8 w-8 rounded-lg bg-[#00796B] text-white flex items-center justify-center">
             <SchoolIcon sx={{ fontSize: 18 }} />
           </div>
           <span className="font-bold text-sm">Test Myself Govt</span>
@@ -222,7 +219,7 @@ export function AppShell({ children, user: initialUser }: AppShellProps) {
           <button
             type="button"
             onClick={toggleTheme}
-            className="p-2 rounded-lg border border-blue-500 bg-blue-600 text-white"
+            className="p-2 rounded-lg border border-[#80CBC4] dark:border-slate-700 bg-white dark:bg-slate-800 text-[#00695C] dark:text-teal-200"
             aria-label="Toggle theme"
           >
             {theme === "dark" ? (
@@ -234,7 +231,7 @@ export function AppShell({ children, user: initialUser }: AppShellProps) {
           <button
             type="button"
             onClick={() => setMobileMenuOpen((v) => !v)}
-            className="p-2 rounded-lg border border-blue-500 bg-blue-600 text-white"
+            className="p-2 rounded-lg border border-[#80CBC4] dark:border-slate-700 bg-white dark:bg-slate-800 text-[#00695C] dark:text-teal-200"
             aria-label="Toggle navigation"
           >
             {mobileMenuOpen ? (
@@ -248,7 +245,7 @@ export function AppShell({ children, user: initialUser }: AppShellProps) {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden border-b-2 border-blue-600 bg-[var(--bg-card)] px-4 py-3 space-y-1">
+        <div className="lg:hidden border-b border-[#B2DFDB] dark:border-slate-800 bg-[var(--bg-card)] px-4 py-3 space-y-1">
           {[...navItems, ...adminItems].map(({ href, label, Icon }) => {
             const active = pathname === href || pathname.startsWith(`${href}/`);
             return (
@@ -256,10 +253,10 @@ export function AppShell({ children, user: initialUser }: AppShellProps) {
                 key={href}
                 href={href}
                 onClick={() => setMobileMenuOpen(false)}
-                className={`flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-semibold ${
+                className={`flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-semibold border ${
                   active
-                    ? "bg-blue-600 text-white"
-                    : "text-[var(--text-muted)] hover:bg-[var(--bg-subtle)]"
+                    ? "bg-[#E0F2F1] border-[#80CBC4] text-[#00695C] dark:bg-teal-950/70 dark:border-teal-700 dark:text-teal-200"
+                    : "border-transparent text-[var(--text-muted)] hover:bg-[var(--bg-subtle)]"
                 }`}
               >
                 <Icon fontSize="small" />

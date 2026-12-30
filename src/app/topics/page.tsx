@@ -55,40 +55,52 @@ interface SubjectHubItem {
 
 const CARD_PALETTES = [
   {
-    border: "border-blue-600",
-    header: "bg-blue-600 text-white",
-    pillText: "text-blue-700",
-    chip: "bg-blue-50 border-blue-200 text-blue-800 hover:bg-blue-100 dark:bg-blue-950/50 dark:border-blue-800 dark:text-blue-300",
-    bar: "bg-blue-600",
-    btnOutline: "border-blue-600 text-blue-700 dark:text-blue-300 hover:bg-blue-50 dark:hover:bg-blue-950/50",
-    btnSolid: "bg-blue-600 hover:bg-blue-700 text-white",
+    border: "border border-[#B2DFDB] border-t-4 border-t-[#00796B] dark:border-teal-800 dark:border-t-teal-500",
+    header: "bg-[#E0F2F1] dark:bg-teal-950/50 text-[#004D40] dark:text-teal-100 border-b border-[#B2DFDB] dark:border-teal-900",
+    subText: "text-[#00695C] dark:text-teal-300",
+    catBadge: "bg-white dark:bg-slate-900 border border-[#B2DFDB] dark:border-teal-800 text-[#004D40] dark:text-teal-200",
+    pillText: "text-[#004D40] dark:text-teal-200 border border-[#B2DFDB] dark:border-teal-800",
+    noteBadge: "bg-white/80 dark:bg-slate-900/70 border border-[#B2DFDB] dark:border-teal-800 text-[#00695C] dark:text-teal-200",
+    chip: "bg-white border-[#B2DFDB] text-[#00695C] hover:bg-[#E0F2F1] dark:bg-slate-900 dark:border-teal-800 dark:text-teal-300",
+    bar: "bg-[#00796B]",
+    btnOutline: "border-[#80CBC4] text-[#00695C] dark:text-teal-300 hover:bg-[#E0F2F1] dark:hover:bg-teal-950/50",
+    btnSolid: "bg-[#00796B] hover:bg-[#00695C] text-white",
   },
   {
-    border: "border-teal-600",
-    header: "bg-teal-600 text-white",
-    pillText: "text-teal-700",
-    chip: "bg-teal-50 border-teal-200 text-teal-800 hover:bg-teal-100 dark:bg-teal-950/50 dark:border-teal-800 dark:text-teal-300",
-    bar: "bg-teal-600",
-    btnOutline: "border-teal-600 text-teal-700 dark:text-teal-300 hover:bg-teal-50 dark:hover:bg-teal-950/50",
-    btnSolid: "bg-teal-600 hover:bg-teal-700 text-white",
+    border: "border border-[#C8E6C9] border-t-4 border-t-[#2E7D32] dark:border-emerald-800 dark:border-t-emerald-500",
+    header: "bg-[#E8F5E9] dark:bg-emerald-950/50 text-[#1B5E20] dark:text-emerald-100 border-b border-[#C8E6C9] dark:border-emerald-900",
+    subText: "text-[#2E7D32] dark:text-emerald-300",
+    catBadge: "bg-white dark:bg-slate-900 border border-[#C8E6C9] dark:border-emerald-800 text-[#1B5E20] dark:text-emerald-200",
+    pillText: "text-[#1B5E20] dark:text-emerald-200 border border-[#C8E6C9] dark:border-emerald-800",
+    noteBadge: "bg-white/80 dark:bg-slate-900/70 border border-[#C8E6C9] dark:border-emerald-800 text-[#2E7D32] dark:text-emerald-200",
+    chip: "bg-white border-[#C8E6C9] text-[#2E7D32] hover:bg-[#E8F5E9] dark:bg-slate-900 dark:border-emerald-800 dark:text-emerald-300",
+    bar: "bg-[#2E7D32]",
+    btnOutline: "border-[#A5D6A7] text-[#1B5E20] dark:text-emerald-300 hover:bg-[#E8F5E9] dark:hover:bg-emerald-950/50",
+    btnSolid: "bg-[#2E7D32] hover:bg-[#1B5E20] text-white",
   },
   {
-    border: "border-indigo-600",
-    header: "bg-indigo-600 text-white",
-    pillText: "text-indigo-700",
-    chip: "bg-indigo-50 border-indigo-200 text-indigo-800 hover:bg-indigo-100 dark:bg-indigo-950/50 dark:border-indigo-800 dark:text-indigo-300",
-    bar: "bg-indigo-600",
-    btnOutline: "border-indigo-600 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-50 dark:hover:bg-indigo-950/50",
-    btnSolid: "bg-indigo-600 hover:bg-indigo-700 text-white",
+    border: "border border-[#CFD8DC] border-t-4 border-t-[#455A64] dark:border-slate-700 dark:border-t-slate-400",
+    header: "bg-[#ECEFF1] dark:bg-slate-800/70 text-[#263238] dark:text-slate-100 border-b border-[#CFD8DC] dark:border-slate-700",
+    subText: "text-[#455A64] dark:text-slate-300",
+    catBadge: "bg-white dark:bg-slate-900 border border-[#CFD8DC] dark:border-slate-700 text-[#263238] dark:text-slate-200",
+    pillText: "text-[#263238] dark:text-slate-200 border border-[#CFD8DC] dark:border-slate-700",
+    noteBadge: "bg-white/80 dark:bg-slate-900/70 border border-[#CFD8DC] dark:border-slate-700 text-[#455A64] dark:text-slate-200",
+    chip: "bg-white border-[#CFD8DC] text-[#37474F] hover:bg-[#ECEFF1] dark:bg-slate-900 dark:border-slate-700 dark:text-slate-300",
+    bar: "bg-[#455A64]",
+    btnOutline: "border-[#B0BEC5] text-[#37474F] dark:text-slate-200 hover:bg-[#ECEFF1] dark:hover:bg-slate-800/60",
+    btnSolid: "bg-[#455A64] hover:bg-[#37474F] text-white",
   },
   {
-    border: "border-orange-600",
-    header: "bg-orange-600 text-white",
-    pillText: "text-orange-700",
-    chip: "bg-orange-50 border-orange-200 text-orange-800 hover:bg-orange-100 dark:bg-orange-950/50 dark:border-orange-800 dark:text-orange-300",
-    bar: "bg-orange-600",
-    btnOutline: "border-orange-600 text-orange-700 dark:text-orange-300 hover:bg-orange-50 dark:hover:bg-orange-950/50",
-    btnSolid: "bg-orange-600 hover:bg-orange-700 text-white",
+    border: "border border-[#B2EBF2] border-t-4 border-t-[#00838F] dark:border-cyan-800 dark:border-t-cyan-500",
+    header: "bg-[#E0F7FA] dark:bg-cyan-950/50 text-[#006064] dark:text-cyan-100 border-b border-[#B2EBF2] dark:border-cyan-900",
+    subText: "text-[#00838F] dark:text-cyan-300",
+    catBadge: "bg-white dark:bg-slate-900 border border-[#B2EBF2] dark:border-cyan-800 text-[#006064] dark:text-cyan-200",
+    pillText: "text-[#006064] dark:text-cyan-200 border border-[#B2EBF2] dark:border-cyan-800",
+    noteBadge: "bg-white/80 dark:bg-slate-900/70 border border-[#B2EBF2] dark:border-cyan-800 text-[#00838F] dark:text-cyan-200",
+    chip: "bg-white border-[#B2EBF2] text-[#006064] hover:bg-[#E0F7FA] dark:bg-slate-900 dark:border-cyan-800 dark:text-cyan-300",
+    bar: "bg-[#00838F]",
+    btnOutline: "border-[#80DEEA] text-[#006064] dark:text-cyan-300 hover:bg-[#E0F7FA] dark:hover:bg-cyan-950/50",
+    btnSolid: "bg-[#00838F] hover:bg-[#006064] text-white",
   },
 ];
 
@@ -224,36 +236,36 @@ export default function TopicsHubPage() {
   return (
     <AppShell>
       <div className="space-y-6">
-        {/* Solid Blue Hero Banner */}
-        <div className="rounded-xl bg-blue-700 text-white border-2 border-blue-800 p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        {/* Demo D Soft Tinted Hero Banner */}
+        <div className="rounded-xl bg-[#E0F2F1] dark:bg-teal-950/40 text-[#004D40] dark:text-teal-100 border border-[#B2DFDB] dark:border-teal-800 border-t-4 border-t-[#00796B] p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <div className="text-[11px] font-bold uppercase tracking-wider text-blue-200">
+            <div className="text-[11px] font-bold uppercase tracking-wider text-[#00695C] dark:text-teal-300">
               Topic-Wise Study &amp; OMR Exams
             </div>
             <h1 className="text-2xl font-bold tracking-tight flex items-center gap-2 mt-0.5">
               <CategoryIcon />
               Topics Hub — Read &amp; Take Exams
             </h1>
-            <p className="text-xs sm:text-sm text-blue-100 font-bangla mt-1">
+            <p className="text-xs sm:text-sm text-[#00695C] dark:text-teal-200 font-bangla mt-1">
               প্রতিটি বিষয় ও সাব-টপিক অনুযায়ী প্রশ্ন পড়ুন, শর্ট নোট দেখুন অথবা সরাসরি OMR ভিত্তিক টপিক পরীক্ষা দিন।
             </p>
           </div>
           <Link
             href="/exams"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-amber-400 text-slate-950 text-xs font-bold hover:bg-amber-300 self-start shrink-0"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#00796B] text-white text-xs font-bold hover:bg-[#00695C] self-start shrink-0"
           >
             All Model Tests <ArrowForwardIcon sx={{ fontSize: 15 }} />
           </Link>
         </div>
 
-        {/* Overview KPI Strip — Solid Color-Header Style */}
+        {/* Overview KPI Strip — Demo D Soft Tinted Headers */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border-2 border-blue-600 shadow-xs">
-            <div className="px-4 py-1.5 bg-blue-600 text-white text-xs font-bold">
+          <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[#B2DFDB] dark:border-teal-800 border-t-4 border-t-[#00796B] shadow-xs">
+            <div className="px-4 py-1.5 bg-[#E0F2F1] dark:bg-teal-950/50 text-[#004D40] dark:text-teal-100 border-b border-[#B2DFDB] dark:border-teal-900 text-xs font-bold">
               Active Topics
             </div>
             <div className="p-4">
-              <div className="text-2xl font-bold font-mono-code text-blue-700 dark:text-blue-400">
+              <div className="text-2xl font-bold font-mono-code text-[#00695C] dark:text-teal-300">
                 {kpis.readyCount}
                 <span className="text-sm font-normal text-[var(--text-muted)]">
                   /{kpis.totalSubjects}
@@ -261,32 +273,32 @@ export default function TopicsHubPage() {
               </div>
             </div>
           </div>
-          <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border-2 border-teal-600 shadow-xs">
-            <div className="px-4 py-1.5 bg-teal-600 text-white text-xs font-bold">
+          <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[#C8E6C9] dark:border-emerald-800 border-t-4 border-t-[#2E7D32] shadow-xs">
+            <div className="px-4 py-1.5 bg-[#E8F5E9] dark:bg-emerald-950/50 text-[#1B5E20] dark:text-emerald-100 border-b border-[#C8E6C9] dark:border-emerald-900 text-xs font-bold">
               Published MCQs
             </div>
             <div className="p-4">
-              <div className="text-2xl font-bold font-mono-code text-teal-700 dark:text-teal-400">
+              <div className="text-2xl font-bold font-mono-code text-[#2E7D32] dark:text-emerald-300">
                 {kpis.totalQuestions}
               </div>
             </div>
           </div>
-          <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border-2 border-indigo-600 shadow-xs">
-            <div className="px-4 py-1.5 bg-indigo-600 text-white text-xs font-bold">
+          <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[#CFD8DC] dark:border-slate-700 border-t-4 border-t-[#455A64] shadow-xs">
+            <div className="px-4 py-1.5 bg-[#ECEFF1] dark:bg-slate-800/70 text-[#263238] dark:text-slate-100 border-b border-[#CFD8DC] dark:border-slate-700 text-xs font-bold">
               Quick Cheat Sheets
             </div>
             <div className="p-4">
-              <div className="text-2xl font-bold font-mono-code text-indigo-700 dark:text-indigo-400">
+              <div className="text-2xl font-bold font-mono-code text-[#37474F] dark:text-slate-200">
                 {kpis.totalNotes}
               </div>
             </div>
           </div>
-          <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border-2 border-orange-600 shadow-xs">
-            <div className="px-4 py-1.5 bg-orange-600 text-white text-xs font-bold">
+          <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[#B2EBF2] dark:border-cyan-800 border-t-4 border-t-[#00838F] shadow-xs">
+            <div className="px-4 py-1.5 bg-[#E0F7FA] dark:bg-cyan-950/50 text-[#006064] dark:text-cyan-100 border-b border-[#B2EBF2] dark:border-cyan-900 text-xs font-bold">
               Your Practiced Qs
             </div>
             <div className="p-4">
-              <div className="text-2xl font-bold font-mono-code text-orange-700 dark:text-orange-400">
+              <div className="text-2xl font-bold font-mono-code text-[#006064] dark:text-cyan-300">
                 {kpis.totalAttempted}
               </div>
             </div>
@@ -294,8 +306,8 @@ export default function TopicsHubPage() {
         </div>
 
         {/* Filter Bar */}
-        <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border-2 border-slate-300 dark:border-slate-700 shadow-xs">
-          <div className="px-4 py-2 bg-slate-800 text-white text-xs font-bold">
+        <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[#CFD8DC] dark:border-slate-700 border-t-4 border-t-[#455A64] shadow-xs">
+          <div className="px-4 py-2 bg-[#ECEFF1] dark:bg-slate-800/70 text-[#263238] dark:text-slate-100 border-b border-[#CFD8DC] dark:border-slate-700 text-xs font-bold">
             Filter &amp; Search Syllabus Topics
           </div>
           <div className="p-4 space-y-3">
@@ -352,7 +364,7 @@ export default function TopicsHubPage() {
                   onClick={() => setCategory(key)}
                   className={`px-3 py-1 rounded-lg text-xs font-semibold border cursor-pointer transition-colors ${
                     category === key
-                      ? "bg-blue-600 text-white border-blue-600"
+                      ? "bg-[#00796B] text-white border-[#00796B]"
                       : "border-[var(--border-subtle)] bg-[var(--bg-page)] hover:bg-[var(--bg-subtle)]"
                   }`}
                 >
@@ -366,7 +378,7 @@ export default function TopicsHubPage() {
               onClick={() => setReadyOnly((v) => !v)}
               className={`px-3 py-1 rounded-lg text-xs font-semibold border cursor-pointer transition-colors ${
                 readyOnly
-                  ? "bg-teal-600 text-white border-teal-600"
+                  ? "bg-[#E0F2F1] text-[#00695C] border-[#80CBC4] dark:bg-teal-950/60 dark:text-teal-200 dark:border-teal-700"
                   : "border-[var(--border-subtle)] bg-[var(--bg-page)] text-[var(--text-muted)]"
               }`}
             >
@@ -398,26 +410,26 @@ export default function TopicsHubPage() {
               return (
                 <div
                   key={s.slug}
-                  className={`rounded-xl overflow-hidden bg-[var(--bg-card)] border-2 ${pal.border} shadow-xs flex flex-col justify-between`}
+                  className={`rounded-xl overflow-hidden bg-[var(--bg-card)] ${pal.border} shadow-xs flex flex-col justify-between`}
                 >
                   <div>
-                    {/* Solid Colored Header Band */}
+                    {/* Soft Tinted MUI Header Band */}
                     <div className={`px-4 py-3 ${pal.header}`}>
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-white/20 text-white">
+                        <span className={`text-[11px] font-bold px-2 py-0.5 rounded ${pal.catBadge}`}>
                           {CATEGORY_LABELS[s.category]}
                         </span>
                         <div className="flex items-center gap-1.5 text-xs font-mono-code">
-                          <span className={`px-2 py-0.5 rounded font-bold bg-white ${pal.pillText}`}>
+                          <span className={`px-2 py-0.5 rounded font-bold bg-white dark:bg-slate-900 ${pal.pillText}`}>
                             {s.questionCount} Qs
                           </span>
                           {s.prevYearCount > 0 && (
-                            <span className="px-2 py-0.5 rounded bg-amber-300 text-slate-950 font-bold">
+                            <span className="px-2 py-0.5 rounded bg-[#FEF3C7] text-[#92400E] border border-[#FDE68A] font-bold">
                               {s.prevYearCount} PYQ
                             </span>
                           )}
                           {s.studyNotes?.length > 0 && (
-                            <span className="px-2 py-0.5 rounded bg-white/20 text-white font-semibold">
+                            <span className={`px-2 py-0.5 rounded font-semibold ${pal.noteBadge}`}>
                               {s.studyNotes.length} Note
                             </span>
                           )}
@@ -429,7 +441,7 @@ export default function TopicsHubPage() {
                       >
                         {s.nameEn}
                       </Link>
-                      <p className="text-xs text-white/85 font-bangla mt-0.5">
+                      <p className={`text-xs font-bangla mt-0.5 ${pal.subText}`}>
                         {s.nameBn}
                       </p>
                     </div>
@@ -499,7 +511,7 @@ export default function TopicsHubPage() {
                   <div className="px-4 py-3 border-t border-[var(--border-subtle)] bg-[var(--bg-page)]/60 flex flex-wrap items-center gap-2">
                     <Link
                       href={`/topics/${s.slug}`}
-                      className={`flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg border-2 bg-[var(--bg-card)] text-xs font-bold transition-colors ${pal.btnOutline}`}
+                      className={`flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg border bg-[var(--bg-card)] text-xs font-bold transition-colors ${pal.btnOutline}`}
                     >
                       <AutoStoriesIcon sx={{ fontSize: 16 }} />
                       Read Questions
@@ -524,10 +536,10 @@ export default function TopicsHubPage() {
       {/* Quick Topic Exam Launcher Modal */}
       {examTarget && (
         <div className="fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-4 overflow-y-auto">
-          <div className="w-full max-w-lg rounded-xl bg-[var(--bg-card)] border-2 border-blue-300 dark:border-blue-800 border-t-4 border-t-blue-600 p-6 shadow-lg space-y-5 my-8">
+          <div className="w-full max-w-lg rounded-xl bg-[var(--bg-card)] border border-[#B2DFDB] dark:border-teal-800 border-t-4 border-t-[#00796B] p-6 shadow-lg space-y-5 my-8">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <span className="text-[11px] font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#00695C] dark:text-teal-300">
                   Topic-Wise OMR Exam Launcher
                 </span>
                 <h2 className="text-lg font-bold mt-0.5">{examTarget.nameEn}</h2>
@@ -606,7 +618,7 @@ export default function TopicsHubPage() {
                       onClick={() => setExamPool(key)}
                       className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer text-left ${
                         examPool === key
-                          ? "bg-blue-600 text-white border-blue-600"
+                          ? "bg-[#00796B] text-white border-[#00796B]"
                           : "border-[var(--border-subtle)] bg-[var(--bg-page)] hover:bg-[var(--bg-subtle)]"
                       }`}
                     >
@@ -693,7 +705,7 @@ export default function TopicsHubPage() {
                 type="button"
                 disabled={startingMode !== null}
                 onClick={() => launchTopicExam("exam")}
-                className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 disabled:opacity-60 cursor-pointer"
+                className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-[#00796B] text-white text-xs font-semibold hover:bg-[#00695C] disabled:opacity-60 cursor-pointer"
               >
                 {startingMode === "exam" ? (
                   <SyncIcon sx={{ fontSize: 16 }} className="animate-spin" />
@@ -706,7 +718,7 @@ export default function TopicsHubPage() {
                 type="button"
                 disabled={startingMode !== null}
                 onClick={() => launchTopicExam("practice")}
-                className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg border-2 border-teal-600 bg-teal-50/70 dark:bg-teal-950/40 text-teal-700 dark:text-teal-300 text-xs font-semibold hover:bg-teal-100 dark:hover:bg-teal-950/70 disabled:opacity-60 cursor-pointer"
+                className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg border border-[#80CBC4] bg-[#E0F2F1] dark:bg-teal-950/40 text-[#00695C] dark:text-teal-200 text-xs font-semibold hover:bg-[#B2DFDB]/60 dark:hover:bg-teal-950/70 disabled:opacity-60 cursor-pointer"
               >
                 {startingMode === "practice" ? (
                   <SyncIcon sx={{ fontSize: 16 }} className="animate-spin" />

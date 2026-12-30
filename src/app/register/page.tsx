@@ -62,9 +62,9 @@ export default function RegisterPage() {
 
   return (
     <div className="min-h-screen flex items-center justify-center px-4 py-10 bg-[var(--bg-page)]">
-      <div className="w-full max-w-lg rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-8">
+      <div className="w-full max-w-lg rounded-xl border border-[#B2DFDB] dark:border-slate-700 border-t-4 border-t-[#00796B] bg-[var(--bg-card)] p-8 shadow-xs">
         <div className="flex items-center gap-3 mb-6">
-          <div className="h-10 w-10 rounded-lg bg-blue-600 text-white flex items-center justify-center">
+          <div className="h-10 w-10 rounded-lg bg-[#00796B] text-white flex items-center justify-center">
             <SchoolIcon fontSize="small" />
           </div>
           <div>
@@ -91,7 +91,7 @@ export default function RegisterPage() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g., Sazedur Rahman"
-              className="w-full px-3.5 py-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-sm focus:outline-none focus:ring-2 focus:ring-blue-600"
+              className="w-full px-3.5 py-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-sm focus:outline-none focus:ring-2 focus:ring-[#00796B]"
             />
           </div>
 
@@ -106,7 +106,7 @@ export default function RegisterPage() {
                 value={mobile}
                 onChange={(e) => setMobile(e.target.value)}
                 placeholder="017XXXXXXXX"
-                className="w-full px-3.5 py-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-sm font-mono-code focus:outline-none focus:ring-2 focus:ring-blue-600"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-sm font-mono-code focus:outline-none focus:ring-2 focus:ring-[#00796B]"
               />
             </div>
 
@@ -122,7 +122,7 @@ export default function RegisterPage() {
                 value={recoveryPin}
                 onChange={(e) => setRecoveryPin(e.target.value.replace(/\D/g, ""))}
                 placeholder="e.g., 246810"
-                className="w-full px-3.5 py-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-sm font-mono-code focus:outline-none focus:ring-2 focus:ring-blue-600"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-sm font-mono-code focus:outline-none focus:ring-2 focus:ring-[#00796B]"
               />
             </div>
           </div>
@@ -136,7 +136,7 @@ export default function RegisterPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="At least 8 characters"
-              className="w-full px-3.5 py-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-sm focus:outline-none focus:ring-2 focus:ring-blue-600"
+              className="w-full px-3.5 py-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-sm focus:outline-none focus:ring-2 focus:ring-[#00796B]"
             />
           </div>
 
@@ -154,7 +154,7 @@ export default function RegisterPage() {
                     onClick={() => toggleTrack(track.slug)}
                     className={`w-full text-left p-3 rounded-lg border transition-colors flex items-start justify-between gap-3 cursor-pointer ${
                       selected
-                        ? "border-blue-600 bg-blue-50 dark:bg-blue-950/40"
+                        ? "border-[#00796B] bg-[#E0F2F1] dark:bg-teal-950/40"
                         : "border-[var(--border-subtle)] bg-[var(--bg-page)] hover:bg-[var(--bg-subtle)]"
                     }`}
                   >
@@ -172,7 +172,7 @@ export default function RegisterPage() {
                     <div
                       className={`h-5 w-5 rounded flex items-center justify-center shrink-0 mt-0.5 ${
                         selected
-                          ? "bg-blue-600 text-white"
+                          ? "bg-[#00796B] text-white"
                           : "border border-[var(--border-subtle)] bg-[var(--bg-card)]"
                       }`}
                     >
@@ -187,7 +187,7 @@ export default function RegisterPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-2.5 rounded-lg bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 disabled:opacity-60 transition-colors flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full py-2.5 rounded-lg bg-[#00796B] text-white text-sm font-semibold hover:bg-[#00695C] disabled:opacity-60 transition-colors flex items-center justify-center gap-2 cursor-pointer"
           >
             {loading && <SyncIcon sx={{ fontSize: 16 }} className="animate-spin" />}
             Create Account
@@ -197,7 +197,7 @@ export default function RegisterPage() {
             Already registered?{" "}
             <Link
               href="/login"
-              className="font-semibold text-blue-600 dark:text-blue-400 hover:underline"
+              className="font-semibold text-[#00796B] dark:text-teal-300 hover:underline"
             >
               Sign in here
             </Link>
