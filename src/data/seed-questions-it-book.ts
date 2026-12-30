@@ -29,8 +29,7 @@ export interface SeedQuestionInput {
 }
 
 /**
- * Authentic questions extracted & verified directly from `Compact_IT_CF.pdf`
- * (COMPACT IT Preliminary — 2026 Edition, Chapter 1 & 2: Computer Fundamental).
+ * Verified Computer Fundamentals MCQ set (Chapter 1 & 2: Input/Output, Memory, CPU & Hardware).
  */
 export const SEED_QUESTIONS_IT_BOOK: SeedQuestionInput[] = [
   {
@@ -57,7 +56,7 @@ export const SEED_QUESTIONS_IT_BOOK: SeedQuestionInput[] = [
     difficulty: "easy",
     examTags: [{ org: "BPSC", post: "44th BCS", year: 2022, raw: "44th BCS" }],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Computer Fundamental/Introduction to Computer Systems",
       section: "Previous Year Questions",
       page: 4,
@@ -95,7 +94,7 @@ export const SEED_QUESTIONS_IT_BOOK: SeedQuestionInput[] = [
       },
     ],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Computer Fundamental/Introduction to Computer Systems",
       section: "Previous Year Questions",
       page: 4,
@@ -126,7 +125,7 @@ export const SEED_QUESTIONS_IT_BOOK: SeedQuestionInput[] = [
     difficulty: "easy",
     examTags: [{ org: "BPSC", post: "SI", year: 2021, raw: "BPSC SI 2021" }],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Computer Fundamental/Introduction to Computer Systems",
       section: "Previous Year Questions",
       page: 4,
@@ -164,7 +163,7 @@ export const SEED_QUESTIONS_IT_BOOK: SeedQuestionInput[] = [
       },
     ],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Computer Fundamental/Introduction to Computer Systems",
       section: "Previous Year Questions",
       page: 4,
@@ -203,7 +202,7 @@ export const SEED_QUESTIONS_IT_BOOK: SeedQuestionInput[] = [
       },
     ],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Computer Fundamental/Introduction to Computer Systems",
       section: "Previous Year Questions",
       page: 9,
@@ -234,7 +233,7 @@ export const SEED_QUESTIONS_IT_BOOK: SeedQuestionInput[] = [
     difficulty: "easy",
     examTags: [{ org: "BPSC", post: "AP", year: 2020, raw: "BPSC AP 2020" }],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Computer Fundamental/Introduction to Computer Systems",
       section: "Previous Year Questions",
       page: 9,
@@ -265,7 +264,7 @@ export const SEED_QUESTIONS_IT_BOOK: SeedQuestionInput[] = [
     difficulty: "easy",
     examTags: [{ org: "BPSC", post: "AP", year: 2020, raw: "BPSC AP 2020" }],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Computer Fundamental/Introduction to Computer Systems",
       section: "Previous Year Questions",
       page: 9,
@@ -296,7 +295,7 @@ export const SEED_QUESTIONS_IT_BOOK: SeedQuestionInput[] = [
     difficulty: "easy",
     examTags: [{ org: "BPSC", post: "ANE", year: 2019, raw: "BPSC ANE 2019" }],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Computer Fundamental/Introduction to Computer Systems",
       section: "Previous Year Questions",
       page: 9,
@@ -327,7 +326,7 @@ export const SEED_QUESTIONS_IT_BOOK: SeedQuestionInput[] = [
     difficulty: "easy",
     examTags: [{ org: "Sonali Bank", post: "AE (IT)", year: 2016, raw: "SBL AE(IT) 2016" }],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Computer Fundamental/Introduction to Computer Systems",
       section: "Previous Year Questions",
       page: 9,
@@ -361,7 +360,7 @@ export const SEED_QUESTIONS_IT_BOOK: SeedQuestionInput[] = [
       { org: "BREB", post: "AGM (IT)", year: 2016, raw: "BREB AGM(IT) 2016" },
     ],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Computer Fundamental/Introduction to Computer Systems",
       section: "Previous Year Questions",
       page: 9,
@@ -394,7 +393,7 @@ export const SEED_QUESTIONS_IT_BOOK: SeedQuestionInput[] = [
     difficulty: "medium",
     examTags: [],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Computer Fundamental/Introduction to Computer Systems",
       section: "Chapter Model Test",
       page: 22,
@@ -425,7 +424,7 @@ export const SEED_QUESTIONS_IT_BOOK: SeedQuestionInput[] = [
     difficulty: "easy",
     examTags: [],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Computer Fundamental/Introduction to Computer Systems",
       section: "Chapter Model Test",
       page: 22,
@@ -456,7 +455,7 @@ export const SEED_QUESTIONS_IT_BOOK: SeedQuestionInput[] = [
     difficulty: "easy",
     examTags: [],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Computer Fundamental/Introduction to Computer Systems",
       section: "Chapter Model Test",
       page: 22,
@@ -487,7 +486,7 @@ export const SEED_QUESTIONS_IT_BOOK: SeedQuestionInput[] = [
     difficulty: "easy",
     examTags: [],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Computer Fundamental/Introduction to Computer Systems",
       section: "Chapter Model Test",
       page: 22,
@@ -518,7 +517,7 @@ export const SEED_QUESTIONS_IT_BOOK: SeedQuestionInput[] = [
     difficulty: "easy",
     examTags: [],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Computer Fundamental/Introduction to Computer Systems",
       section: "Chapter Model Test",
       page: 22,
@@ -549,7 +548,7 @@ export const SEED_QUESTIONS_IT_BOOK: SeedQuestionInput[] = [
     difficulty: "easy",
     examTags: [],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Computer Fundamental/Introduction to Computer Systems",
       section: "Chapter Model Test",
       page: 23,
@@ -580,7 +579,7 @@ export const SEED_QUESTIONS_IT_BOOK: SeedQuestionInput[] = [
     difficulty: "easy",
     examTags: [],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Computer Fundamental/Introduction to Computer Systems",
       section: "Website Based Practice MCQ",
       page: 24,
@@ -611,7 +610,7 @@ export const SEED_QUESTIONS_IT_BOOK: SeedQuestionInput[] = [
     difficulty: "easy",
     examTags: [],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Computer Fundamental/Introduction to Computer Systems",
       section: "Website Based Practice MCQ",
       page: 25,
@@ -642,7 +641,7 @@ export const SEED_QUESTIONS_IT_BOOK: SeedQuestionInput[] = [
     difficulty: "easy",
     examTags: [],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Computer Fundamental/Introduction to Computer Systems",
       section: "Website Based Practice MCQ",
       page: 32,
@@ -673,7 +672,7 @@ export const SEED_QUESTIONS_IT_BOOK: SeedQuestionInput[] = [
     difficulty: "easy",
     examTags: [],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Computer Fundamental/Introduction to Computer Systems",
       section: "Website Based Practice MCQ",
       page: 32,
@@ -704,7 +703,7 @@ export const SEED_QUESTIONS_IT_BOOK: SeedQuestionInput[] = [
     difficulty: "easy",
     examTags: [],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Computer Fundamental/Introduction to Computer Systems",
       section: "Website Based Practice MCQ",
       page: 42,
@@ -735,7 +734,7 @@ export const SEED_QUESTIONS_IT_BOOK: SeedQuestionInput[] = [
     difficulty: "medium",
     examTags: [],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Computer Fundamental/Introduction to Computer Systems",
       section: "Website Based Practice MCQ",
       page: 53,
@@ -766,7 +765,7 @@ export const SEED_QUESTIONS_IT_BOOK: SeedQuestionInput[] = [
     difficulty: "medium",
     examTags: [],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Computer Fundamental/Introduction to Computer Systems",
       section: "Website Based Practice MCQ",
       page: 53,

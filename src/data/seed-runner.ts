@@ -10,7 +10,9 @@ import { SEED_QUESTIONS_BP_BOOK } from "./seed-questions-bp-book";
 import { SEED_QUESTIONS_CSE } from "./seed-questions-cse";
 import { SEED_QUESTIONS_GENERAL } from "./seed-questions-general";
 import { SEED_QUESTIONS_IT_BOOK, type SeedQuestionInput } from "./seed-questions-it-book";
+import { SEED_QUESTIONS_IT_RESEARCHED } from "./seed-questions-it-researched";
 import { SEED_QUESTIONS_JAVA_BOOK } from "./seed-questions-java-book";
+import { SEED_QUESTIONS_JAVA_RESEARCHED } from "./seed-questions-java-researched";
 import { SEED_QUESTIONS_OPS } from "./seed-questions-ops";
 import { SEED_SUBJECTS } from "./seed-subjects";
 
@@ -54,11 +56,25 @@ export async function runSeed() {
     );
   }
 
+  // 2.5 Scrub any legacy third-party book brand references from existing DB records
+  await Question.updateMany(
+    { "bookSource.bookTitle": /compact/i },
+    { $set: { "bookSource.bookTitle": "" } }
+  );
+  await Question.deleteMany({ "stem.code": /new String\("Compact"\)/ });
+  await ModelTest.deleteMany({ slug: /^compact-it-/ });
+  await StudyNote.updateMany(
+    { "bookSource.bookTitle": /compact/i },
+    { $set: { "bookSource.bookTitle": "Core IT Study Notes" } }
+  );
+
   // 3. Upsert Questions idempotently via contentHash
   const allQuestions: SeedQuestionInput[] = [
     ...SEED_QUESTIONS_IT_BOOK,
+    ...SEED_QUESTIONS_IT_RESEARCHED,
     ...SEED_QUESTIONS_BP_BOOK,
     ...SEED_QUESTIONS_JAVA_BOOK,
+    ...SEED_QUESTIONS_JAVA_RESEARCHED,
     ...SEED_QUESTIONS_CSE,
     ...SEED_QUESTIONS_OPS,
     ...SEED_QUESTIONS_GENERAL,
@@ -126,7 +142,7 @@ export async function runSeed() {
       title: "OSI 7 Layers, PDUs & Network Devices Cheat Sheet",
       markdown:
         "| Layer | Name | PDU | Key Protocols / Devices |\n| :--- | :--- | :--- | :--- |\n| **7** | Application | Data | HTTP/HTTPS, DNS, SMTP, FTP |\n| **4** | Transport | Segment | TCP (reliable), UDP (fast) |\n| **3** | Network | Packet | IP, ICMP, **Router** |\n| **2** | Data Link | Frame | Ethernet/MAC, **Switch**, Bridge |\n| **1** | Physical | Bits | Cables, **Hub**, Repeater |",
-      bookSource: { bookTitle: "COMPACT IT Preliminary (2026)", page: 42 },
+      bookSource: { bookTitle: "Core IT Study Notes", page: 42 },
     },
     {
       slug: "c-increment-and-getch-comparison",
@@ -134,7 +150,7 @@ export async function runSeed() {
       title: "C Quick Reference: ++a vs a++ and getch() vs getche()",
       markdown:
         "### `++a` (Pre-increment) vs `a++` (Post-increment)\n| Feature | `++a` | `a++` |\n| :--- | :--- | :--- |\n| **Operation** | Increment first | Use value first, then increment |\n| **Value Assigned** | After increment | Before increment |\n\n### `getch()` vs `getche()` (`conio.h`)\n| বিষয় | `getch()` | `getche()` |\n| :--- | :--- | :--- |\n| **Output display** | না (hidden / no echo) | হ্যাঁ (visible / echo present) |\n| **Use case** | Password input | Normal char input |",
-      bookSource: { bookTitle: "COMPACT IT Preliminary (2026)", page: 89 },
+      bookSource: { bookTitle: "Core IT Study Notes", page: 89 },
     },
     {
       slug: "java-exceptions-and-threads-cheat-sheet",
@@ -142,7 +158,7 @@ export async function runSeed() {
       title: "Java Core Cheat Sheet: String Pool, Exceptions & Threads",
       markdown:
         "| Concept | Exam Rule to Remember |\n| :--- | :--- |\n| **String Pool** | Literals share one pooled object (`==` is `true`); `new String(...)` always creates a new Heap object |\n| **`throw` vs `throws`** | `throw` triggers one exception inside body; `throws` declares exceptions in method signature |\n| **Exception Hierarchy** | `Object → Throwable → Error / Exception` (all in `java.lang`) |\n| **Multiple `catch`** | Subclass exception MUST appear before Superclass exception |\n| **Threads** | Extend `Thread` or implement `Runnable`; override `run()`, invoke `start()`, lock with `synchronized` |",
-      bookSource: { bookTitle: "COMPACT IT Preliminary (2026)", page: 151 },
+      bookSource: { bookTitle: "Core IT Study Notes", page: 151 },
     },
   ];
   for (const n of notes) {
@@ -159,78 +175,78 @@ export async function runSeed() {
 
   const presetTests = [
     {
-      slug: "compact-it-cf-chapter-test",
-      title: "COMPACT IT — Computer Fundamental Drill",
-      titleBn: "কম্প্যাক্ট আইটি — কম্পিউটার ফান্ডামেন্টাল অধ্যায় টেস্ট",
+      slug: "computer-fundamentals-chapter-test",
+      title: "Computer Fundamentals & Hardware — Chapter Model Test",
+      titleBn: "কম্পিউটার ফান্ডামেন্টালস ও হার্ডওয়্যার — অধ্যায়ভিত্তিক মডেল টেস্ট",
       description:
-        "Authentic Previous Year, Chapter Model Test, and Website Practice questions directly from COMPACT IT Preliminary (2026).",
+        "Previous Year, Hardware Architecture (DMA, Cache, RISC/CISC, NVMe, BIOS/POST), and Chapter Practice MCQs for IT & Computer Operator exams.",
       trackSlug: "technical-ict-8-10" as const,
       examPattern: "bank" as const,
       examType: "chapter_model_test" as const,
-      durationMinutes: 20,
+      durationMinutes: 25,
       markPerQuestion: 1,
       negativeMarkPerWrong: 0.25,
       passPercentage: 50,
       shuffleQuestions: false,
       sections: [
         {
-          title: "Computer Fundamentals (Book Ch-1 & 2)",
+          title: "Computer Fundamentals & Hardware",
           subjectSlug: "computer-fundamentals",
           questionIds: pickBy(
             (q) =>
               q.subjectSlug === "computer-fundamentals" &&
               q.sourceCategory !== "custom",
-            25
+            32
           ),
         },
       ],
     },
     {
-      slug: "compact-it-programming-oop-test",
-      title: "COMPACT IT — Computer Programming (C/C++ & OOP) Test",
-      titleBn: "কম্প্যাক্ট আইটি — কম্পিউটার প্রোগ্রামিং (সি/সি++ ও ওওপি) অধ্যায় টেস্ট",
+      slug: "programming-cpp-oop-chapter-test",
+      title: "Computer Programming (C/C++ & OOP) — Chapter Model Test",
+      titleBn: "কম্পিউটার প্রোগ্রামিং (সি/সি++ ও ওওপি) — অধ্যায়ভিত্তিক মডেল টেস্ট",
       description:
-        "30+ authentic Bank, BPSC & BUET output-tracing C/C++ programs, pointers, macros, and OOP constructor/destructor questions from COMPACT IT (Ch-3 & 4).",
+        "40 Bank, BPSC & BUET output-tracing C/C++ programs covering pointers, malloc/calloc, unions, static storage, macros, virtual destructors & OOP.",
       trackSlug: "technical-ict-8-10" as const,
       examPattern: "buet" as const,
       examType: "chapter_model_test" as const,
-      durationMinutes: 30,
+      durationMinutes: 35,
       markPerQuestion: 1,
       negativeMarkPerWrong: 0.25,
       passPercentage: 50,
       shuffleQuestions: false,
       sections: [
         {
-          title: "C/C++ Structured & OOP Programming (Book Ch-3 & 4)",
+          title: "C/C++ Structured & OOP Programming",
           subjectSlug: "programming-oop",
           questionIds: pickBy(
             (q) => q.subjectSlug === "programming-oop",
-            35
+            45
           ),
         },
       ],
     },
     {
-      slug: "compact-it-java-chapter-test",
-      title: "COMPACT IT — Programming in Java Drill",
-      titleBn: "কম্প্যাক্ট আইটি — জাভা প্রোগ্রামিং অধ্যায় টেস্ট",
+      slug: "programming-java-chapter-test",
+      title: "Programming in Java — Chapter Model Test",
+      titleBn: "জাভা প্রোগ্রামিং — অধ্যায়ভিত্তিক মডেল টেস্ট",
       description:
-        "30+ authentic Java code-tracing & OOP questions covering String Pool, static rules, overloading, Exceptions, and Multithreading (COMPACT IT Ch-5 & 6).",
+        "55+ Java code-tracing & conceptual MCQs covering JVM/Metaspace, String Pool, Collections (HashMap/TreeMap/Fail-Fast), Exceptions, Multithreading & Java 8 Streams.",
       trackSlug: "technical-ict-8-10" as const,
       examPattern: "bank" as const,
       examType: "chapter_model_test" as const,
-      durationMinutes: 30,
+      durationMinutes: 45,
       markPerQuestion: 1,
       negativeMarkPerWrong: 0.25,
       passPercentage: 50,
       shuffleQuestions: false,
       sections: [
         {
-          title: "Programming in Java (Book Ch-5 & 6)",
+          title: "Programming in Java (Core, Collections, JVM & Concurrency)",
           subjectSlug: "programming-java",
           questionIds: pickBy(
             (q) => q.subjectSlug === "programming-java",
-            35
+            60
           ),
         },
       ],

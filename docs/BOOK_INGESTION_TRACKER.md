@@ -10,9 +10,9 @@ This tracker records every book PDF received, what has already been extracted an
 
 | # | Book Chapter / Section | Book Pages | Target `subjectSlug` | Status | Seed File / Notes |
 | :---: | :--- | :---: | :--- | :---: | :--- |
-| 1–2 | Computer Fundamental / Intro to Computer Systems + Website MCQ | 2–53 | `computer-fundamentals` | **Seeded (Sampled)** | `Compact_IT_CF.pdf` (51p) → [seed-questions-it-book.ts](../src/data/seed-questions-it-book.ts) (23 Qs + Ch. Test) |
-| 3–4 | Computer Programming (Structured & OOP — C/C++) + Website MCQ | 64–118 | `programming-oop` | **Seeded (Sampled)** | `Compact_IT_Basic_Programming.pdf` (46p) → [seed-questions-bp-book.ts](../src/data/seed-questions-bp-book.ts) (32 Qs + Ch. Test) |
-| 5–6 | Programming in Java + Website MCQ | 120–152 | `programming-java` | **Seeded (Sampled)** | `Javar MCQ.pdf` (23p, pp. 130–152) → [seed-questions-java-book.ts](../src/data/seed-questions-java-book.ts) (32 Qs + Java Test) |
+| 1–2 | Computer Fundamental / Intro to Computer Systems + Website MCQ | 2–53 | `computer-fundamentals` | **Seeded + Researched** | `Compact_IT_CF.pdf` (51p) → [seed-questions-it-book.ts](../src/data/seed-questions-it-book.ts) (23 Qs) + [seed-questions-it-researched.ts](../src/data/seed-questions-it-researched.ts) (7 Qs) + Ch. Test |
+| 3–4 | Computer Programming (Structured & OOP — C/C++) + Website MCQ | 64–118 | `programming-oop` | **Seeded + Researched** | `Compact_IT_Basic_Programming.pdf` (46p) → [seed-questions-bp-book.ts](../src/data/seed-questions-bp-book.ts) (32 Qs) + [seed-questions-it-researched.ts](../src/data/seed-questions-it-researched.ts) (8 Qs) + Ch. Test |
+| 5–6 | Programming in Java + Website MCQ | 120–152 | `programming-java` | **Seeded + Researched** | `Javar MCQ.pdf` (23p) → [seed-questions-java-book.ts](../src/data/seed-questions-java-book.ts) (32 Qs) + [seed-questions-java-researched.ts](../src/data/seed-questions-java-researched.ts) (25 Qs) + Java Ch. Test |
 | 7–8 | Data Structures & Algorithm + Website MCQ | 153–185 | `dsa` | Pending PDF | 3 researched Qs currently in `seed-questions-cse.ts` |
 | 9–11 | DBMS / Database Systems + Website MCQ + SQL Queries | 186–257 | `dbms-sql` | Pending PDF | 5 researched Qs currently in `seed-questions-cse.ts` |
 | 12 | Data Communication | 258–275 | `data-communication` | Pending PDF | — |
@@ -57,8 +57,10 @@ This tracker records every book PDF received, what has already been extracted an
    ```powershell
    npm.cmd run extract-pdf -- "C:\Users\Sazedur\Downloads\<BookFile>.pdf" "<scratch_or_extracted_pages_dir>"
    ```
-2. **Transcribe / Parse into Validated Seed Module or Bulk JSON:**
-   - Either add a new typed module `src/data/seed-questions-<topic>-book.ts` (and register it in `src/data/seed-runner.ts` + add a Chapter Model Test preset), **OR** upload JSON batches directly in `/admin/import`.
+2. **Transcribe & Supplement with Researched High-Yield Questions:**
+   - Extract and verify authentic MCQs from the PDF into `src/data/seed-questions-<topic>-book.ts` (keeping `bookSource.bookTitle: ""` so no third-party book brand ever appears on the website or DB).
+   - **Research & Generate Original Questions:** Always also research high-yield Bangladesh Bank IT, BPSC Assistant Programmer, BUET/MIST Power Sector, or Grade 9–11 General exam concepts for that topic and add 15–25 original, verified questions (e.g., `src/data/seed-questions-<topic>-researched.ts`) to cover syllabus gaps beyond the PDF.
+   - Register both modules in `src/data/seed-runner.ts` and add/update a clean, brand-free Chapter Model Test preset.
    - Follow every convention in [QUESTION_SCHEMA_GUIDE.md](./QUESTION_SCHEMA_GUIDE.md).
    - Flag any margin-clipped `Ans:` or doubtful printed answer key as `reviewStatus: "needs_review"` so Super Admin can double-check it in `/admin`.
 3. **Sync to MongoDB Atlas (Idempotent):**

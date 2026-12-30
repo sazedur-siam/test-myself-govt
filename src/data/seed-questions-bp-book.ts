@@ -1,8 +1,7 @@
 import type { SeedQuestionInput } from "./seed-questions-it-book";
 
 /**
- * Authentic questions extracted & verified directly from `Compact_IT_Basic_Programming.pdf`
- * (COMPACT IT Preliminary — 2026 Edition, Chapter 3 & 4: Computer Programming — Structured & OOP).
+ * Verified Computer Programming MCQ set (Chapter 3 & 4: C/C++ Structured Programming & OOP).
  */
 export const SEED_QUESTIONS_BP_BOOK: SeedQuestionInput[] = [
   {
@@ -31,7 +30,7 @@ export const SEED_QUESTIONS_BP_BOOK: SeedQuestionInput[] = [
       { org: "Combined Bank", post: "O (IT)", year: 2020, raw: "Combined Bank O (IT) 2020" },
     ],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Computer Programming (Structured & OOP)",
       section: "Previous Year Questions",
       page: 65,
@@ -64,7 +63,7 @@ export const SEED_QUESTIONS_BP_BOOK: SeedQuestionInput[] = [
       { org: "Combined Bank", post: "O (IT)", year: 2020, raw: "Combined Bank O (IT) 2020" },
     ],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Computer Programming (Structured & OOP)",
       section: "Previous Year Questions",
       page: 65,
@@ -97,7 +96,7 @@ export const SEED_QUESTIONS_BP_BOOK: SeedQuestionInput[] = [
       { org: "Combined Bank", post: "O (IT)", year: 2020, raw: "Combined Bank O (IT) 2020" },
     ],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Computer Programming (Structured & OOP)",
       section: "Previous Year Questions",
       page: 65,
@@ -128,7 +127,7 @@ export const SEED_QUESTIONS_BP_BOOK: SeedQuestionInput[] = [
     difficulty: "easy",
     examTags: [{ org: "BUET", post: "M.Sc ICT", year: 2021, raw: "BUET M.Sc 2021" }],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Computer Programming (Structured & OOP)",
       section: "Previous Year Questions",
       page: 71,
@@ -161,7 +160,7 @@ export const SEED_QUESTIONS_BP_BOOK: SeedQuestionInput[] = [
       { org: "SBL / JBL", post: "O (IT/ICT)", year: 2019, raw: "SBL, JBL O(IT/ICT) 2019" },
     ],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Computer Programming (Structured & OOP)",
       section: "Previous Year Questions",
       page: 71,
@@ -192,7 +191,7 @@ export const SEED_QUESTIONS_BP_BOOK: SeedQuestionInput[] = [
     difficulty: "easy",
     examTags: [{ org: "BREB", post: "AJE", year: 2019, raw: "BREB AJE 2019" }],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Computer Programming (Structured & OOP)",
       section: "Previous Year Questions",
       page: 71,
@@ -223,7 +222,7 @@ export const SEED_QUESTIONS_BP_BOOK: SeedQuestionInput[] = [
     difficulty: "easy",
     examTags: [],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Computer Programming (Structured & OOP)",
       section: "Practice MCQ",
       page: 71,
@@ -254,7 +253,7 @@ export const SEED_QUESTIONS_BP_BOOK: SeedQuestionInput[] = [
     difficulty: "easy",
     examTags: [],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Computer Programming (Structured & OOP)",
       section: "Practice MCQ",
       page: 71,
@@ -287,7 +286,7 @@ export const SEED_QUESTIONS_BP_BOOK: SeedQuestionInput[] = [
     difficulty: "easy",
     examTags: [],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Computer Programming (Structured & OOP)",
       section: "Practice MCQ",
       page: 79,
@@ -318,7 +317,7 @@ export const SEED_QUESTIONS_BP_BOOK: SeedQuestionInput[] = [
     difficulty: "easy",
     examTags: [],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Computer Programming (Structured & OOP)",
       section: "Practice MCQ",
       page: 79,
@@ -349,7 +348,7 @@ export const SEED_QUESTIONS_BP_BOOK: SeedQuestionInput[] = [
     difficulty: "medium",
     examTags: [],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Computer Programming (Structured & OOP)",
       section: "Practice MCQ",
       page: 83,
@@ -380,7 +379,7 @@ export const SEED_QUESTIONS_BP_BOOK: SeedQuestionInput[] = [
     difficulty: "easy",
     examTags: [],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Computer Programming (Structured & OOP)",
       section: "Practice MCQ",
       page: 83,
@@ -412,7 +411,7 @@ export const SEED_QUESTIONS_BP_BOOK: SeedQuestionInput[] = [
     difficulty: "easy",
     examTags: [{ org: "BUET", post: "M.Sc ICT", year: 2021, raw: "BUET M.Sc 2021" }],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Computer Programming (Structured & OOP)",
       section: "Previous Year Questions",
       page: 87,
@@ -443,7 +442,7 @@ export const SEED_QUESTIONS_BP_BOOK: SeedQuestionInput[] = [
     difficulty: "medium",
     examTags: [{ org: "BUET", post: "M.Sc ICT", year: 2021, raw: "BUET M.Sc 2021" }],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Computer Programming (Structured & OOP)",
       section: "Previous Year Questions",
       page: 87,
@@ -474,7 +473,7 @@ export const SEED_QUESTIONS_BP_BOOK: SeedQuestionInput[] = [
     difficulty: "easy",
     examTags: [{ org: "Sonali Bank", post: "ADA", year: 2020, raw: "SBL ADA 2020" }],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Computer Programming (Structured & OOP)",
       section: "Previous Year Questions",
       page: 87,
@@ -507,7 +506,7 @@ export const SEED_QUESTIONS_BP_BOOK: SeedQuestionInput[] = [
       { org: "Combined Bank", post: "AP", year: 2018, raw: "Combined Bank AP 2018" },
     ],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Computer Programming (Structured & OOP)",
       section: "Previous Year Questions",
       page: 87,
@@ -541,7 +540,7 @@ export const SEED_QUESTIONS_BP_BOOK: SeedQuestionInput[] = [
       { org: "PKB / ICB", post: "AP", year: 2018, raw: "PKB AP 2018, ICB AP 2017" },
     ],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Computer Programming (Structured & OOP)",
       section: "Previous Year Questions",
       page: 87,
@@ -574,7 +573,7 @@ export const SEED_QUESTIONS_BP_BOOK: SeedQuestionInput[] = [
     difficulty: "medium",
     examTags: [],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Computer Programming (Structured & OOP)",
       section: "Practice MCQ",
       page: 94,
@@ -607,7 +606,7 @@ export const SEED_QUESTIONS_BP_BOOK: SeedQuestionInput[] = [
     difficulty: "medium",
     examTags: [],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Computer Programming (Structured & OOP)",
       section: "Practice MCQ",
       page: 94,
@@ -640,7 +639,7 @@ export const SEED_QUESTIONS_BP_BOOK: SeedQuestionInput[] = [
     difficulty: "easy",
     examTags: [],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Computer Programming (Structured & OOP)",
       section: "Chapter Model Test",
       page: 94,
@@ -673,7 +672,7 @@ export const SEED_QUESTIONS_BP_BOOK: SeedQuestionInput[] = [
     difficulty: "hard",
     examTags: [{ org: "BUET", post: "M.Sc ICT", year: 2021, raw: "BUET M.Sc 2021" }],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Computer Programming (Structured & OOP)",
       section: "Chapter Model Test",
       page: 94,
@@ -706,7 +705,7 @@ export const SEED_QUESTIONS_BP_BOOK: SeedQuestionInput[] = [
     difficulty: "easy",
     examTags: [],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Computer Programming (Structured & OOP)",
       section: "Chapter Model Test",
       page: 94,
@@ -737,7 +736,7 @@ export const SEED_QUESTIONS_BP_BOOK: SeedQuestionInput[] = [
     difficulty: "easy",
     examTags: [],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Computer Programming (Structured & OOP)",
       section: "Chapter Model Test",
       page: 95,
@@ -768,7 +767,7 @@ export const SEED_QUESTIONS_BP_BOOK: SeedQuestionInput[] = [
     difficulty: "easy",
     examTags: [],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Computer Programming (Structured & OOP)",
       section: "Chapter Model Test",
       page: 95,
@@ -801,7 +800,7 @@ export const SEED_QUESTIONS_BP_BOOK: SeedQuestionInput[] = [
     difficulty: "medium",
     examTags: [],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Computer Programming (Structured & OOP)",
       section: "Website Based Practice MCQ",
       page: 101,
@@ -834,7 +833,7 @@ export const SEED_QUESTIONS_BP_BOOK: SeedQuestionInput[] = [
     difficulty: "easy",
     examTags: [],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Computer Programming (Structured & OOP)",
       section: "Website Based Practice MCQ",
       page: 104,
@@ -867,7 +866,7 @@ export const SEED_QUESTIONS_BP_BOOK: SeedQuestionInput[] = [
     difficulty: "medium",
     examTags: [],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Computer Programming (Structured & OOP)",
       section: "Website Based Practice MCQ",
       page: 108,
@@ -900,7 +899,7 @@ export const SEED_QUESTIONS_BP_BOOK: SeedQuestionInput[] = [
     difficulty: "medium",
     examTags: [],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Computer Programming (Structured & OOP)",
       section: "Website Based Practice MCQ",
       page: 108,
@@ -933,7 +932,7 @@ export const SEED_QUESTIONS_BP_BOOK: SeedQuestionInput[] = [
     difficulty: "easy",
     examTags: [],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Computer Programming (Structured & OOP)",
       section: "Website Based Practice MCQ",
       page: 113,
@@ -966,7 +965,7 @@ export const SEED_QUESTIONS_BP_BOOK: SeedQuestionInput[] = [
     difficulty: "medium",
     examTags: [],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Computer Programming (Structured & OOP)",
       section: "Website Based Practice MCQ",
       page: 116,
@@ -999,7 +998,7 @@ export const SEED_QUESTIONS_BP_BOOK: SeedQuestionInput[] = [
     difficulty: "medium",
     examTags: [],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Computer Programming (Structured & OOP)",
       section: "Website Based Practice MCQ",
       page: 116,
@@ -1030,7 +1029,7 @@ export const SEED_QUESTIONS_BP_BOOK: SeedQuestionInput[] = [
     difficulty: "easy",
     examTags: [],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Computer Programming (Structured & OOP)",
       section: "Website Based Practice MCQ",
       page: 113,

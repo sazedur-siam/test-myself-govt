@@ -1,8 +1,7 @@
 import type { SeedQuestionInput } from "./seed-questions-it-book";
 
 /**
- * Authentic Java MCQ & code-tracing questions extracted & verified directly from
- * `Javar MCQ.pdf` (COMPACT IT Preliminary — 2026 Edition, Ch. 6: Website Based Practice MCQ — Programming in Java, pp. 130–152).
+ * Verified Java MCQ & code-tracing question set (Programming in Java — Basics, OOP, Exceptions & Threads).
  */
 export const SEED_QUESTIONS_JAVA_BOOK: SeedQuestionInput[] = [
   {
@@ -31,7 +30,7 @@ export const SEED_QUESTIONS_JAVA_BOOK: SeedQuestionInput[] = [
     difficulty: "easy",
     examTags: [],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Programming in Java",
       section: "Website Based Practice MCQ",
       page: 130,
@@ -62,7 +61,7 @@ export const SEED_QUESTIONS_JAVA_BOOK: SeedQuestionInput[] = [
     difficulty: "easy",
     examTags: [],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Programming in Java",
       section: "Website Based Practice MCQ",
       page: 130,
@@ -93,7 +92,7 @@ export const SEED_QUESTIONS_JAVA_BOOK: SeedQuestionInput[] = [
     difficulty: "easy",
     examTags: [],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Programming in Java",
       section: "Website Based Practice MCQ",
       page: 130,
@@ -126,7 +125,7 @@ export const SEED_QUESTIONS_JAVA_BOOK: SeedQuestionInput[] = [
     difficulty: "easy",
     examTags: [],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Programming in Java",
       section: "Website Based Practice MCQ",
       page: 130,
@@ -159,7 +158,7 @@ export const SEED_QUESTIONS_JAVA_BOOK: SeedQuestionInput[] = [
     difficulty: "easy",
     examTags: [],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Programming in Java",
       section: "Website Based Practice MCQ",
       page: 132,
@@ -192,7 +191,7 @@ export const SEED_QUESTIONS_JAVA_BOOK: SeedQuestionInput[] = [
     difficulty: "easy",
     examTags: [],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Programming in Java",
       section: "Website Based Practice MCQ",
       page: 132,
@@ -225,7 +224,7 @@ export const SEED_QUESTIONS_JAVA_BOOK: SeedQuestionInput[] = [
     difficulty: "medium",
     examTags: [],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Programming in Java",
       section: "Website Based Practice MCQ",
       page: 132,
@@ -257,7 +256,7 @@ export const SEED_QUESTIONS_JAVA_BOOK: SeedQuestionInput[] = [
     difficulty: "easy",
     examTags: [],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Programming in Java",
       section: "Website Based Practice MCQ",
       page: 135,
@@ -290,7 +289,7 @@ export const SEED_QUESTIONS_JAVA_BOOK: SeedQuestionInput[] = [
     difficulty: "medium",
     examTags: [],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Programming in Java",
       section: "Website Based Practice MCQ",
       page: 135,
@@ -303,7 +302,7 @@ export const SEED_QUESTIONS_JAVA_BOOK: SeedQuestionInput[] = [
     examPattern: "buet",
     stem: {
       markdown: "How many `String` objects in total will be created in memory by the following four Java lines?",
-      code: "String a = new String(\"Compact\");\nString b = new String(\"Compact\");\nString c = \"Compact\";\nString d = \"Compact\";",
+      code: "String a = new String(\"Dhaka\");\nString b = new String(\"Dhaka\");\nString c = \"Dhaka\";\nString d = \"Dhaka\";",
       codeLang: "java",
     },
     options: [
@@ -315,7 +314,7 @@ export const SEED_QUESTIONS_JAVA_BOOK: SeedQuestionInput[] = [
     correctKey: "B",
     explanation: {
       markdown:
-        "1. Literal `\"Compact\"` is placed **once** in the **String Constant Pool** (1 object, reused by `c` and `d`).\n2. Each `new String(...)` allocates a fresh object on the **Heap** (`a` and `b` = 2 more objects).\n\nTotal = **3 objects**.",
+        "1. Literal `\"Dhaka\"` is placed **once** in the **String Constant Pool** (1 object, reused by `c` and `d`).\n2. Each `new String(...)` allocates a fresh object on the **Heap** (`a` and `b` = 2 more objects).\n\nTotal = **3 objects**.",
     },
     subjectSlug: "programming-java",
     topicSlugs: ["jvm-collections"],
@@ -323,7 +322,7 @@ export const SEED_QUESTIONS_JAVA_BOOK: SeedQuestionInput[] = [
     difficulty: "medium",
     examTags: [],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Programming in Java",
       section: "Website Based Practice MCQ",
       page: 138,
@@ -356,7 +355,7 @@ export const SEED_QUESTIONS_JAVA_BOOK: SeedQuestionInput[] = [
     difficulty: "easy",
     examTags: [],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Programming in Java",
       section: "Website Based Practice MCQ",
       page: 138,
@@ -389,7 +388,7 @@ export const SEED_QUESTIONS_JAVA_BOOK: SeedQuestionInput[] = [
     difficulty: "medium",
     examTags: [],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Programming in Java",
       section: "Website Based Practice MCQ",
       page: 138,
@@ -422,7 +421,7 @@ export const SEED_QUESTIONS_JAVA_BOOK: SeedQuestionInput[] = [
     difficulty: "medium",
     examTags: [],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Programming in Java",
       section: "Website Based Practice MCQ",
       page: 141,
@@ -455,7 +454,7 @@ export const SEED_QUESTIONS_JAVA_BOOK: SeedQuestionInput[] = [
     difficulty: "easy",
     examTags: [],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Programming in Java",
       section: "Website Based Practice MCQ",
       page: 141,
@@ -488,7 +487,7 @@ export const SEED_QUESTIONS_JAVA_BOOK: SeedQuestionInput[] = [
     difficulty: "easy",
     examTags: [],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Programming in Java",
       section: "Website Based Practice MCQ",
       page: 141,
@@ -521,7 +520,7 @@ export const SEED_QUESTIONS_JAVA_BOOK: SeedQuestionInput[] = [
     difficulty: "medium",
     examTags: [],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Programming in Java",
       section: "Website Based Practice MCQ",
       page: 142,
@@ -552,7 +551,7 @@ export const SEED_QUESTIONS_JAVA_BOOK: SeedQuestionInput[] = [
     difficulty: "easy",
     examTags: [],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Programming in Java",
       section: "Website Based Practice MCQ",
       page: 142,
@@ -583,7 +582,7 @@ export const SEED_QUESTIONS_JAVA_BOOK: SeedQuestionInput[] = [
     difficulty: "easy",
     examTags: [],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Programming in Java",
       section: "Website Based Practice MCQ",
       page: 144,
@@ -614,7 +613,7 @@ export const SEED_QUESTIONS_JAVA_BOOK: SeedQuestionInput[] = [
     difficulty: "easy",
     examTags: [],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Programming in Java",
       section: "Website Based Practice MCQ",
       page: 144,
@@ -647,7 +646,7 @@ export const SEED_QUESTIONS_JAVA_BOOK: SeedQuestionInput[] = [
     difficulty: "easy",
     examTags: [],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Programming in Java",
       section: "Website Based Practice MCQ",
       page: 144,
@@ -680,7 +679,7 @@ export const SEED_QUESTIONS_JAVA_BOOK: SeedQuestionInput[] = [
     difficulty: "hard",
     examTags: [],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Programming in Java",
       section: "Website Based Practice MCQ",
       page: 149,
@@ -711,7 +710,7 @@ export const SEED_QUESTIONS_JAVA_BOOK: SeedQuestionInput[] = [
     difficulty: "easy",
     examTags: [],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Programming in Java",
       section: "Website Based Practice MCQ",
       page: 149,
@@ -742,7 +741,7 @@ export const SEED_QUESTIONS_JAVA_BOOK: SeedQuestionInput[] = [
     difficulty: "easy",
     examTags: [],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Programming in Java",
       section: "Website Based Practice MCQ",
       page: 151,
@@ -773,7 +772,7 @@ export const SEED_QUESTIONS_JAVA_BOOK: SeedQuestionInput[] = [
     difficulty: "easy",
     examTags: [],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Programming in Java",
       section: "Website Based Practice MCQ",
       page: 151,
@@ -804,7 +803,7 @@ export const SEED_QUESTIONS_JAVA_BOOK: SeedQuestionInput[] = [
     difficulty: "easy",
     examTags: [],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Programming in Java",
       section: "Website Based Practice MCQ",
       page: 151,
@@ -835,7 +834,7 @@ export const SEED_QUESTIONS_JAVA_BOOK: SeedQuestionInput[] = [
     difficulty: "easy",
     examTags: [],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Programming in Java",
       section: "Website Based Practice MCQ",
       page: 151,
@@ -866,7 +865,7 @@ export const SEED_QUESTIONS_JAVA_BOOK: SeedQuestionInput[] = [
     difficulty: "easy",
     examTags: [],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Programming in Java",
       section: "Website Based Practice MCQ",
       page: 151,
@@ -897,7 +896,7 @@ export const SEED_QUESTIONS_JAVA_BOOK: SeedQuestionInput[] = [
     difficulty: "easy",
     examTags: [],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Programming in Java",
       section: "Website Based Practice MCQ",
       page: 151,
@@ -928,7 +927,7 @@ export const SEED_QUESTIONS_JAVA_BOOK: SeedQuestionInput[] = [
     difficulty: "easy",
     examTags: [],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Programming in Java",
       section: "Website Based Practice MCQ",
       page: 152,
@@ -959,7 +958,7 @@ export const SEED_QUESTIONS_JAVA_BOOK: SeedQuestionInput[] = [
     difficulty: "easy",
     examTags: [],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Programming in Java",
       section: "Website Based Practice MCQ",
       page: 152,
@@ -990,7 +989,7 @@ export const SEED_QUESTIONS_JAVA_BOOK: SeedQuestionInput[] = [
     difficulty: "easy",
     examTags: [],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Programming in Java",
       section: "Website Based Practice MCQ",
       page: 152,
@@ -1021,7 +1020,7 @@ export const SEED_QUESTIONS_JAVA_BOOK: SeedQuestionInput[] = [
     difficulty: "easy",
     examTags: [],
     bookSource: {
-      bookTitle: "COMPACT IT Preliminary (2026)",
+      bookTitle: "",
       chapter: "Programming in Java",
       section: "Website Based Practice MCQ",
       page: 152,

@@ -399,7 +399,7 @@ function ExamsContent() {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold mb-1.5">Book / Source Section</label>
+              <label className="block text-xs font-semibold mb-1.5">Question Category</label>
               <select
                 value={customSource}
                 onChange={(e) => setCustomSource(e.target.value)}

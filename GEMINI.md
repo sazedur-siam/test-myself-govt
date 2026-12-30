@@ -39,6 +39,8 @@ Preserve these exact rules on every future edit:
    - **Question options on the left are NOT clickable** — answers are bubbled exclusively on the **sticky right-side Virtual OMR Answer Sheet** (slide-over drawer on mobile).
    - **Strict Countdown Timer** is enforced client-side and server-side (`expiresAt`) for **both Main Exam and Timed Practice**, auto-submitting at `00:00`.
    - **Zero Spoilers Before Submit:** APIs must NEVER return `correctKey` or `explanation` while `status === "in_progress"` in either Main or Practice mode.
+7. **Zero Third-Party Book Brand References on Web/DB:** Never display or store third-party book brand names (e.g., `"COMPACT IT"`, publisher titles) anywhere on the web UI, preset model tests, `README.md`, or `Question.bookSource.bookTitle` (always keep `bookTitle: ""`). Keep official exam tags (e.g., `[44th BCS]`, `[BPSC AP 2020]`) clean and prominent.
+8. **Always Research & Generate Original High-Yield Questions Alongside Uploaded PDFs:** Whenever the user shares a new topic/chapter PDF, extract and verify authentic MCQs from the PDF **and** also independently research and author 15–25 original high-yield Bangladesh Govt IT / General exam questions covering syllabus gaps on that topic, then seed both into MongoDB Atlas.
 
 ---
 
@@ -76,14 +78,16 @@ g:\Projects\test-myself-govt\
     │   ├── UserQuestionProgress.ts     # Mistake Bank (2-streak graduation), bookmarks & personal notes
     │   └── TypingAttempt.ts            # EN/BN Net WPM & accuracy history
     ├── data/
-    │   ├── seed-subjects.ts            # 25 subjects (COMPACT IT + General 9–11 + MS Office)
-    │   ├── seed-questions-it-book.ts   # Book #1: Compact_IT_CF.pdf (23 verified Qs)
-    │   ├── seed-questions-bp-book.ts   # Book #2: Compact_IT_Basic_Programming.pdf (32 verified Qs)
-    │   ├── seed-questions-java-book.ts # Book #3: Javar MCQ.pdf (32 verified Java Qs)
-    │   ├── seed-questions-cse.ts       # Researched Track A CSE/IT (21 Qs)
-    │   ├── seed-questions-ops.ts       # Researched Track B Computer Operator/Typist (12 Qs)
-    │   ├── seed-questions-general.ts   # Researched Track C Strict Grade 9–11 General (23 Qs)
-    │   └── seed-runner.ts              # Idempotent upserter (Admin/Super Admin + Subjects + Qs + Notes + 7 Preset Tests)
+    │   ├── seed-subjects.ts               # 25 subjects (Core CSE/IT + General 9–11 + MS Office)
+    │   ├── seed-questions-it-book.ts      # Computer Fundamentals extracted set (23 verified Qs)
+    │   ├── seed-questions-bp-book.ts      # C/C++ & OOP extracted set (32 verified Qs)
+    │   ├── seed-questions-java-book.ts    # Java extracted set (32 verified Qs)
+    │   ├── seed-questions-it-researched.ts   # Researched CF/Architecture (7 Qs) & C/C++ OOP (8 Qs)
+    │   ├── seed-questions-java-researched.ts # Researched Java JVM, Collections, Concurrency & Streams (25 Qs)
+    │   ├── seed-questions-cse.ts          # Researched Track A CSE/IT (21 Qs)
+    │   ├── seed-questions-ops.ts          # Researched Track B Computer Operator/Typist (12 Qs)
+    │   ├── seed-questions-general.ts      # Researched Track C Strict Grade 9–11 General (23 Qs)
+    │   └── seed-runner.ts                 # Idempotent upserter (Admin/Super Admin + Subjects + 183 Qs + Notes + 7 Preset Tests)
     ├── components/
     │   ├── AppShell.tsx                # Sidebar navigation, RBAC links, theme toggle
     │   ├── Icons.tsx                   # Central Material UI icon exports (subpath tree-shaken)

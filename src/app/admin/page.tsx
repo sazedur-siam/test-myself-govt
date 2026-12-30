@@ -69,7 +69,7 @@ export default function AdminStudioPage() {
   const [sourceCategory, setSourceCategory] = useState("previous_year");
   const [examPattern, setExamPattern] = useState("bcs_bpsc");
   const [examTagRaw, setExamTagRaw] = useState("");
-  const [bookTitle, setBookTitle] = useState("COMPACT IT Preliminary (2026)");
+  const [bookTitle, setBookTitle] = useState("");
   const [bookPage, setBookPage] = useState("");
   const [tracks, setTracks] = useState<TrackSlug[]>([
     "technical-ict-8-10",
@@ -239,7 +239,7 @@ export default function AdminStudioPage() {
           <div>
             <h1 className="text-2xl font-bold tracking-tight">Question Studio</h1>
             <p className="text-sm text-[var(--text-muted)]">
-              Add Bangla/English/KaTeX questions or verify imported book scans.
+              Add Bangla/English/KaTeX questions or verify imported question sets.
             </p>
           </div>
           <Link
@@ -386,14 +386,14 @@ export default function AdminStudioPage() {
             <input
               value={bookTitle}
               onChange={(e) => setBookTitle(e.target.value)}
-              placeholder="Book Title"
+              placeholder="Source / Reference (optional)"
               className="px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-xs"
             />
             <input
               type="number"
               value={bookPage}
               onChange={(e) => setBookPage(e.target.value)}
-              placeholder="Book Page #"
+              placeholder="Ref Page # (optional)"
               className="px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-xs font-mono-code"
             />
           </div>

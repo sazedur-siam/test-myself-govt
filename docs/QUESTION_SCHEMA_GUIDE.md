@@ -41,10 +41,10 @@ Submit either a bare JSON array `[ ... ]` or `{ "questions": [ ... ], "skipDupli
         { "org": "BPSC", "post": "Assistant Programmer", "year": 2024, "raw": "BPSC AP 2024" }
       ],
       "bookSource": {
-        "bookTitle": "COMPACT IT Preliminary (2026)",
+        "bookTitle": "",
         "chapter": "Database Management System",
         "section": "Previous Year Questions",
-        "page": 186,
+        "page": null,
         "questionNo": 1
       },
       "reviewStatus": "verified",
@@ -96,4 +96,5 @@ Submit either a bare JSON array `[ ... ]` or `{ "questions": [ ... ], "skipDupli
 - **Inline Code:** Wrap keywords/specifiers/commands in backticks inside Markdown (e.g., `` `%lf` ``, `` `chmod 755` ``, `` `Ctrl + H` ``).
 - **Math Formulas (KaTeX):** Use `$ ... $` for inline math (e.g., `$2^{30}$ bytes`, `$O(n \log n)$`) and `$$ ... $$` on its own line for display equations, and set `stem.hasMath: true`.
 - **Tables inside Explanations:** Use standard GFM Markdown tables inside `explanation.markdown` (renders cleanly with borders in Review & Question Bank).
+- **No Third-Party Book Brands:** Always keep `bookSource.bookTitle` empty (`""`) in database records and never display third-party book publisher/brand names on the website UI or preset model tests.
 - **Duplicate Protection:** The backend hashes normalized `stem.markdown` + sorted `options[A-D]` with SHA-256 (`contentHash`) to skip duplicates automatically during re-imports.

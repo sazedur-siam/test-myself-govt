@@ -137,7 +137,7 @@ export default async function HomePage() {
             {
               Icon: MenuBookIcon,
               color: "bg-teal-50 text-teal-700 border-teal-200 dark:bg-teal-950/60 dark:text-teal-300 dark:border-teal-800",
-              title: "Book Question Bank",
+              title: "Curated Question Bank",
               desc: "Clean Bangla + English MCQs, tables, math formulas, code blocks, exam tags, and bulk JSON import.",
             },
             {

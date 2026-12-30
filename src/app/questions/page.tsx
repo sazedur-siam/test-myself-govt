@@ -127,7 +127,7 @@ export default function QuestionBankPage() {
         <div>
           <h1 className="text-2xl font-bold tracking-tight">Question Bank</h1>
           <p className="text-sm text-[var(--text-muted)]">
-            Browse &amp; study {total} bilingual MCQs with book references, exam tags, and explanations.
+            Browse &amp; study {total} bilingual MCQs with exam tags, code snippets, and explanations.
           </p>
         </div>
 
@@ -266,12 +266,6 @@ export default function QuestionBankPage() {
                           [{t.raw}]
                         </span>
                       ))}
-                      {q.bookSource?.bookTitle && (
-                        <span className="text-[var(--text-muted)]">
-                          • {q.bookSource.bookTitle}
-                          {q.bookSource.page ? ` p.${q.bookSource.page}` : ""}
-                        </span>
-                      )}
                     </div>
                     <div className="flex items-center gap-1.5">
                       <button

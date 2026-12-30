@@ -41,7 +41,7 @@ export const SEED_SUBJECTS: SeedSubjectInput[] = [
     ],
   },
 
-  // --- Core CSE / IT (COMPACT IT Preliminary 2026 Taxonomy) ---
+  // --- Core CSE / IT Taxonomy ---
   {
     slug: "programming-oop",
     nameEn: "Computer Programming (C/C++ & OOP)",

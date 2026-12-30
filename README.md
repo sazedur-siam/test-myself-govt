@@ -25,9 +25,9 @@ Designed around three focused career tracks:
    npm run seed
    ```
    This idempotently loads:
-   - 25 subjects aligned with *COMPACT IT Preliminary (2026)* + General Grade 9–11 & Operational ICT
-   - Curated + authentic book MCQs across all 3 tracks (with GFM tables, KaTeX math, code blocks, and exam tags)
-   - 5 ready-to-take Preset Model Tests
+   - 25 subjects aligned with Core CSE/IT Preliminary syllabus + General Grade 9–11 & Operational ICT
+   - Curated & verified MCQs across all 3 tracks (with GFM tables, KaTeX math, code blocks, and exam tags)
+   - Ready-to-take Preset & Chapter Model Tests
    - Your default admin account (`SEED_ADMIN_MOBILE` / `SEED_ADMIN_PASSWORD`)
 
 4. **Run locally**

@@ -41,10 +41,10 @@ const SAMPLE_BATCH = {
         { org: "BPSC", post: "Assistant Programmer", year: 2024, raw: "BPSC AP 2024" },
       ],
       bookSource: {
-        bookTitle: "COMPACT IT Preliminary (2026)",
+        bookTitle: "",
         chapter: "DBMS",
         section: "Previous Year Questions",
-        page: 190,
+        page: null,
       },
       reviewStatus: "verified",
       status: "published",
@@ -115,9 +115,9 @@ export default function BulkImportPage() {
           >
             <ArrowBackIcon sx={{ fontSize: 15 }} /> Back to Question Studio
           </Link>
-          <h1 className="text-2xl font-bold tracking-tight">Bulk Book JSON Importer</h1>
+          <h1 className="text-2xl font-bold tracking-tight">Bulk JSON Question Importer</h1>
           <p className="text-sm text-[var(--text-muted)]">
-            Import batches of up to 500 questions extracted from your book PDFs with automatic duplicate skipping.
+            Import batches of up to 500 structured MCQs with automatic duplicate skipping.
           </p>
         </div>
 
