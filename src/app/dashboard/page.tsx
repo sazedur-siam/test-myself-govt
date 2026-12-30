@@ -7,6 +7,7 @@ import { AppShell } from "@/components/AppShell";
 import {
   ArrowForwardIcon,
   AssignmentIcon,
+  CategoryIcon,
   ErrorOutlineIcon,
   KeyboardIcon,
   MenuBookIcon,
@@ -122,6 +123,13 @@ export default function DashboardPage() {
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
+            <Link
+              href="/topics"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border-2 border-teal-200 dark:border-teal-800 bg-teal-50/70 dark:bg-teal-950/40 text-teal-800 dark:text-teal-300 text-sm font-semibold hover:bg-teal-100 dark:hover:bg-teal-950/70 transition-colors"
+            >
+              <CategoryIcon sx={{ fontSize: 18 }} />
+              Topics &amp; Study
+            </Link>
             <Link
               href="/exams"
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 transition-colors"
@@ -313,9 +321,15 @@ export default function DashboardPage() {
                 ) : (
                   <div className="space-y-3.5">
                     {data.subjectHeatmap.slice(0, 8).map((sub) => (
-                      <div key={sub.subjectSlug}>
+                      <Link
+                        key={sub.subjectSlug}
+                        href={`/topics/${sub.subjectSlug}`}
+                        className="block group"
+                      >
                         <div className="flex items-center justify-between text-xs mb-1">
-                          <span className="font-medium truncate pr-2">{sub.subjectName}</span>
+                          <span className="font-medium truncate pr-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                            {sub.subjectName}
+                          </span>
                           <span className="font-mono-code shrink-0">
                             {sub.correct}/{sub.attempted} ({sub.accuracy}%)
                           </span>
@@ -332,7 +346,7 @@ export default function DashboardPage() {
                             style={{ width: `${Math.max(4, sub.accuracy)}%` }}
                           />
                         </div>
-                      </div>
+                      </Link>
                     ))}
                   </div>
                 )}

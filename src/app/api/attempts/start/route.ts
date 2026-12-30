@@ -100,6 +100,9 @@ export async function POST(req: NextRequest) {
     if (customConfig.subjectSlugs.length > 0) {
       qFilter.subjectSlug = { $in: customConfig.subjectSlugs };
     }
+    if (customConfig.topicSlugs.length > 0) {
+      qFilter.topicSlugs = { $in: customConfig.topicSlugs };
+    }
     if (customConfig.examPattern) qFilter.examPattern = customConfig.examPattern;
     if (customConfig.sourceCategory) qFilter.sourceCategory = customConfig.sourceCategory;
 

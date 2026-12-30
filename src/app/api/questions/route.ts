@@ -15,6 +15,7 @@ export async function GET(req: NextRequest) {
     await connectDB();
     const { searchParams } = new URL(req.url);
     const subject = searchParams.get("subject");
+    const topic = searchParams.get("topic");
     const track = searchParams.get("track");
     const examPattern = searchParams.get("examPattern");
     const sourceCategory = searchParams.get("sourceCategory");
@@ -32,6 +33,7 @@ export async function GET(req: NextRequest) {
     }
 
     if (subject && subject !== "all") filter.subjectSlug = subject;
+    if (topic && topic !== "all") filter.topicSlugs = topic;
     if (track && track !== "all") filter.applicableTracks = track;
     if (examPattern && examPattern !== "all") filter.examPattern = examPattern;
     if (sourceCategory && sourceCategory !== "all") filter.sourceCategory = sourceCategory;

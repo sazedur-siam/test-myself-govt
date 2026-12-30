@@ -102,6 +102,8 @@ g:\Projects\test-myself-govt\
         ├── login/page.tsx              # Mobile + Password login & 6-digit PIN reset
         ├── register/page.tsx           # Registration + target track picker
         ├── dashboard/page.tsx          # Overview KPIs, track readiness, subject accuracy, recent exams
+        ├── topics/page.tsx             # Topic-Wise Study & Exam Hub (25 syllabus topics, sub-topic chips, quick OMR launcher)
+        ├── topics/[subjectSlug]/       # Dedicated Topic Room (sub-topic filters, Study Mode reveal-all, cheat sheets, OMR exam)
         ├── analytics/page.tsx          # Dedicated Exam Analytics module (trends, neg-mark impact, drills, history)
         ├── exams/page.tsx              # Preset Model Tests + Custom Dynamic Test Builder
         ├── exams/[attemptId]/page.tsx  # Full-page read-only Question Paper + Right-side Virtual OMR Sheet

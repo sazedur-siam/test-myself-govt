@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import {
   AdminPanelIcon,
   AssignmentIcon,
+  CategoryIcon,
   CloseIcon,
   DarkModeIcon,
   DashboardIcon,
@@ -74,8 +75,9 @@ export function AppShell({ children, user: initialUser }: AppShellProps) {
 
   const navItems = [
     { href: "/dashboard", label: "Dashboard", Icon: DashboardIcon },
-    { href: "/analytics", label: "Exam Analytics", Icon: InsightsIcon },
+    { href: "/topics", label: "Topics", Icon: CategoryIcon },
     { href: "/exams", label: "Model Tests", Icon: AssignmentIcon },
+    { href: "/analytics", label: "Exam Analytics", Icon: InsightsIcon },
     { href: "/questions", label: "Question Bank", Icon: MenuBookIcon },
     { href: "/mistakes", label: "Mistake Bank", Icon: ErrorOutlineIcon },
     { href: "/typing", label: "Typing Test", Icon: KeyboardIcon },

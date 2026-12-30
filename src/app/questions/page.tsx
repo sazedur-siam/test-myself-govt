@@ -1,11 +1,13 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
 import { AppShell } from "@/components/AppShell";
 import {
   BookmarkBorderIcon,
   BookmarkFilledIcon,
   BugReportIcon,
+  CategoryIcon,
   SearchIcon,
   SyncIcon,
   VisibilityIcon,
@@ -124,11 +126,20 @@ export default function QuestionBankPage() {
   return (
     <AppShell>
       <div className="space-y-6">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight">Question Bank</h1>
-          <p className="text-sm text-[var(--text-muted)]">
-            Browse &amp; study {total} bilingual MCQs with exam tags, code snippets, and explanations.
-          </p>
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h1 className="text-2xl font-bold tracking-tight">Question Bank</h1>
+            <p className="text-sm text-[var(--text-muted)]">
+              Browse &amp; study {total} bilingual MCQs with exam tags, code snippets, and explanations.
+            </p>
+          </div>
+          <Link
+            href="/topics"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border-2 border-blue-200 dark:border-blue-900 bg-[var(--bg-card)] text-xs font-semibold text-blue-700 dark:text-blue-300 hover:bg-blue-50 dark:hover:bg-blue-950/50 self-start"
+          >
+            <CategoryIcon sx={{ fontSize: 16 }} />
+            Topic-Wise View &amp; Exams
+          </Link>
         </div>
 
         <div className="rounded-xl bg-[var(--bg-card)] border-2 border-blue-200 dark:border-blue-900 border-t-4 border-t-blue-600 p-4 shadow-xs grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
