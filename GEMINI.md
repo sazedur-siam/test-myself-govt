@@ -107,10 +107,13 @@ g:\Projects\test-myself-govt\
     │   ├── seed-questions-bcs-prelim-2026.ts        # 50th BCS Prelim 2026 + 47th–40th BCS + Researched BPSC AP (32 Qs)
     │   ├── seed-questions-buet-pattern.ts           # BUET Pattern (BCIC AP 2025, BPDB, BTCL, PGCB, DESCO + researched) (36 Qs)
     │   ├── seed-questions-model-tests.ts            # Solved & verified Model Tests 01–10 Marathon pack (40 Qs)
+    │   ├── seed-questions-non-dept-2024.ts          # 2024–25 Bank/Grade 9–11 Non-Dept (Bangla, GK, Eng, Math) (50 Qs)
+    │   ├── seed-questions-nondept-top-part1.ts      # Top 50 Bangla, Top 50 Bangladesh Affairs, Top 50 Intl Affairs (150 Qs)
+    │   ├── seed-questions-nondept-top-part2.ts      # Top 50 Math, Top 50 English, Top 50 GK & Basic IT (150 Qs)
     │   ├── seed-questions-cse.ts          # Researched Track A CSE/IT (21 Qs)
     │   ├── seed-questions-ops.ts          # Researched Track B Computer Operator/Typist (12 Qs)
     │   ├── seed-questions-general.ts      # Researched Track C Strict Grade 9–11 General (23 Qs)
-    │   └── seed-runner.ts                 # Idempotent upserter (Admin/Super Admin + Subjects + 943 Qs + 18 Notes + 26 Preset Tests)
+    │   └── seed-runner.ts                 # Idempotent upserter (Admin/Super Admin + Subjects + 1,293 Qs + 18 Notes + 33 Preset Tests)
     ├── components/
     │   ├── AppShell.tsx                # Sidebar navigation, RBAC links, theme toggle
     │   ├── Icons.tsx                   # Central Material UI icon exports (subpath tree-shaken)

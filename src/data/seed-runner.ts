@@ -34,6 +34,17 @@ import { SEED_QUESTIONS_JAVA_RESEARCHED } from "./seed-questions-java-researched
 import { SEED_QUESTIONS_MIST_NONTECH_ALL } from "./seed-questions-mist-nontech";
 import { SEED_QUESTIONS_MIST_TECH_ALL } from "./seed-questions-mist-past-tech";
 import { SEED_QUESTIONS_MODEL_TESTS } from "./seed-questions-model-tests";
+import { SEED_QUESTIONS_NON_DEPT_2024 } from "./seed-questions-non-dept-2024";
+import {
+  SEED_TOP_50_BANGLA,
+  SEED_TOP_50_BD_AFFAIRS,
+  SEED_TOP_50_INTL_AFFAIRS,
+} from "./seed-questions-nondept-top-part1";
+import {
+  SEED_TOP_50_ENGLISH,
+  SEED_TOP_50_GK_BASIC_IT,
+  SEED_TOP_50_MATH,
+} from "./seed-questions-nondept-top-part2";
 import { SEED_QUESTIONS_OPS } from "./seed-questions-ops";
 import { SEED_QUESTIONS_OS_LINUX_BOOK } from "./seed-questions-os-linux-book";
 import { SEED_QUESTIONS_OS_LINUX_RESEARCHED } from "./seed-questions-os-linux-researched";
@@ -129,6 +140,13 @@ export async function runSeed() {
     ...SEED_QUESTIONS_BCS_PRELIM_2026,
     ...SEED_QUESTIONS_BUET_PATTERN,
     ...SEED_QUESTIONS_MODEL_TESTS,
+    ...SEED_QUESTIONS_NON_DEPT_2024,
+    ...SEED_TOP_50_BANGLA,
+    ...SEED_TOP_50_BD_AFFAIRS,
+    ...SEED_TOP_50_INTL_AFFAIRS,
+    ...SEED_TOP_50_MATH,
+    ...SEED_TOP_50_ENGLISH,
+    ...SEED_TOP_50_GK_BASIC_IT,
     ...SEED_QUESTIONS_CSE,
     ...SEED_QUESTIONS_OPS,
     ...SEED_QUESTIONS_GENERAL,
@@ -966,6 +984,161 @@ export async function runSeed() {
           title: "Core CSE & IT Full Mock Marathon (40 Verified MCQs)",
           subjectSlug: "dsa",
           questionIds: pickBy((q) => q.sourceCategory === "chapter_model_test", 40),
+        },
+      ],
+    },
+    {
+      slug: "bank-non-dept-general-02",
+      title: "Bank & Grade 9–11 Non-Departmental — Full Drill #02 (2024–2025)",
+      titleBn: "ব্যাংক ও ৯ম–১১তম গ্রেড নন-ডিপার্টমেন্টাল (বাংলা, ইংরেজি, গণিত, জিকে) — ড্রিল ০২",
+      description:
+        "50 verified 2024–2025 Combined Bank SO, Janata Bank PLC, IBB PLC & DBBL PLC Non-Departmental MCQs across Bangla, English, General Knowledge, Science & Math.",
+      trackSlug: "general-9-11" as const,
+      examPattern: "bank" as const,
+      examType: "preset_model_test" as const,
+      durationMinutes: 40,
+      markPerQuestion: 1,
+      negativeMarkPerWrong: 0.25,
+      passPercentage: 50,
+      shuffleQuestions: false,
+      sections: [
+        {
+          title: "Bangla & English (26 MCQs)",
+          subjectSlug: "bangla",
+          questionIds: [
+            ...pickBy(
+              (q) => q.examPattern === "bank" && q.subjectSlug === "bangla",
+              14
+            ),
+            ...pickBy(
+              (q) => q.examPattern === "bank" && q.subjectSlug === "english",
+              12
+            ),
+          ],
+        },
+        {
+          title: "GK, International, Science & Mathematics (24 MCQs)",
+          subjectSlug: "general-math",
+          questionIds: [
+            ...pickBy(
+              (q) =>
+                q.examPattern === "bank" &&
+                ["bangladesh-affairs", "international-affairs", "general-science"].includes(
+                  q.subjectSlug
+                ),
+              14
+            ),
+            ...pickBy(
+              (q) => q.examPattern === "bank" && q.subjectSlug === "general-math",
+              10
+            ),
+          ],
+        },
+      ],
+    },
+    {
+      slug: "top-50-bangla-model-test",
+      title: "Top 50 Bangla (Grammar & Literature) — Chapter Model Test",
+      titleBn: "শীর্ষ ৫০ বাংলা (ব্যাকরণ ও সাহিত্য) — অধ্যায়ভিত্তিক মডেল টেস্ট",
+      description: "High-yield Bangla grammar, spelling, sandhi, samas, karok, idioms, and classic literature MCQs.",
+      trackSlug: "general-9-11" as const,
+      examPattern: "general_9_11" as const,
+      examType: "chapter_model_test" as const,
+      durationMinutes: 35,
+      markPerQuestion: 1,
+      negativeMarkPerWrong: 0.25,
+      passPercentage: 50,
+      shuffleQuestions: false,
+      sections: [{ title: "Bangla Grammar & Literature", subjectSlug: "bangla", questionIds: pickBy((q) => q.subjectSlug === "bangla", 50) }],
+    },
+    {
+      slug: "top-50-bangladesh-affairs-test",
+      title: "Top 50 Bangladesh Affairs (2025–2026 & Core) — Chapter Model Test",
+      titleBn: "শীর্ষ ৫০ বাংলাদেশ বিষয়াবলি (সাম্প্রতিক ও মৌলিক) — মডেল টেস্ট",
+      description: "Latest 2025–2026 Bangladesh affairs, Constitution, Liberation War, Mega Projects, Geography & Heritage.",
+      trackSlug: "general-9-11" as const,
+      examPattern: "general_9_11" as const,
+      examType: "chapter_model_test" as const,
+      durationMinutes: 35,
+      markPerQuestion: 1,
+      negativeMarkPerWrong: 0.25,
+      passPercentage: 50,
+      shuffleQuestions: false,
+      sections: [{ title: "Bangladesh Affairs", subjectSlug: "bangladesh-affairs", questionIds: pickBy((q) => q.subjectSlug === "bangladesh-affairs", 50) }],
+    },
+    {
+      slug: "top-50-international-affairs-test",
+      title: "Top 50 International Affairs (2025–2026 & Core) — Chapter Model Test",
+      titleBn: "শীর্ষ ৫০ আন্তর্জাতিক বিষয়াবলি (সাম্প্রতিক ও মৌলিক) — মডেল টেস্ট",
+      description: "Nobel prizes, global summits (COP30/31, BRICS, G20), ASEAN/UN, straits, capitals, currencies & boundary lines.",
+      trackSlug: "general-9-11" as const,
+      examPattern: "general_9_11" as const,
+      examType: "chapter_model_test" as const,
+      durationMinutes: 35,
+      markPerQuestion: 1,
+      negativeMarkPerWrong: 0.25,
+      passPercentage: 50,
+      shuffleQuestions: false,
+      sections: [{ title: "International Affairs", subjectSlug: "international-affairs", questionIds: pickBy((q) => q.subjectSlug === "international-affairs", 50) }],
+    },
+    {
+      slug: "top-50-general-math-test",
+      title: "Top 50 General Mathematics — Chapter Model Test",
+      titleBn: "শীর্ষ ৫০ সাধারণ গণিত — অধ্যায়ভিত্তিক মডেল টেস্ট",
+      description: "Percentage, profit-loss, interest, ratio, averages, work/pipes, trains, algebra, logs, sets, probability & geometry.",
+      trackSlug: "general-9-11" as const,
+      examPattern: "general_9_11" as const,
+      examType: "chapter_model_test" as const,
+      durationMinutes: 45,
+      markPerQuestion: 1,
+      negativeMarkPerWrong: 0.25,
+      passPercentage: 50,
+      shuffleQuestions: false,
+      sections: [{ title: "General Mathematics", subjectSlug: "general-math", questionIds: pickBy((q) => q.subjectSlug === "general-math", 50) }],
+    },
+    {
+      slug: "top-50-english-test",
+      title: "Top 50 English (Grammar, Vocab, Idioms & Voice) — Chapter Model Test",
+      titleBn: "শীর্ষ ৫০ ইংরেজি (ব্যাকরণ, ভোকাবুলারি ও ইডিয়মস) — মডেল টেস্ট",
+      description: "Prepositions, subject-verb agreement, conditionals, spelling, synonyms/antonyms, idioms, voice, narration & one-word substitution.",
+      trackSlug: "general-9-11" as const,
+      examPattern: "general_9_11" as const,
+      examType: "chapter_model_test" as const,
+      durationMinutes: 35,
+      markPerQuestion: 1,
+      negativeMarkPerWrong: 0.25,
+      passPercentage: 50,
+      shuffleQuestions: false,
+      sections: [{ title: "English Language & Grammar", subjectSlug: "english", questionIds: pickBy((q) => q.subjectSlug === "english", 50) }],
+    },
+    {
+      slug: "top-50-gk-basic-it-science-test",
+      title: "Top 50 Everyday Science & Basic IT — Chapter Model Test",
+      titleBn: "শীর্ষ ৫০ দৈনন্দিন বিজ্ঞান ও বেসিক আইটি — মডেল টেস্ট",
+      description: "SI units, instruments, chemistry, biology, astronomy, and essential Basic IT concepts shared across all govt job tracks.",
+      trackSlug: "general-9-11" as const,
+      examPattern: "general_9_11" as const,
+      examType: "chapter_model_test" as const,
+      durationMinutes: 30,
+      markPerQuestion: 1,
+      negativeMarkPerWrong: 0.25,
+      passPercentage: 50,
+      shuffleQuestions: false,
+      sections: [
+        {
+          title: "Everyday Science & Basic IT",
+          subjectSlug: "general-science",
+          questionIds: [
+            ...pickBy((q) => q.subjectSlug === "general-science", 25),
+            ...pickBy(
+              (q) =>
+                q.examPattern === "general_9_11" &&
+                ["computer-fundamentals", "ms-office-ict", "web-technology", "cyber-security"].includes(
+                  q.subjectSlug
+                ),
+              25
+            ),
+          ],
         },
       ],
     },
