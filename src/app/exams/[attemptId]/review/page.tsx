@@ -8,6 +8,7 @@ import {
   ArrowBackIcon,
   BookmarkBorderIcon,
   BookmarkFilledIcon,
+  BugReportIcon,
   CancelIcon,
   CheckCircleIcon,
   RemoveCircleIcon,
@@ -44,6 +45,11 @@ export default function ExamReviewPage() {
   const [loading, setLoading] = useState(true);
   const [noteDrafts, setNoteDrafts] = useState<Record<string, string>>({});
   const [savedNotice, setSavedNotice] = useState<string | null>(null);
+  const [reportingId, setReportingId] = useState<string | null>(null);
+  const [reportType, setReportType] = useState<"wrong_answer" | "typo" | "unclear_explanation">("wrong_answer");
+  const [reportDesc, setReportDesc] = useState("");
+  const [reportSuggested, setReportSuggested] = useState<"" | "A" | "B" | "C" | "D">("");
+  const [reportedNotice, setReportedNotice] = useState<string | null>(null);
 
   useEffect(() => {
     fetch(`/api/attempts/${attemptId}`)
@@ -96,6 +102,27 @@ export default function ExamReviewPage() {
     }
   };
 
+  const submitReport = async (qId: string) => {
+    if (!reportDesc.trim()) return;
+    const res = await fetch("/api/reports", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        questionId: qId,
+        issueType: reportType,
+        description: reportDesc,
+        suggestedCorrectKey: reportSuggested || null,
+      }),
+    });
+    if (res.ok) {
+      setReportingId(null);
+      setReportDesc("");
+      setReportSuggested("");
+      setReportedNotice(qId);
+      setTimeout(() => setReportedNotice(null), 2500);
+    }
+  };
+
   const filteredQuestions = questions.filter((q) => {
     if (filter === "wrong") return q.selectedKey !== null && q.selectedKey !== q.correctKey;
     if (filter === "skipped") return q.selectedKey === null;
@@ -126,7 +153,7 @@ export default function ExamReviewPage() {
             </Link>
           </div>
 
-          <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6">
+          <div className="m-card rounded-xl border-t-4 border-t-blue-600 p-6">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
               <div>
                 <div className="flex items-center gap-2">
@@ -258,7 +285,13 @@ export default function ExamReviewPage() {
               return (
                 <div
                   key={q.id}
-                  className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 space-y-4"
+                  className={`m-card rounded-xl border-l-4 ${
+                    isSkipped
+                      ? "border-l-slate-400"
+                      : isCorrect
+                      ? "border-l-green-600"
+                      : "border-l-red-600"
+                  } p-5 space-y-4`}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-2">
@@ -288,23 +321,87 @@ export default function ExamReviewPage() {
                       ))}
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={() => toggleBookmark(q.id, q.bookmarked)}
-                      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-xs cursor-pointer ${
-                        q.bookmarked
-                          ? "bg-blue-50 dark:bg-blue-950/50 border-blue-500 text-blue-600 dark:text-blue-400"
-                          : "border-[var(--border-subtle)]"
-                      }`}
-                    >
-                      {q.bookmarked ? (
-                        <BookmarkFilledIcon sx={{ fontSize: 15 }} />
-                      ) : (
-                        <BookmarkBorderIcon sx={{ fontSize: 15 }} />
-                      )}
-                      {q.bookmarked ? "Bookmarked" : "Bookmark"}
-                    </button>
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setReportingId((prev) => (prev === q.id ? null : q.id))
+                        }
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-[var(--border-subtle)] text-xs text-amber-700 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-950/40 cursor-pointer"
+                      >
+                        <BugReportIcon sx={{ fontSize: 15 }} />
+                        {reportedNotice === q.id ? "Reported!" : "Report Wrong"}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => toggleBookmark(q.id, q.bookmarked)}
+                        className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-xs cursor-pointer ${
+                          q.bookmarked
+                            ? "bg-blue-50 dark:bg-blue-950/50 border-blue-500 text-blue-600 dark:text-blue-400"
+                            : "border-[var(--border-subtle)]"
+                        }`}
+                      >
+                        {q.bookmarked ? (
+                          <BookmarkFilledIcon sx={{ fontSize: 15 }} />
+                        ) : (
+                          <BookmarkBorderIcon sx={{ fontSize: 15 }} />
+                        )}
+                        {q.bookmarked ? "Bookmarked" : "Bookmark"}
+                      </button>
+                    </div>
                   </div>
+
+                  {reportingId === q.id && (
+                    <div className="rounded-lg border border-amber-300 bg-amber-50/70 dark:bg-amber-950/30 p-3.5 space-y-2.5">
+                      <div className="text-xs font-bold text-amber-900 dark:text-amber-300">
+                        Report Wrong Answer / Typo to Super Admin
+                      </div>
+                      <div className="grid sm:grid-cols-2 gap-2">
+                        <select
+                          value={reportType}
+                          onChange={(e) =>
+                            setReportType(
+                              e.target.value as "wrong_answer" | "typo" | "unclear_explanation"
+                            )
+                          }
+                          className="px-2.5 py-1.5 rounded border border-[var(--border-subtle)] bg-[var(--bg-card)] text-xs"
+                        >
+                          <option value="wrong_answer">Wrong Correct Answer</option>
+                          <option value="typo">Typo / Formatting Error</option>
+                          <option value="unclear_explanation">Unclear Explanation</option>
+                        </select>
+                        <select
+                          value={reportSuggested}
+                          onChange={(e) =>
+                            setReportSuggested(e.target.value as "" | "A" | "B" | "C" | "D")
+                          }
+                          className="px-2.5 py-1.5 rounded border border-[var(--border-subtle)] bg-[var(--bg-card)] text-xs"
+                        >
+                          <option value="">Suggested Answer (optional)</option>
+                          <option value="A">Option A</option>
+                          <option value="B">Option B</option>
+                          <option value="C">Option C</option>
+                          <option value="D">Option D</option>
+                        </select>
+                      </div>
+                      <div className="flex gap-2">
+                        <input
+                          type="text"
+                          value={reportDesc}
+                          onChange={(e) => setReportDesc(e.target.value)}
+                          placeholder="Briefly explain what is wrong..."
+                          className="flex-1 px-2.5 py-1.5 rounded border border-[var(--border-subtle)] bg-[var(--bg-card)] text-xs"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => submitReport(q.id)}
+                          className="px-3.5 py-1.5 rounded bg-amber-600 text-white text-xs font-semibold hover:bg-amber-700 cursor-pointer"
+                        >
+                          Send
+                        </button>
+                      </div>
+                    </div>
+                  )}
 
                   <div className="font-semibold text-base">
                     <MarkdownRenderer content={q.stem.markdown} />

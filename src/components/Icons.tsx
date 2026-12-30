@@ -10,7 +10,13 @@ export { default as AutoAwesomeIcon } from "@mui/icons-material/AutoAwesomeOutli
 export { default as BackspaceIcon } from "@mui/icons-material/BackspaceOutlined";
 export { default as BookmarkBorderIcon } from "@mui/icons-material/BookmarkBorder";
 export { default as BookmarkFilledIcon } from "@mui/icons-material/Bookmark";
+export { default as BugReportIcon } from "@mui/icons-material/BugReportOutlined";
 export { default as CancelIcon } from "@mui/icons-material/CancelOutlined";
+export { default as EditIcon } from "@mui/icons-material/EditOutlined";
+export { default as LockOpenIcon } from "@mui/icons-material/LockOpenOutlined";
+export { default as ManageAccountsIcon } from "@mui/icons-material/ManageAccountsOutlined";
+export { default as PersonAddIcon } from "@mui/icons-material/PersonAddOutlined";
+export { default as SupervisorAccountIcon } from "@mui/icons-material/SupervisorAccountOutlined";
 export { default as CheckCircleIcon } from "@mui/icons-material/CheckCircleOutlined";
 export { default as CheckIcon } from "@mui/icons-material/Check";
 export { default as ChevronLeftIcon } from "@mui/icons-material/ChevronLeft";

@@ -7,10 +7,6 @@ import {
   BackspaceIcon,
   BookmarkBorderIcon,
   BookmarkFilledIcon,
-  CancelIcon,
-  CheckCircleIcon,
-  ChevronLeftIcon,
-  ChevronRightIcon,
   FlagFilledIcon,
   FlagIcon,
   SendIcon,
@@ -36,8 +32,6 @@ interface ExamQuestion {
   selectedKey: "A" | "B" | "C" | "D" | null;
   flagged: boolean;
   bookmarked: boolean;
-  correctKey?: "A" | "B" | "C" | "D";
-  explanation?: { markdown: string };
 }
 
 interface AttemptMeta {
@@ -74,7 +68,6 @@ export default function ExamHallPage() {
 
   const [attempt, setAttempt] = useState<AttemptMeta | null>(null);
   const [questions, setQuestions] = useState<ExamQuestion[]>([]);
-  const [currentIdx, setCurrentIdx] = useState(0);
   const [secondsLeft, setSecondsLeft] = useState<number>(0);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
@@ -130,8 +123,9 @@ export default function ExamHallPage() {
     }
   }, [attemptId, router, submitting]);
 
+  // Strict countdown timer enforced for BOTH Main Exam and Practice Test
   useEffect(() => {
-    if (!attempt || attempt.mode !== "exam" || attempt.status !== "in_progress") return;
+    if (!attempt || attempt.status !== "in_progress") return;
     const interval = setInterval(() => {
       setSecondsLeft((prev) => {
         if (prev <= 1) {
@@ -148,93 +142,59 @@ export default function ExamHallPage() {
     return () => clearInterval(interval);
   }, [attempt, handleSubmit]);
 
-  const currentQ = questions[currentIdx];
-
   const selectOption = useCallback(
-    async (key: "A" | "B" | "C" | "D" | null) => {
-      if (!currentQ || !attempt) return;
-      if (attempt.mode === "practice" && currentQ.correctKey) return;
-
+    async (questionId: string, key: "A" | "B" | "C" | "D" | null) => {
       setQuestions((prev) =>
-        prev.map((q, i) => (i === currentIdx ? { ...q, selectedKey: key } : q))
+        prev.map((q) => (q.id === questionId ? { ...q, selectedKey: key } : q))
       );
 
-      const res = await fetch(`/api/attempts/${attemptId}/answer`, {
+      await fetch(`/api/attempts/${attemptId}/answer`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ questionId: currentQ.id, selectedKey: key }),
+        body: JSON.stringify({ questionId, selectedKey: key }),
       });
-
-      if (res.ok) {
-        const json = await res.json();
-        if (json.practiceFeedback) {
-          setQuestions((prev) =>
-            prev.map((q, i) =>
-              i === currentIdx
-                ? {
-                    ...q,
-                    correctKey: json.practiceFeedback.correctKey,
-                    explanation: json.practiceFeedback.explanation,
-                  }
-                : q
-            )
-          );
-        }
-      }
     },
-    [attempt, attemptId, currentIdx, currentQ]
+    [attemptId]
   );
 
-  const toggleFlag = useCallback(async () => {
-    if (!currentQ) return;
-    const nextFlag = !currentQ.flagged;
-    setQuestions((prev) =>
-      prev.map((q, i) => (i === currentIdx ? { ...q, flagged: nextFlag } : q))
-    );
-    await fetch(`/api/attempts/${attemptId}/answer`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ questionId: currentQ.id, flagged: nextFlag }),
-    });
-  }, [attemptId, currentIdx, currentQ]);
+  const toggleFlag = useCallback(
+    async (questionId: string, currentFlag: boolean) => {
+      const nextFlag = !currentFlag;
+      setQuestions((prev) =>
+        prev.map((q) => (q.id === questionId ? { ...q, flagged: nextFlag } : q))
+      );
+      await fetch(`/api/attempts/${attemptId}/answer`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ questionId, flagged: nextFlag }),
+      });
+    },
+    [attemptId]
+  );
 
-  const toggleBookmark = async () => {
-    if (!currentQ) return;
-    const nextBm = !currentQ.bookmarked;
+  const toggleBookmark = async (questionId: string, currentBm: boolean) => {
+    const nextBm = !currentBm;
     setQuestions((prev) =>
-      prev.map((q, i) => (i === currentIdx ? { ...q, bookmarked: nextBm } : q))
+      prev.map((q) => (q.id === questionId ? { ...q, bookmarked: nextBm } : q))
     );
     await fetch("/api/progress/bookmark", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ questionId: currentQ.id, bookmarked: nextBm }),
+      body: JSON.stringify({ questionId, bookmarked: nextBm }),
     });
   };
 
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (showConfirm || !currentQ) return;
-      if (
-        document.activeElement?.tagName === "INPUT" ||
-        document.activeElement?.tagName === "TEXTAREA"
-      ) {
-        return;
-      }
-      const k = e.key.toLowerCase();
-      if (k === "1" || k === "a") void selectOption("A");
-      else if (k === "2" || k === "b") void selectOption("B");
-      else if (k === "3" || k === "c") void selectOption("C");
-      else if (k === "4" || k === "d") void selectOption("D");
-      else if (k === "f") void toggleFlag();
-      else if (k === "arrowright" || k === "n") {
-        setCurrentIdx((i) => Math.min(questions.length - 1, i + 1));
-      } else if (k === "arrowleft" || k === "p") {
-        setCurrentIdx((i) => Math.max(0, i - 1));
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [currentQ, questions.length, selectOption, showConfirm, toggleFlag]);
+  const scrollToQuestion = (idx: number) => {
+    const el = document.getElementById(`question-card-${idx}`);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  };
+
+  const jumpNextUnanswered = () => {
+    const idx = questions.findIndex((q) => q.selectedKey === null);
+    if (idx >= 0) scrollToQuestion(idx);
+  };
 
   const stats = useMemo(() => {
     const answered = questions.filter((q) => q.selectedKey !== null).length;
@@ -245,12 +205,12 @@ export default function ExamHallPage() {
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-[var(--bg-page)] gap-2 text-sm text-[var(--text-muted)]">
-        <SyncIcon fontSize="small" className="animate-spin" /> Preparing exam hall...
+        <SyncIcon fontSize="small" className="animate-spin" /> Preparing full exam paper...
       </div>
     );
   }
 
-  if (error || !attempt || !currentQ) {
+  if (error || !attempt || questions.length === 0) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-[var(--bg-page)] p-6 text-center">
         <p className="text-red-600 font-semibold">{error || "Attempt unavailable"}</p>
@@ -265,44 +225,46 @@ export default function ExamHallPage() {
     );
   }
 
-  const timerDanger = attempt.mode === "exam" && secondsLeft <= 60;
-  const timerWarn = attempt.mode === "exam" && secondsLeft > 60 && secondsLeft <= 300;
-  const useBanglaOptLabels = currentQ.language === "bn";
+  const timerDanger = secondsLeft <= 60;
+  const timerWarn = secondsLeft > 60 && secondsLeft <= 300;
 
   return (
     <div className="min-h-screen bg-[var(--bg-page)] text-[var(--text-main)] flex flex-col">
-      {/* Clean Flat Top Bar */}
-      <header className="sticky top-0 z-30 border-b border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      {/* Sticky Exam Top Bar — Timer Enforced for BOTH Main & Practice */}
+      <header className="sticky top-0 z-30 border-b-2 border-blue-600 bg-[var(--bg-card)] px-4 sm:px-6 h-16 flex items-center justify-between gap-3 shadow-xs">
         <div className="min-w-0">
-          <div className="text-sm font-bold truncate">{attempt.title}</div>
-          <div className="text-xs text-[var(--text-muted)] flex items-center gap-2">
-            <span className="capitalize font-semibold text-blue-600 dark:text-blue-400">
-              {attempt.mode} mode
+          <div className="text-sm sm:text-base font-bold truncate">{attempt.title}</div>
+          <div className="text-xs text-[var(--text-muted)] flex flex-wrap items-center gap-2">
+            <span
+              className={`px-2 py-0.5 rounded font-semibold text-[11px] ${
+                attempt.mode === "exam"
+                  ? "bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300"
+                  : "bg-teal-100 text-teal-800 dark:bg-teal-950 dark:text-teal-300"
+              }`}
+            >
+              {attempt.mode === "exam" ? "Main Exam" : "Timed Practice"}
             </span>
-            <span>•</span>
             <span>Neg: -{attempt.negativeMarkPerWrong}</span>
             <span>•</span>
-            <span>
-              {stats.answered}/{questions.length} answered
+            <span className="font-mono-code font-semibold text-[var(--text-main)]">
+              {stats.answered}/{questions.length} Answered
             </span>
           </div>
         </div>
 
-        <div className="flex items-center gap-3 shrink-0">
-          {attempt.mode === "exam" && (
-            <div
-              className={`px-3 py-1.5 rounded-lg font-mono-code text-sm font-bold flex items-center gap-1.5 border ${
-                timerDanger
-                  ? "bg-red-50 dark:bg-red-950/50 border-red-400 text-red-700 dark:text-red-300"
-                  : timerWarn
-                  ? "bg-amber-50 dark:bg-amber-950/50 border-amber-400 text-amber-800 dark:text-amber-300"
-                  : "bg-[var(--bg-subtle)] border-[var(--border-subtle)]"
-              }`}
-            >
-              <AccessTimeIcon sx={{ fontSize: 17 }} />
-              {formatTimer(secondsLeft)}
-            </div>
-          )}
+        <div className="flex items-center gap-2.5 shrink-0">
+          <div
+            className={`px-3 py-1.5 rounded-lg font-mono-code text-sm font-bold flex items-center gap-1.5 border-2 ${
+              timerDanger
+                ? "bg-red-50 dark:bg-red-950/60 border-red-500 text-red-700 dark:text-red-300"
+                : timerWarn
+                ? "bg-amber-50 dark:bg-amber-950/60 border-amber-500 text-amber-800 dark:text-amber-300"
+                : "bg-blue-50 dark:bg-blue-950/40 border-blue-300 dark:border-blue-800 text-blue-800 dark:text-blue-200"
+            }`}
+          >
+            <AccessTimeIcon sx={{ fontSize: 17 }} />
+            {formatTimer(secondsLeft)}
+          </div>
 
           <button
             type="button"
@@ -316,203 +278,195 @@ export default function ExamHallPage() {
         </div>
       </header>
 
-      {/* Main 2-Column Exam Workspace */}
-      <div className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-7 grid lg:grid-cols-[1fr_270px] gap-6 items-start">
-        {/* Question Reading Card */}
-        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 sm:p-8">
-          <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[var(--border-subtle)]">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="px-2.5 py-1 rounded-md bg-blue-600 text-white font-mono-code text-xs font-bold">
-                Q {currentIdx + 1} / {questions.length}
-              </span>
-              <span className="px-2.5 py-1 rounded-md bg-[var(--bg-subtle)] text-xs font-medium text-[var(--text-muted)]">
-                {currentQ.subjectSlug}
-              </span>
-              {currentQ.examTags?.map((tag) => (
-                <span
-                  key={tag.raw}
-                  className="px-2 py-0.5 rounded bg-[var(--bg-subtle)] text-[var(--text-muted)] text-xs font-medium"
-                >
-                  [{tag.raw}]
-                </span>
-              ))}
-            </div>
-
-            <div className="flex items-center gap-1.5">
+      {/* Main 2-Column Workspace: All Questions Stacked on Left + Sticky Navigator on Right */}
+      <div className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 grid lg:grid-cols-[1fr_270px] gap-6 items-start">
+        <div className="space-y-5">
+          {/* Instruction Info Strip */}
+          <div className="m-card rounded-xl p-4 border-l-4 border-l-blue-600 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-muted)]">
+            <span>
+              All <strong>{questions.length}</strong> questions are shown below. Answers and explanations stay hidden until you click <strong>Submit</strong> (or when the timer reaches 00:00).
+            </span>
+            {stats.unanswered > 0 && (
               <button
                 type="button"
-                onClick={toggleFlag}
-                className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border text-xs font-medium transition-colors cursor-pointer ${
-                  currentQ.flagged
-                    ? "bg-amber-50 dark:bg-amber-950/50 border-amber-400 text-amber-800 dark:text-amber-300"
-                    : "border-[var(--border-subtle)] hover:bg-[var(--bg-subtle)]"
-                }`}
+                onClick={jumpNextUnanswered}
+                className="font-semibold text-blue-600 dark:text-blue-400 hover:underline cursor-pointer shrink-0"
               >
-                {currentQ.flagged ? (
-                  <FlagFilledIcon sx={{ fontSize: 16 }} />
-                ) : (
-                  <FlagIcon sx={{ fontSize: 16 }} />
-                )}
-                {currentQ.flagged ? "Flagged" : "Flag"}
+                Jump to unanswered →
               </button>
-              <button
-                type="button"
-                onClick={toggleBookmark}
-                className={`p-1.5 rounded-lg border transition-colors cursor-pointer ${
-                  currentQ.bookmarked
-                    ? "bg-blue-50 dark:bg-blue-950/50 border-blue-500 text-blue-600 dark:text-blue-400"
-                    : "border-[var(--border-subtle)] hover:bg-[var(--bg-subtle)]"
-                }`}
-                title="Bookmark question"
-              >
-                {currentQ.bookmarked ? (
-                  <BookmarkFilledIcon sx={{ fontSize: 18 }} />
-                ) : (
-                  <BookmarkBorderIcon sx={{ fontSize: 18 }} />
-                )}
-              </button>
-            </div>
+            )}
           </div>
 
-          {/* Stem — Crisp, Generous Reading Size */}
-          <div className="mt-6 text-lg font-semibold leading-relaxed">
-            <MarkdownRenderer content={currentQ.stem.markdown} />
-          </div>
+          {/* All Questions Rendered At Once */}
+          {questions.map((q, idx) => {
+            const useBanglaOptLabels = q.language === "bn";
+            const leftBorder = q.flagged
+              ? "border-l-amber-500"
+              : q.selectedKey
+              ? "border-l-blue-600"
+              : "border-l-slate-300 dark:border-l-slate-600";
 
-          {currentQ.stem.code && (
-            <pre className="mt-4 p-4 rounded-lg bg-slate-900 text-slate-100 text-xs sm:text-sm font-mono-code overflow-x-auto">
-              <code>{currentQ.stem.code}</code>
-            </pre>
-          )}
-
-          {/* Options */}
-          <div className="mt-6 space-y-3">
-            {currentQ.options.map((opt) => {
-              const isSelected = currentQ.selectedKey === opt.key;
-              const revealed = Boolean(currentQ.correctKey);
-              const isRight = revealed && currentQ.correctKey === opt.key;
-              const isWrongSelection = revealed && isSelected && !isRight;
-
-              let styleClass =
-                "border-[var(--border-subtle)] bg-[var(--bg-page)] hover:border-blue-500";
-              if (isRight) {
-                styleClass =
-                  "border-green-600 bg-green-50 dark:bg-green-950/40";
-              } else if (isWrongSelection) {
-                styleClass =
-                  "border-red-500 bg-red-50 dark:bg-red-950/40";
-              } else if (isSelected) {
-                styleClass =
-                  "border-blue-600 bg-blue-50 dark:bg-blue-950/40";
-              }
-
-              return (
-                <button
-                  key={opt.key}
-                  type="button"
-                  onClick={() => selectOption(opt.key)}
-                  className={`w-full text-left p-4 rounded-lg border transition-colors flex items-start gap-3.5 cursor-pointer ${styleClass}`}
-                >
-                  <span
-                    className={`h-7 w-7 rounded-md shrink-0 flex items-center justify-center text-xs font-bold font-mono-code ${
-                      isRight
-                        ? "bg-green-600 text-white"
-                        : isWrongSelection
-                        ? "bg-red-600 text-white"
-                        : isSelected
-                        ? "bg-blue-600 text-white"
-                        : "bg-[var(--bg-card)] border border-[var(--border-subtle)]"
-                    }`}
-                  >
-                    {useBanglaOptLabels ? BN_LABELS[opt.key] : opt.key}
-                  </span>
-                  <div className="flex-1 text-base pt-0.5">
-                    <MarkdownRenderer content={opt.markdown} inline />
+            return (
+              <article
+                key={q.id}
+                id={`question-card-${idx}`}
+                className={`m-card rounded-xl border-l-4 ${leftBorder} p-5 sm:p-6 scroll-mt-24`}
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-3.5 border-b border-[var(--border-subtle)]">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span
+                      className={`px-2.5 py-0.5 rounded font-mono-code text-xs font-bold ${
+                        q.selectedKey
+                          ? "bg-blue-600 text-white"
+                          : "bg-slate-200 dark:bg-slate-700 text-[var(--text-main)]"
+                      }`}
+                    >
+                      Q {idx + 1}
+                    </span>
+                    <span className="px-2 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 text-xs font-medium">
+                      {q.subjectSlug}
+                    </span>
+                    {q.examTags?.map((tag) => (
+                      <span
+                        key={tag.raw}
+                        className="px-2 py-0.5 rounded bg-[var(--bg-subtle)] text-[var(--text-muted)] text-xs font-medium"
+                      >
+                        [{tag.raw}]
+                      </span>
+                    ))}
                   </div>
-                  {isRight && (
-                    <CheckCircleIcon sx={{ fontSize: 20 }} className="text-green-600 shrink-0 mt-0.5" />
-                  )}
-                  {isWrongSelection && (
-                    <CancelIcon sx={{ fontSize: 20 }} className="text-red-600 shrink-0 mt-0.5" />
-                  )}
-                </button>
-              );
-            })}
-          </div>
 
-          {/* Instant Practice Explanation */}
-          {attempt.mode === "practice" && currentQ.correctKey && (
-            <div className="mt-6 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-4">
-              <div className="text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400 mb-2">
-                Answer: {currentQ.correctKey} • Explanation / ব্যাখ্যা
-              </div>
-              <div className="text-sm">
-                <MarkdownRenderer
-                  content={
-                    currentQ.explanation?.markdown ||
-                    "No additional explanation provided."
-                  }
-                />
-              </div>
+                  <div className="flex items-center gap-1.5">
+                    {q.selectedKey && (
+                      <button
+                        type="button"
+                        onClick={() => selectOption(q.id, null)}
+                        className="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-[var(--border-subtle)] text-xs text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] cursor-pointer"
+                        title="Clear selection"
+                      >
+                        <BackspaceIcon sx={{ fontSize: 14 }} /> Clear
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => toggleFlag(q.id, q.flagged)}
+                      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md border text-xs font-medium transition-colors cursor-pointer ${
+                        q.flagged
+                          ? "bg-amber-50 dark:bg-amber-950/50 border-amber-400 text-amber-800 dark:text-amber-300"
+                          : "border-[var(--border-subtle)] hover:bg-[var(--bg-subtle)]"
+                      }`}
+                    >
+                      {q.flagged ? (
+                        <FlagFilledIcon sx={{ fontSize: 15 }} />
+                      ) : (
+                        <FlagIcon sx={{ fontSize: 15 }} />
+                      )}
+                      {q.flagged ? "Flagged" : "Flag"}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => toggleBookmark(q.id, q.bookmarked)}
+                      className={`p-1 rounded-md border transition-colors cursor-pointer ${
+                        q.bookmarked
+                          ? "bg-blue-50 dark:bg-blue-950/50 border-blue-500 text-blue-600 dark:text-blue-400"
+                          : "border-[var(--border-subtle)] hover:bg-[var(--bg-subtle)]"
+                      }`}
+                      title="Bookmark question"
+                    >
+                      {q.bookmarked ? (
+                        <BookmarkFilledIcon sx={{ fontSize: 17 }} />
+                      ) : (
+                        <BookmarkBorderIcon sx={{ fontSize: 17 }} />
+                      )}
+                    </button>
+                  </div>
+                </div>
+
+                {/* Stem */}
+                <div className="mt-4 text-base sm:text-[17px] font-semibold leading-relaxed">
+                  <MarkdownRenderer content={q.stem.markdown} />
+                </div>
+
+                {q.stem.code && (
+                  <pre className="mt-3 p-3.5 rounded-lg bg-slate-900 text-slate-100 text-xs sm:text-sm font-mono-code overflow-x-auto">
+                    <code>{q.stem.code}</code>
+                  </pre>
+                )}
+
+                {/* 4 Options — 2x2 grid on larger screens for crisp full-sheet readability */}
+                <div className="mt-4 grid sm:grid-cols-2 gap-2.5">
+                  {q.options.map((opt) => {
+                    const isSelected = q.selectedKey === opt.key;
+                    return (
+                      <button
+                        key={opt.key}
+                        type="button"
+                        onClick={() => selectOption(q.id, opt.key)}
+                        className={`w-full text-left p-3.5 rounded-lg border transition-colors flex items-start gap-3 cursor-pointer ${
+                          isSelected
+                            ? "border-blue-600 bg-blue-50 dark:bg-blue-950/50 ring-1 ring-blue-600"
+                            : "border-[var(--border-subtle)] bg-[var(--bg-page)] hover:border-blue-400"
+                        }`}
+                      >
+                        <span
+                          className={`h-6 w-6 rounded shrink-0 flex items-center justify-center text-xs font-bold font-mono-code ${
+                            isSelected
+                              ? "bg-blue-600 text-white"
+                              : "bg-[var(--bg-card)] border border-[var(--border-subtle)]"
+                          }`}
+                        >
+                          {useBanglaOptLabels ? BN_LABELS[opt.key] : opt.key}
+                        </span>
+                        <div className="flex-1 text-sm sm:text-[15px]">
+                          <MarkdownRenderer content={opt.markdown} inline />
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </article>
+            );
+          })}
+
+          {/* End-of-Sheet Submit Bar */}
+          <div className="m-card rounded-xl border-t-4 border-t-blue-600 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div className="font-bold text-base">Finished answering?</div>
+              <p className="text-xs text-[var(--text-muted)] mt-0.5">
+                Answered <strong>{stats.answered}</strong> of{" "}
+                <strong>{questions.length}</strong> ({stats.unanswered} skipped,{" "}
+                {stats.flagged} flagged). Click Submit to view your scorecard and full explanations.
+              </p>
             </div>
-          )}
-
-          {/* Bottom Controls */}
-          <div className="mt-7 pt-5 border-t border-[var(--border-subtle)] flex items-center justify-between gap-2">
             <button
               type="button"
-              disabled={currentIdx === 0}
-              onClick={() => setCurrentIdx((i) => Math.max(0, i - 1))}
-              className="inline-flex items-center gap-1 px-4 py-2 rounded-lg border border-[var(--border-subtle)] text-xs font-semibold hover:bg-[var(--bg-subtle)] disabled:opacity-40 cursor-pointer"
+              onClick={() => setShowConfirm(true)}
+              disabled={submitting}
+              className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 disabled:opacity-60 cursor-pointer shrink-0"
             >
-              <ChevronLeftIcon sx={{ fontSize: 18 }} /> Previous
+              <SendIcon sx={{ fontSize: 16 }} />
+              Submit All Answers
             </button>
-
-            {attempt.mode === "exam" && currentQ.selectedKey && (
-              <button
-                type="button"
-                onClick={() => selectOption(null)}
-                className="inline-flex items-center gap-1 px-3 py-2 rounded-lg text-xs font-medium text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] cursor-pointer"
-              >
-                <BackspaceIcon sx={{ fontSize: 15 }} /> Clear
-              </button>
-            )}
-
-            {currentIdx < questions.length - 1 ? (
-              <button
-                type="button"
-                onClick={() =>
-                  setCurrentIdx((i) => Math.min(questions.length - 1, i + 1))
-                }
-                className="inline-flex items-center gap-1 px-4 py-2 rounded-lg bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 cursor-pointer"
-              >
-                Next <ChevronRightIcon sx={{ fontSize: 18 }} />
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={() => setShowConfirm(true)}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 cursor-pointer"
-              >
-                Finish &amp; Submit <SendIcon sx={{ fontSize: 15 }} />
-              </button>
-            )}
           </div>
         </div>
 
-        {/* Right Column: Question Palette */}
-        <aside className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 sticky top-22">
-          <div className="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)] mb-3">
-            Question Palette
+        {/* Sticky Right Column: Full-Sheet Question Navigator */}
+        <aside className="m-card rounded-xl border-t-4 border-t-indigo-600 p-5 sticky top-22">
+          <div className="flex items-center justify-between mb-3">
+            <div className="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
+              Question Map
+            </div>
+            <span className="text-xs font-mono-code font-semibold text-blue-700 dark:text-blue-300">
+              {stats.answered}/{questions.length}
+            </span>
           </div>
-          <div className="grid grid-cols-5 gap-2">
+          <div className="grid grid-cols-5 gap-2 max-h-[52vh] overflow-y-auto pr-1">
             {questions.map((q, idx) => {
-              const isCurrent = idx === currentIdx;
               let btnStyle =
-                "bg-[var(--bg-page)] border-[var(--border-subtle)] text-[var(--text-muted)]";
+                "bg-[var(--bg-page)] border-[var(--border-subtle)] text-[var(--text-muted)] hover:border-blue-400";
               if (q.flagged) {
                 btnStyle =
-                  "bg-amber-100 dark:bg-amber-950/60 border-amber-400 text-amber-800 dark:text-amber-300";
+                  "bg-amber-100 dark:bg-amber-950/60 border-amber-500 text-amber-900 dark:text-amber-300";
               } else if (q.selectedKey) {
                 btnStyle = "bg-blue-600 border-blue-600 text-white";
               }
@@ -520,10 +474,8 @@ export default function ExamHallPage() {
                 <button
                   key={q.id}
                   type="button"
-                  onClick={() => setCurrentIdx(idx)}
-                  className={`h-9 rounded-md border text-xs font-mono-code font-semibold transition-all cursor-pointer ${btnStyle} ${
-                    isCurrent ? "ring-2 ring-offset-2 ring-blue-600" : ""
-                  }`}
+                  onClick={() => scrollToQuestion(idx)}
+                  className={`h-9 rounded-md border text-xs font-mono-code font-semibold transition-colors cursor-pointer ${btnStyle}`}
                 >
                   {idx + 1}
                 </button>
@@ -542,7 +494,7 @@ export default function ExamHallPage() {
             </div>
             <div className="flex items-center justify-between">
               <span className="flex items-center gap-2">
-                <span className="h-3 w-3 rounded-xs bg-amber-300" /> Flagged
+                <span className="h-3 w-3 rounded-xs bg-amber-400" /> Flagged
               </span>
               <strong className="font-mono-code text-[var(--text-main)]">
                 {stats.flagged}
@@ -559,23 +511,26 @@ export default function ExamHallPage() {
             </div>
           </div>
 
-          <div className="mt-4 pt-3 border-t border-[var(--border-subtle)] text-[11px] text-[var(--text-muted)]">
-            Keys: <code className="font-mono-code">1–4</code> select •{" "}
-            <code className="font-mono-code">←/→</code> nav •{" "}
-            <code className="font-mono-code">F</code> flag
-          </div>
+          <button
+            type="button"
+            onClick={() => setShowConfirm(true)}
+            className="mt-4 w-full inline-flex items-center justify-center gap-1.5 py-2.5 rounded-lg bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 cursor-pointer"
+          >
+            <SendIcon sx={{ fontSize: 15 }} />
+            Submit Test
+          </button>
         </aside>
       </div>
 
       {/* Submit Confirmation Modal */}
       {showConfirm && (
-        <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
-          <div className="w-full max-w-md rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6">
-            <h2 className="text-lg font-bold">Submit Exam Now?</h2>
+        <div className="fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-4">
+          <div className="m-card w-full max-w-md rounded-xl border-t-4 border-t-blue-600 p-6">
+            <h2 className="text-lg font-bold">Submit Test Now?</h2>
             <p className="text-sm text-[var(--text-muted)] mt-2">
               You have answered <strong>{stats.answered}</strong> out of{" "}
               <strong>{questions.length}</strong> questions ({stats.unanswered} unanswered,{" "}
-              {stats.flagged} flagged).
+              {stats.flagged} flagged). Once submitted, your score and full explanations will be revealed.
             </p>
             <div className="mt-6 flex items-center justify-end gap-2.5">
               <button
@@ -583,7 +538,7 @@ export default function ExamHallPage() {
                 onClick={() => setShowConfirm(false)}
                 className="px-4 py-2 rounded-lg border border-[var(--border-subtle)] text-xs font-semibold cursor-pointer"
               >
-                Continue Exam
+                Keep Reviewing
               </button>
               <button
                 type="button"
@@ -592,7 +547,7 @@ export default function ExamHallPage() {
                 className="inline-flex items-center gap-1.5 px-5 py-2 rounded-lg bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 disabled:opacity-60 cursor-pointer"
               >
                 {submitting && <SyncIcon sx={{ fontSize: 15 }} className="animate-spin" />}
-                Confirm Submit
+                Confirm &amp; Submit
               </button>
             </div>
           </div>

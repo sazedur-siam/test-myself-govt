@@ -7,6 +7,8 @@ import {
   AddIcon,
   CheckCircleIcon,
   DeleteIcon,
+  EditIcon,
+  SaveIcon,
   SyncIcon,
   UploadFileIcon,
 } from "@/components/Icons";
@@ -25,8 +27,10 @@ interface SubjectItem {
 
 interface AdminQuestion {
   id: string;
-  stem: { markdown: string };
-  correctKey: string;
+  stem: { markdown: string; code?: string | null };
+  options: { key: "A" | "B" | "C" | "D"; markdown: string }[];
+  correctKey: "A" | "B" | "C" | "D";
+  explanation?: { markdown: string };
   subjectSlug: string;
   reviewStatus: "verified" | "needs_review";
   examTags: { raw: string }[];
@@ -40,6 +44,17 @@ export default function AdminStudioPage() {
   const [saving, setSaving] = useState(false);
   const [msg, setMsg] = useState("");
   const [error, setError] = useState("");
+  const [editingQ, setEditingQ] = useState<{
+    id: string;
+    stem: string;
+    A: string;
+    B: string;
+    C: string;
+    D: string;
+    correctKey: "A" | "B" | "C" | "D";
+    explanation: string;
+    subjectSlug: string;
+  } | null>(null);
 
   const [stemMd, setStemMd] = useState("");
   const [code, setCode] = useState("");
@@ -170,6 +185,53 @@ export default function AdminStudioPage() {
     void loadData();
   };
 
+  const openEdit = (q: AdminQuestion) => {
+    const map: Record<"A" | "B" | "C" | "D", string> = { A: "", B: "", C: "", D: "" };
+    for (const o of q.options || []) map[o.key] = o.markdown;
+    setEditingQ({
+      id: q.id,
+      stem: q.stem.markdown,
+      A: map.A,
+      B: map.B,
+      C: map.C,
+      D: map.D,
+      correctKey: q.correctKey,
+      explanation: q.explanation?.markdown || "",
+      subjectSlug: q.subjectSlug,
+    });
+  };
+
+  const saveEdit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!editingQ) return;
+    setError("");
+    const res = await fetch(`/api/questions/${editingQ.id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        stem: { markdown: editingQ.stem, hasMath: editingQ.stem.includes("$") },
+        options: [
+          { key: "A", markdown: editingQ.A },
+          { key: "B", markdown: editingQ.B },
+          { key: "C", markdown: editingQ.C },
+          { key: "D", markdown: editingQ.D },
+        ],
+        correctKey: editingQ.correctKey,
+        explanation: { markdown: editingQ.explanation },
+        subjectSlug: editingQ.subjectSlug,
+        reviewStatus: "verified",
+      }),
+    });
+    if (res.ok) {
+      setEditingQ(null);
+      setMsg("Question updated and verified!");
+      void loadData();
+    } else {
+      const j = await res.json();
+      setError(j.error || "Update failed");
+    }
+  };
+
   return (
     <AppShell>
       <div className="space-y-6">
@@ -190,7 +252,7 @@ export default function AdminStudioPage() {
 
         <form
           onSubmit={handleCreate}
-          className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 space-y-4"
+          className="m-card rounded-xl border-t-4 border-t-blue-600 p-6 space-y-4"
         >
           <div className="font-bold text-sm flex items-center gap-1.5">
             <AddIcon sx={{ fontSize: 18 }} className="text-blue-600" /> Add New Question
@@ -386,7 +448,7 @@ export default function AdminStudioPage() {
           </div>
         </form>
 
-        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 space-y-4">
+        <div className="m-card rounded-xl border-t-4 border-t-teal-600 p-5 space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="font-bold text-sm">Question Management Queue</h2>
             <div className="flex gap-1.5">
@@ -444,6 +506,14 @@ export default function AdminStudioPage() {
                     </div>
                   </div>
                   <div className="flex items-center gap-1.5 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => openEdit(q)}
+                      className="p-1.5 rounded-lg border border-[var(--border-subtle)] text-blue-600 hover:bg-blue-50 cursor-pointer"
+                      title="Edit Question"
+                    >
+                      <EditIcon sx={{ fontSize: 18 }} />
+                    </button>
                     {q.reviewStatus === "needs_review" && (
                       <button
                         type="button"
@@ -469,6 +539,92 @@ export default function AdminStudioPage() {
           )}
         </div>
       </div>
+
+      {/* Inline Edit Question Modal */}
+      {editingQ && (
+        <div className="fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-4 overflow-y-auto">
+          <form
+            onSubmit={saveEdit}
+            className="m-card w-full max-w-2xl rounded-xl border-t-4 border-t-blue-600 p-6 space-y-4 my-8"
+          >
+            <h2 className="font-bold text-base">Edit &amp; Fix Question</h2>
+            <textarea
+              required
+              rows={2}
+              value={editingQ.stem}
+              onChange={(e) => setEditingQ((p) => (p ? { ...p, stem: e.target.value } : p))}
+              className="w-full px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-sm font-bangla"
+            />
+            <div className="grid sm:grid-cols-2 gap-2.5">
+              {(["A", "B", "C", "D"] as const).map((k) => (
+                <input
+                  key={k}
+                  required
+                  value={editingQ[k]}
+                  onChange={(e) =>
+                    setEditingQ((p) => (p ? { ...p, [k]: e.target.value } : p))
+                  }
+                  placeholder={`Option ${k}`}
+                  className="px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-sm"
+                />
+              ))}
+            </div>
+            <div className="grid sm:grid-cols-2 gap-3">
+              <select
+                value={editingQ.correctKey}
+                onChange={(e) =>
+                  setEditingQ((p) =>
+                    p ? { ...p, correctKey: e.target.value as "A" | "B" | "C" | "D" } : p
+                  )
+                }
+                className="px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-xs font-bold"
+              >
+                <option value="A">Correct Key: A</option>
+                <option value="B">Correct Key: B</option>
+                <option value="C">Correct Key: C</option>
+                <option value="D">Correct Key: D</option>
+              </select>
+              <select
+                value={editingQ.subjectSlug}
+                onChange={(e) =>
+                  setEditingQ((p) => (p ? { ...p, subjectSlug: e.target.value } : p))
+                }
+                className="px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-xs"
+              >
+                {subjects.map((s) => (
+                  <option key={s.slug} value={s.slug}>
+                    {s.nameEn}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <textarea
+              rows={3}
+              value={editingQ.explanation}
+              onChange={(e) =>
+                setEditingQ((p) => (p ? { ...p, explanation: e.target.value } : p))
+              }
+              placeholder="Explanation / Note (Markdown & KaTeX supported)"
+              className="w-full px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-sm font-bangla"
+            />
+            <div className="flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setEditingQ(null)}
+                className="px-4 py-2 rounded-lg border border-[var(--border-subtle)] text-xs font-semibold cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                className="inline-flex items-center gap-1.5 px-5 py-2 rounded-lg bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 cursor-pointer"
+              >
+                <SaveIcon sx={{ fontSize: 16 }} /> Save Changes
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
     </AppShell>
   );
 }

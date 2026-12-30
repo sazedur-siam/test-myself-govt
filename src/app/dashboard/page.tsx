@@ -149,12 +149,14 @@ export default function DashboardPage() {
           </div>
         ) : (
           <>
-            {/* Top KPI Cards — Clean Flat Neutral */}
+            {/* Top KPI Cards — Clean Flat Material Color Accents */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5">
-                <div className="flex items-center justify-between text-xs text-[var(--text-muted)] font-medium">
+              <div className="m-card rounded-xl border-t-4 border-t-blue-600 p-5">
+                <div className="flex items-center justify-between text-xs text-[var(--text-muted)] font-semibold">
                   <span>Exams Completed</span>
-                  <AssignmentIcon sx={{ fontSize: 18 }} />
+                  <span className="h-7 w-7 rounded-md bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                    <AssignmentIcon sx={{ fontSize: 17 }} />
+                  </span>
                 </div>
                 <div className="mt-2 text-2xl font-bold font-mono-code">
                   {data.overview.totalExamsTaken}
@@ -164,10 +166,12 @@ export default function DashboardPage() {
                 </div>
               </div>
 
-              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5">
-                <div className="flex items-center justify-between text-xs text-[var(--text-muted)] font-medium">
+              <div className="m-card rounded-xl border-t-4 border-t-teal-600 p-5">
+                <div className="flex items-center justify-between text-xs text-[var(--text-muted)] font-semibold">
                   <span>Overall Accuracy</span>
-                  <TrackChangesIcon sx={{ fontSize: 18 }} />
+                  <span className="h-7 w-7 rounded-md bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-400 flex items-center justify-center">
+                    <TrackChangesIcon sx={{ fontSize: 17 }} />
+                  </span>
                 </div>
                 <div className="mt-2 text-2xl font-bold font-mono-code">
                   {data.overview.overallAccuracy}%
@@ -177,10 +181,12 @@ export default function DashboardPage() {
                 </div>
               </div>
 
-              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5">
-                <div className="flex items-center justify-between text-xs text-[var(--text-muted)] font-medium">
+              <div className="m-card rounded-xl border-t-4 border-t-amber-600 p-5">
+                <div className="flex items-center justify-between text-xs text-[var(--text-muted)] font-semibold">
                   <span>Mistake Bank</span>
-                  <ErrorOutlineIcon sx={{ fontSize: 18 }} />
+                  <span className="h-7 w-7 rounded-md bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-400 flex items-center justify-center">
+                    <ErrorOutlineIcon sx={{ fontSize: 17 }} />
+                  </span>
                 </div>
                 <div className="mt-2 text-2xl font-bold font-mono-code">
                   {data.overview.activeMistakes}
@@ -190,10 +196,12 @@ export default function DashboardPage() {
                 </div>
               </div>
 
-              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5">
-                <div className="flex items-center justify-between text-xs text-[var(--text-muted)] font-medium">
+              <div className="m-card rounded-xl border-t-4 border-t-indigo-600 p-5">
+                <div className="flex items-center justify-between text-xs text-[var(--text-muted)] font-semibold">
                   <span>Best Net Typing</span>
-                  <KeyboardIcon sx={{ fontSize: 18 }} />
+                  <span className="h-7 w-7 rounded-md bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                    <KeyboardIcon sx={{ fontSize: 17 }} />
+                  </span>
                 </div>
                 <div className="mt-2 text-2xl font-bold font-mono-code">
                   {data.overview.bestEnWpm || "—"}{" "}
@@ -204,62 +212,89 @@ export default function DashboardPage() {
                 </div>
                 <Link
                   href="/typing"
-                  className="mt-1 inline-block text-xs text-blue-600 dark:text-blue-400 hover:underline"
+                  className="mt-1 inline-block text-xs font-medium text-indigo-600 dark:text-indigo-400 hover:underline"
                 >
                   Open typing test →
                 </Link>
               </div>
             </div>
 
-            {/* 3 Target Track Cards */}
+            {/* 3 Target Track Cards — Material Distinct Flat Top Borders */}
             <div className="grid md:grid-cols-3 gap-4">
-              {data.trackReadiness.map((t) => (
-                <div
-                  key={t.slug}
-                  className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-semibold px-2 py-0.5 rounded bg-[var(--bg-subtle)] text-[var(--text-main)]">
-                        {t.gradeRange}
-                      </span>
-                      <span className="text-xs font-mono-code text-[var(--text-muted)]">
-                        {t.attemptsCount} exam(s)
-                      </span>
-                    </div>
-                    <h2 className="mt-2.5 font-bold text-base">{t.titleEn}</h2>
-                    <p className="text-xs text-[var(--text-muted)] font-bangla">{t.titleBn}</p>
-
-                    <div className="mt-4">
-                      <div className="flex items-center justify-between text-xs mb-1">
-                        <span className="text-[var(--text-muted)]">Avg Score</span>
-                        <span className="font-mono-code font-semibold">
-                          {t.averagePercentage}%
+              {data.trackReadiness.map((t, idx) => {
+                const accent =
+                  idx === 0
+                    ? {
+                        border: "border-t-blue-600",
+                        badge:
+                          "bg-blue-50 text-blue-800 border-blue-200 dark:bg-blue-950/60 dark:text-blue-300 dark:border-blue-800",
+                        bar: "bg-blue-600",
+                      }
+                    : idx === 1
+                    ? {
+                        border: "border-t-teal-600",
+                        badge:
+                          "bg-teal-50 text-teal-800 border-teal-200 dark:bg-teal-950/60 dark:text-teal-300 dark:border-teal-800",
+                        bar: "bg-teal-600",
+                      }
+                    : {
+                        border: "border-t-indigo-600",
+                        badge:
+                          "bg-indigo-50 text-indigo-800 border-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800",
+                        bar: "bg-indigo-600",
+                      };
+                return (
+                  <div
+                    key={t.slug}
+                    className={`m-card rounded-xl border-t-4 ${accent.border} p-5 flex flex-col justify-between`}
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span
+                          className={`text-xs font-semibold px-2.5 py-0.5 rounded border ${accent.badge}`}
+                        >
+                          {t.gradeRange}
+                        </span>
+                        <span className="text-xs font-mono-code text-[var(--text-muted)]">
+                          {t.attemptsCount} exam(s)
                         </span>
                       </div>
-                      <div className="h-2 rounded-full bg-[var(--bg-subtle)] overflow-hidden">
-                        <div
-                          className="h-full rounded-full bg-blue-600 transition-all"
-                          style={{ width: `${Math.min(100, Math.max(0, t.averagePercentage))}%` }}
-                        />
+                      <h2 className="mt-2.5 font-bold text-base">{t.titleEn}</h2>
+                      <p className="text-xs text-[var(--text-muted)] font-bangla">{t.titleBn}</p>
+
+                      <div className="mt-4">
+                        <div className="flex items-center justify-between text-xs mb-1">
+                          <span className="text-[var(--text-muted)]">Avg Score</span>
+                          <span className="font-mono-code font-semibold">
+                            {t.averagePercentage}%
+                          </span>
+                        </div>
+                        <div className="h-2 rounded-full bg-[var(--bg-subtle)] overflow-hidden">
+                          <div
+                            className={`h-full rounded-full ${accent.bar} transition-all`}
+                            style={{
+                              width: `${Math.min(100, Math.max(0, t.averagePercentage))}%`,
+                            }}
+                          />
+                        </div>
                       </div>
                     </div>
-                  </div>
 
-                  <Link
-                    href={`/exams?track=${t.slug}`}
-                    className="mt-4 inline-flex items-center justify-between text-xs font-semibold text-blue-600 dark:text-blue-400 pt-3 border-t border-[var(--border-subtle)] hover:underline"
-                  >
-                    <span>Open Track Tests</span>
-                    <ArrowForwardIcon sx={{ fontSize: 16 }} />
-                  </Link>
-                </div>
-              ))}
+                    <Link
+                      href={`/exams?track=${t.slug}`}
+                      className="mt-4 inline-flex items-center justify-between text-xs font-semibold text-blue-600 dark:text-blue-400 pt-3 border-t border-[var(--border-subtle)] hover:underline"
+                    >
+                      <span>Open Track Tests</span>
+                      <ArrowForwardIcon sx={{ fontSize: 16 }} />
+                    </Link>
+                  </div>
+                );
+              })}
             </div>
 
             {/* Subject Accuracy + Recent Exams */}
             <div className="grid lg:grid-cols-2 gap-6">
-              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5">
+              <div className="m-card rounded-xl border-t-4 border-t-blue-600 p-5">
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center gap-2">
                     <TrendingUpIcon sx={{ fontSize: 18 }} className="text-blue-600" />
@@ -303,7 +338,7 @@ export default function DashboardPage() {
                 )}
               </div>
 
-              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5">
+              <div className="m-card rounded-xl border-t-4 border-t-teal-600 p-5">
                 <div className="flex items-center justify-between mb-4">
                   <h2 className="font-bold text-sm">Recent Attempts</h2>
                   <Link

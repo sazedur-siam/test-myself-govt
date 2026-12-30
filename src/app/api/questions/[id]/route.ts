@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import mongoose from "mongoose";
 import { connectDB } from "@/lib/db";
-import { getCurrentUser } from "@/lib/auth";
+import { getCurrentUser, isAdminRole } from "@/lib/auth";
 import { questionInputSchema } from "@/lib/validators";
 import { computeQuestionContentHash } from "@/lib/scoring";
 import { Question } from "@/models/Question";
@@ -36,7 +36,7 @@ export async function PATCH(
   try {
     const user = await getCurrentUser();
     if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    if (user.role !== "admin") {
+    if (!isAdminRole(user.role)) {
       return NextResponse.json({ error: "Admin access required" }, { status: 403 });
     }
     const { id } = await context.params;
@@ -84,7 +84,7 @@ export async function DELETE(
   try {
     const user = await getCurrentUser();
     if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    if (user.role !== "admin") {
+    if (!isAdminRole(user.role)) {
       return NextResponse.json({ error: "Admin access required" }, { status: 403 });
     }
     const { id } = await context.params;

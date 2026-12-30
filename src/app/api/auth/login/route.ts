@@ -52,6 +52,13 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    if (user.isActive === false) {
+      return NextResponse.json(
+        { error: "This account has been suspended by the Super Admin." },
+        { status: 403 }
+      );
+    }
+
     if (user.lockUntil && user.lockUntil.getTime() > Date.now()) {
       const waitMin = Math.ceil((user.lockUntil.getTime() - Date.now()) / 60000);
       return NextResponse.json(

@@ -63,8 +63,9 @@ export async function POST(req: NextRequest) {
       mobileLocal: normalized.mobileLocal,
       passwordHash,
       recoveryPinHash,
-      // First registered account automatically gets admin privileges for personal setup
-      role: totalUsers === 0 ? "admin" : "student",
+      // First registered account automatically becomes super_admin for personal setup
+      role: totalUsers === 0 ? "super_admin" : "student",
+      isActive: true,
       targetTracks: parsed.data.targetTracks,
     });
 

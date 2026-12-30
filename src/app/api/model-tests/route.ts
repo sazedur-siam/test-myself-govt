@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { connectDB } from "@/lib/db";
-import { getCurrentUser } from "@/lib/auth";
+import { getCurrentUser, isAdminRole } from "@/lib/auth";
 import { ModelTest } from "@/models/ModelTest";
 import { TestAttempt } from "@/models/TestAttempt";
 
@@ -13,8 +13,12 @@ export async function GET(req: NextRequest) {
     const { searchParams } = new URL(req.url);
     const track = searchParams.get("track");
     const examType = searchParams.get("examType");
+    const includeUnpublished = searchParams.get("includeUnpublished") === "1";
 
-    const filter: Record<string, unknown> = { isPublished: true };
+    const filter: Record<string, unknown> = {};
+    if (!(includeUnpublished && isAdminRole(user.role))) {
+      filter.isPublished = true;
+    }
     if (track && track !== "all") filter.trackSlug = track;
     if (examType && examType !== "all") filter.examType = examType;
 

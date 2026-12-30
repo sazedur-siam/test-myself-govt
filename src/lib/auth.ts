@@ -2,13 +2,21 @@ import bcrypt from "bcryptjs";
 import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
 import { connectDB } from "@/lib/db";
-import { User, type IUser } from "@/models/User";
+import { User, type IUser, type UserRole } from "@/models/User";
 
 const ACCESS_COOKIE = "tmg_access";
 const REFRESH_COOKIE = "tmg_refresh";
 
 const ACCESS_TTL_SECONDS = 60 * 15; // 15 minutes
 const REFRESH_TTL_SECONDS = 60 * 60 * 24 * 14; // 14 days
+
+export function isAdminRole(role?: string | null): boolean {
+  return role === "admin" || role === "super_admin";
+}
+
+export function isSuperAdminRole(role?: string | null): boolean {
+  return role === "super_admin";
+}
 
 function getSecretBytes(envVar: "JWT_ACCESS_SECRET" | "JWT_REFRESH_SECRET"): Uint8Array {
   const val =
@@ -23,10 +31,6 @@ function getSecretBytes(envVar: "JWT_ACCESS_SECRET" | "JWT_REFRESH_SECRET"): Uin
   return new TextEncoder().encode(val);
 }
 
-/**
- * Normalizes Bangladeshi mobile numbers into both canonical E.164 (+8801XXXXXXXXX)
- * and local 11-digit (01XXXXXXXXX) formats.
- */
 export function normalizeBdMobile(raw: string): {
   mobile: string;
   mobileLocal: string;
@@ -51,7 +55,7 @@ export async function verifySecret(plain: string, hash: string): Promise<boolean
 
 export interface TokenPayload {
   sub: string;
-  role: "admin" | "student";
+  role: UserRole;
   mobileLocal: string;
   name: string;
 }
@@ -123,7 +127,7 @@ export async function getSessionPayload(): Promise<TokenPayload | null> {
       if (payload.sub && payload.role && payload.mobileLocal) {
         return {
           sub: String(payload.sub),
-          role: payload.role as "admin" | "student",
+          role: payload.role as UserRole,
           mobileLocal: String(payload.mobileLocal),
           name: String(payload.name ?? ""),
         };
@@ -141,11 +145,10 @@ export async function getSessionPayload(): Promise<TokenPayload | null> {
     if (payload.sub && payload.role && payload.mobileLocal) {
       const refreshed: TokenPayload = {
         sub: String(payload.sub),
-        role: payload.role as "admin" | "student",
+        role: payload.role as UserRole,
         mobileLocal: String(payload.mobileLocal),
         name: String(payload.name ?? ""),
       };
-      // Attempt silent access-token renewal (safe inside Route Handlers)
       try {
         const nextAccess = await signAccessToken(refreshed);
         cookieStore.set(ACCESS_COOKIE, nextAccess, {
@@ -156,7 +159,7 @@ export async function getSessionPayload(): Promise<TokenPayload | null> {
           maxAge: ACCESS_TTL_SECONDS,
         });
       } catch {
-        // Ignore when called in read-only Server Component render context
+        // Ignore in read-only Server Component render context
       }
       return refreshed;
     }
@@ -172,10 +175,10 @@ export async function getCurrentUser(): Promise<IUser | null> {
   if (!session) return null;
   await connectDB();
   const user = await User.findById(session.sub).lean<IUser | null>();
+  if (!user || user.isActive === false) return null;
   return user;
 }
 
-// Simple per-key in-memory rate limiter for auth routes
 const rateBuckets = new Map<string, { count: number; resetAt: number }>();
 
 export function checkRateLimit(

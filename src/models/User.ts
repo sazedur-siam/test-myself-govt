@@ -1,6 +1,8 @@
 import mongoose, { Schema, type Model } from "mongoose";
 import type { TrackSlug } from "@/lib/tracks";
 
+export type UserRole = "super_admin" | "admin" | "student";
+
 export interface IUser {
   _id: mongoose.Types.ObjectId;
   name: string;
@@ -8,7 +10,8 @@ export interface IUser {
   mobileLocal: string; // 01XXXXXXXXX
   passwordHash: string;
   recoveryPinHash?: string | null;
-  role: "admin" | "student";
+  role: UserRole;
+  isActive: boolean;
   targetTracks: TrackSlug[];
   typingTargets: {
     enWpm: number;
@@ -27,7 +30,13 @@ const UserSchema = new Schema<IUser>(
     mobileLocal: { type: String, required: true, unique: true, index: true },
     passwordHash: { type: String, required: true, select: false },
     recoveryPinHash: { type: String, default: null, select: false },
-    role: { type: String, enum: ["admin", "student"], default: "student" },
+    role: {
+      type: String,
+      enum: ["super_admin", "admin", "student"],
+      default: "student",
+      index: true,
+    },
+    isActive: { type: Boolean, default: true, index: true },
     targetTracks: {
       type: [String],
       enum: ["technical-ict-8-10", "computer-ops-11-16", "general-9-11"],

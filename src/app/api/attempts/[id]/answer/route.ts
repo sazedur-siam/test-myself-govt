@@ -4,7 +4,6 @@ import { connectDB } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
 import { getAttemptOrExpire } from "@/lib/attempt-service";
 import { saveAnswerSchema } from "@/lib/validators";
-import { Question } from "@/models/Question";
 
 export async function PATCH(
   req: NextRequest,
@@ -62,22 +61,7 @@ export async function PATCH(
 
     await attempt.save();
 
-    if (attempt.mode === "practice" && parsed.data.selectedKey) {
-      const q = await Question.findById(parsed.data.questionId)
-        .select("correctKey explanation")
-        .lean();
-      if (q) {
-        return NextResponse.json({
-          ok: true,
-          practiceFeedback: {
-            isCorrect: parsed.data.selectedKey === q.correctKey,
-            correctKey: q.correctKey,
-            explanation: q.explanation,
-          },
-        });
-      }
-    }
-
+    // Never reveal correct answer or explanation until explicit Submit
     return NextResponse.json({ ok: true });
   } catch (err) {
     return NextResponse.json(

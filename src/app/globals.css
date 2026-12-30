@@ -4,14 +4,14 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg-page: #f8fafc;
+  --bg-page: #f4f6f9;
   --bg-card: #ffffff;
-  --bg-subtle: #f1f5f9;
+  --bg-subtle: #eef2f6;
   --text-main: #111827;
   --text-muted: #4b5563;
-  --border-subtle: #e2e8f0;
-  --accent: #1d4ed8;
-  --accent-soft: #eff6ff;
+  --border-subtle: #cbd5e1;
+  --accent: #1976d2;
+  --accent-soft: #e3f2fd;
 }
 
 .dark {
@@ -39,6 +39,13 @@ body {
 
 .font-mono-code {
   font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Crisp Material Flat Card Elevation (strictly zero gradients) */
+.m-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
 }
 
 /* Clean, Easy-to-Read Markdown & Table Styling */

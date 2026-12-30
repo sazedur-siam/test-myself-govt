@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { connectDB } from "@/lib/db";
-import { getCurrentUser } from "@/lib/auth";
+import { getCurrentUser, isAdminRole } from "@/lib/auth";
 import { questionInputSchema } from "@/lib/validators";
 import { computeQuestionContentHash } from "@/lib/scoring";
 import { Question } from "@/models/Question";
@@ -25,7 +25,7 @@ export async function GET(req: NextRequest) {
     const limit = Math.min(100, Math.max(1, Number(searchParams.get("limit") || 25)));
 
     const filter: Record<string, unknown> = {};
-    if (user.role !== "admin") {
+    if (!isAdminRole(user.role)) {
       filter.status = "published";
     } else if (searchParams.get("status")) {
       filter.status = searchParams.get("status");
@@ -72,7 +72,7 @@ export async function POST(req: NextRequest) {
   try {
     const user = await getCurrentUser();
     if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    if (user.role !== "admin") {
+    if (!isAdminRole(user.role)) {
       return NextResponse.json({ error: "Admin access required" }, { status: 403 });
     }
 

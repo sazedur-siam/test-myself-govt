@@ -83,15 +83,22 @@ export default async function HomePage() {
           </div>
         </div>
 
-        {/* 3 Target Track Cards */}
+        {/* 3 Target Track Cards — Material Flat Accent Borders */}
         <div className="mt-12 grid gap-5 md:grid-cols-3">
-          {EXAM_TRACKS.map((track) => (
+          {EXAM_TRACKS.map((track, idx) => {
+            const accent =
+              idx === 0
+                ? { border: "border-t-blue-600", badge: "bg-blue-50 text-blue-800 border-blue-200 dark:bg-blue-950/60 dark:text-blue-300 dark:border-blue-800" }
+                : idx === 1
+                ? { border: "border-t-teal-600", badge: "bg-teal-50 text-teal-800 border-teal-200 dark:bg-teal-950/60 dark:text-teal-300 dark:border-teal-800" }
+                : { border: "border-t-indigo-600", badge: "bg-indigo-50 text-indigo-800 border-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800" };
+            return (
             <div
               key={track.slug}
-              className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 flex flex-col"
+              className={`m-card rounded-xl border-t-4 ${accent.border} p-5 flex flex-col`}
             >
               <div className="flex items-center justify-between gap-2 mb-3">
-                <span className="text-xs font-semibold px-2.5 py-0.5 rounded bg-[var(--bg-subtle)] text-[var(--text-main)]">
+                <span className={`text-xs font-semibold px-2.5 py-0.5 rounded border ${accent.badge}`}>
                   {track.gradeRange}
                 </span>
                 <span className="text-xs text-[var(--text-muted)] font-mono-code">
@@ -114,7 +121,8 @@ export default async function HomePage() {
                 ))}
               </ul>
             </div>
-          ))}
+            );
+          })}
         </div>
 
         {/* 4 Simple Feature Cards */}
@@ -122,30 +130,34 @@ export default async function HomePage() {
           {[
             {
               Icon: AssignmentIcon,
-              title: "Strict Exam Mode",
-              desc: "Server countdown timer, configurable negative marking, question palette, and instant subject scorecards.",
+              color: "bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/60 dark:text-blue-300 dark:border-blue-800",
+              title: "Full-Page Timed Exams",
+              desc: "All questions at once with strict timers in both Main & Practice tests—answers revealed only after Submit.",
             },
             {
               Icon: MenuBookIcon,
+              color: "bg-teal-50 text-teal-700 border-teal-200 dark:bg-teal-950/60 dark:text-teal-300 dark:border-teal-800",
               title: "Book Question Bank",
               desc: "Clean Bangla + English MCQs, tables, math formulas, code blocks, exam tags, and bulk JSON import.",
             },
             {
               Icon: KeyboardIcon,
+              color: "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800",
               title: "Typing Simulator",
               desc: "20/25/30 WPM government typing benchmarks with 5-char word rule, Net WPM, and accuracy tracking.",
             },
             {
               Icon: VerifiedUserIcon,
-              title: "Mistake Bank",
-              desc: "Wrong answers save automatically until you solve them correctly twice in a row.",
+              color: "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800",
+              title: "Mistake Bank & QA",
+              desc: "Wrong answers save automatically, plus one-click issue reporting to Super Admin for fixing typos.",
             },
-          ].map(({ Icon, title, desc }) => (
+          ].map(({ Icon, color, title, desc }) => (
             <div
               key={title}
-              className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5"
+              className="m-card rounded-xl p-5"
             >
-              <div className="text-blue-600 dark:text-blue-400 mb-2.5">
+              <div className={`h-8 w-8 rounded-lg border flex items-center justify-center mb-3 ${color}`}>
                 <Icon fontSize="small" />
               </div>
               <h3 className="font-semibold text-sm">{title}</h3>

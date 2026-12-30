@@ -50,9 +50,8 @@ export async function GET(
         const ans = answerMap.get(qid.toString());
         const prog = progressMap.get(qid.toString());
 
-        // Reveal solution only if completed OR (practice mode AND already answered)
-        const revealSolution =
-          isCompleted || (attempt.mode === "practice" && Boolean(ans?.selectedKey));
+        // Never reveal answers or explanations until Submit (for both Main and Practice modes)
+        const revealSolution = isCompleted;
 
         return {
           id: q._id.toString(),

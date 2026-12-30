@@ -5,6 +5,7 @@ import { AppShell } from "@/components/AppShell";
 import {
   BookmarkBorderIcon,
   BookmarkFilledIcon,
+  BugReportIcon,
   SearchIcon,
   SyncIcon,
   VisibilityIcon,
@@ -49,6 +50,9 @@ export default function QuestionBankPage() {
   const [search, setSearch] = useState("");
   const [revealedIds, setRevealedIds] = useState<Record<string, boolean>>({});
   const [bookmarkedIds, setBookmarkedIds] = useState<Record<string, boolean>>({});
+  const [reportingId, setReportingId] = useState<string | null>(null);
+  const [reportText, setReportText] = useState("");
+  const [reportedId, setReportedId] = useState<string | null>(null);
 
   useEffect(() => {
     fetch("/api/subjects")
@@ -98,6 +102,25 @@ export default function QuestionBankPage() {
     });
   };
 
+  const sendReport = async (id: string) => {
+    if (!reportText.trim()) return;
+    const res = await fetch("/api/reports", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        questionId: id,
+        issueType: "wrong_answer",
+        description: reportText.trim(),
+      }),
+    });
+    if (res.ok) {
+      setReportingId(null);
+      setReportText("");
+      setReportedId(id);
+      setTimeout(() => setReportedId(null), 2000);
+    }
+  };
+
   return (
     <AppShell>
       <div className="space-y-6">
@@ -108,7 +131,7 @@ export default function QuestionBankPage() {
           </p>
         </div>
 
-        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-4 grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <div className="m-card rounded-xl border-t-4 border-t-blue-600 p-4 grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
           <div className="relative lg:col-span-2">
             <span className="text-[var(--text-muted)] absolute left-3 top-2">
               <SearchIcon sx={{ fontSize: 18 }} />
@@ -225,7 +248,7 @@ export default function QuestionBankPage() {
               return (
                 <div
                   key={q.id}
-                  className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 space-y-3.5"
+                  className="m-card rounded-xl border-l-4 border-l-blue-600 p-5 space-y-3.5"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-1.5 text-xs">
@@ -251,6 +274,14 @@ export default function QuestionBankPage() {
                       )}
                     </div>
                     <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => setReportingId((p) => (p === q.id ? null : q.id))}
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-[var(--border-subtle)] text-xs text-amber-700 dark:text-amber-400 hover:bg-amber-50 cursor-pointer"
+                      >
+                        <BugReportIcon sx={{ fontSize: 15 }} />
+                        {reportedId === q.id ? "Reported!" : "Report"}
+                      </button>
                       <button
                         type="button"
                         onClick={() => toggleReveal(q.id)}
@@ -281,6 +312,24 @@ export default function QuestionBankPage() {
                       </button>
                     </div>
                   </div>
+
+                  {reportingId === q.id && (
+                    <div className="flex gap-2 rounded-lg border border-amber-300 bg-amber-50/70 dark:bg-amber-950/30 p-2.5">
+                      <input
+                        value={reportText}
+                        onChange={(e) => setReportText(e.target.value)}
+                        placeholder="Describe wrong answer or typo..."
+                        className="flex-1 px-2.5 py-1 rounded border border-[var(--border-subtle)] bg-[var(--bg-card)] text-xs"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => sendReport(q.id)}
+                        className="px-3 py-1 rounded bg-amber-600 text-white text-xs font-semibold cursor-pointer"
+                      >
+                        Send
+                      </button>
+                    </div>
+                  )}
 
                   <div className="font-semibold text-base leading-relaxed">
                     <MarkdownRenderer content={q.stem.markdown} />

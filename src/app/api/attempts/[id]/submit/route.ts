@@ -25,7 +25,7 @@ export async function POST(
     }
 
     const reason =
-      attempt.mode === "exam" && Date.now() > attempt.expiresAt.getTime()
+      Date.now() > attempt.expiresAt.getTime()
         ? "expired_auto_submitted"
         : "submitted";
 

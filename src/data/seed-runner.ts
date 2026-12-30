@@ -31,9 +31,14 @@ export async function runSeed() {
         mobileLocal: norm.mobileLocal,
         passwordHash: await hashSecret(adminPassword, 10),
         recoveryPinHash: await hashSecret(adminPin, 10),
-        role: "admin",
+        role: "super_admin",
+        isActive: true,
         targetTracks: ["technical-ict-8-10", "computer-ops-11-16", "general-9-11"],
       });
+    } else if (admin.role !== "super_admin") {
+      admin.role = "super_admin";
+      admin.isActive = true;
+      await admin.save();
     }
     adminUserId = admin._id;
   }

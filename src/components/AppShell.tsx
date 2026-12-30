@@ -16,6 +16,7 @@ import {
   MenuBookIcon,
   MenuIcon,
   SchoolIcon,
+  SupervisorAccountIcon,
   UploadFileIcon,
 } from "./Icons";
 import { useTheme } from "./ThemeProvider";
@@ -25,7 +26,7 @@ export interface ClientUser {
   name: string;
   mobile: string;
   mobileLocal: string;
-  role: "admin" | "student";
+  role: "super_admin" | "admin" | "student";
   targetTracks: string[];
   typingTargets?: { enWpm: number; bnWpm: number };
 }
@@ -78,13 +79,25 @@ export function AppShell({ children, user: initialUser }: AppShellProps) {
     { href: "/typing", label: "Typing Test", Icon: KeyboardIcon },
   ];
 
-  const adminItems =
-    user?.role === "admin"
-      ? [
-          { href: "/admin", label: "Question Studio", Icon: AdminPanelIcon },
-          { href: "/admin/import", label: "Bulk Import", Icon: UploadFileIcon },
-        ]
-      : [];
+  const isAdmin = user?.role === "admin" || user?.role === "super_admin";
+  const isSuperAdmin = user?.role === "super_admin";
+
+  const adminItems = isAdmin
+    ? [
+        ...(isSuperAdmin
+          ? [{ href: "/super-admin", label: "Super Admin", Icon: SupervisorAccountIcon }]
+          : []),
+        { href: "/admin", label: "Question Studio", Icon: AdminPanelIcon },
+        { href: "/admin/import", label: "Bulk Import", Icon: UploadFileIcon },
+      ]
+    : [];
+
+  const roleBadge =
+    user?.role === "super_admin"
+      ? { label: "Super Admin", cls: "bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300" }
+      : user?.role === "admin"
+      ? { label: "Admin", cls: "bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300" }
+      : { label: "Student", cls: "bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200" };
 
   return (
     <div className="min-h-screen flex flex-col lg:flex-row bg-[var(--bg-page)] text-[var(--text-main)]">
@@ -110,10 +123,10 @@ export function AppShell({ children, user: initialUser }: AppShellProps) {
               <Link
                 key={href}
                 href={href}
-                className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+                className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors border ${
                   active
-                    ? "bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 font-semibold"
-                    : "text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-main)]"
+                    ? "bg-blue-50 dark:bg-blue-950/60 border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300 font-semibold"
+                    : "border-transparent text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-main)]"
                 }`}
               >
                 <Icon fontSize="small" />
@@ -125,18 +138,21 @@ export function AppShell({ children, user: initialUser }: AppShellProps) {
           {adminItems.length > 0 && (
             <>
               <div className="pt-5 px-3 pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-                Content Admin
+                Administration
               </div>
               {adminItems.map(({ href, label, Icon }) => {
                 const active = pathname === href;
+                const isSuper = href === "/super-admin";
                 return (
                   <Link
                     key={href}
                     href={href}
-                    className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+                    className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors border ${
                       active
-                        ? "bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 font-semibold"
-                        : "text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-main)]"
+                        ? isSuper
+                          ? "bg-indigo-50 dark:bg-indigo-950/60 border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 font-semibold"
+                          : "bg-blue-50 dark:bg-blue-950/60 border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300 font-semibold"
+                        : "border-transparent text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-main)]"
                     }`}
                   >
                     <Icon fontSize="small" />
@@ -151,9 +167,14 @@ export function AppShell({ children, user: initialUser }: AppShellProps) {
         <div className="p-4 border-t border-[var(--border-subtle)] space-y-3">
           {user && (
             <div className="px-1">
-              <div className="text-sm font-semibold truncate">{user.name}</div>
-              <div className="text-xs text-[var(--text-muted)] font-mono-code">
-                {user.mobileLocal} • <span className="capitalize">{user.role}</span>
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-sm font-semibold truncate">{user.name}</span>
+                <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${roleBadge.cls}`}>
+                  {roleBadge.label}
+                </span>
+              </div>
+              <div className="text-xs text-[var(--text-muted)] font-mono-code mt-0.5">
+                {user.mobileLocal}
               </div>
             </div>
           )}

@@ -239,14 +239,20 @@ function ExamsContent() {
             <div className="grid md:grid-cols-2 gap-5">
               {filteredTests.map((t) => {
                 const track = EXAM_TRACKS.find((x) => x.slug === t.trackSlug);
+                const accent =
+                  t.trackSlug === "technical-ict-8-10"
+                    ? { border: "border-t-blue-600", badge: "bg-blue-50 text-blue-800 border-blue-200 dark:bg-blue-950/60 dark:text-blue-300 dark:border-blue-800" }
+                    : t.trackSlug === "computer-ops-11-16"
+                    ? { border: "border-t-teal-600", badge: "bg-teal-50 text-teal-800 border-teal-200 dark:bg-teal-950/60 dark:text-teal-300 dark:border-teal-800" }
+                    : { border: "border-t-indigo-600", badge: "bg-indigo-50 text-indigo-800 border-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800" };
                 return (
                   <div
                     key={t.id}
-                    className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 flex flex-col justify-between"
+                    className={`m-card rounded-xl border-t-4 ${accent.border} p-5 flex flex-col justify-between`}
                   >
                     <div>
                       <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                        <span className="text-xs font-semibold px-2.5 py-0.5 rounded bg-[var(--bg-subtle)] text-[var(--text-main)]">
+                        <span className={`text-xs font-semibold px-2.5 py-0.5 rounded border ${accent.badge}`}>
                           {track?.gradeRange ?? t.trackSlug}
                         </span>
                         <div className="flex items-center gap-2 text-xs font-mono-code text-[var(--text-muted)]">
@@ -298,15 +304,15 @@ function ExamsContent() {
                         ) : (
                           <PlayArrowIcon sx={{ fontSize: 18 }} />
                         )}
-                        Strict Exam
+                        Main Exam ({t.durationMinutes}m)
                       </button>
                       <button
                         type="button"
                         onClick={() => startPreset(t.id, "practice")}
                         disabled={startingId !== null}
-                        className="px-4 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-xs font-semibold hover:bg-[var(--bg-subtle)] disabled:opacity-60 transition-colors cursor-pointer"
+                        className="px-4 py-2 rounded-lg border border-teal-600 text-teal-700 dark:text-teal-300 bg-teal-50/70 dark:bg-teal-950/40 text-xs font-semibold hover:bg-teal-100 dark:hover:bg-teal-950/70 disabled:opacity-60 transition-colors cursor-pointer"
                       >
-                        {startingId === `${t.id}:practice` ? "Starting..." : "Practice Mode"}
+                        {startingId === `${t.id}:practice` ? "Starting..." : `Practice (${t.durationMinutes}m)`}
                       </button>
                     </div>
                   </div>
@@ -415,8 +421,8 @@ function ExamsContent() {
                 onChange={(e) => setCustomMode(e.target.value as "exam" | "practice")}
                 className="w-full px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-sm"
               >
-                <option value="exam">Strict Exam (Timer, Answers Hidden Until Submit)</option>
-                <option value="practice">Practice Mode (Instant Explanation Reveal)</option>
+                <option value="exam">Main Exam (All Qs at Once, Timed, Answers After Submit)</option>
+                <option value="practice">Timed Practice (All Qs at Once, Timed, Answers After Submit)</option>
               </select>
             </div>
           </div>

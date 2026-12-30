@@ -127,7 +127,6 @@ export async function getAttemptOrExpire(
 
   if (
     attempt.status === "in_progress" &&
-    attempt.mode === "exam" &&
     Date.now() > attempt.expiresAt.getTime()
   ) {
     await finalizeAttempt(attempt, "expired_auto_submitted");
