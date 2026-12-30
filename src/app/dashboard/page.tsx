@@ -114,25 +114,28 @@ export default function DashboardPage() {
   return (
     <AppShell>
       <div className="space-y-6">
-        {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        {/* Solid Color Hero Header Banner */}
+        <div className="rounded-xl bg-blue-700 text-white border-2 border-blue-800 p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight">Dashboard</h1>
-            <p className="text-sm text-[var(--text-muted)]">
+            <div className="text-[11px] font-bold uppercase tracking-wider text-blue-200">
+              Preparation Command Center
+            </div>
+            <h1 className="text-2xl font-bold tracking-tight mt-0.5">Dashboard</h1>
+            <p className="text-xs sm:text-sm text-blue-100 mt-0.5">
               Overview of your IT/CSE, Computer Operator, and Strict Grade 9–11 preparation.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
             <Link
               href="/topics"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border-2 border-teal-200 dark:border-teal-800 bg-teal-50/70 dark:bg-teal-950/40 text-teal-800 dark:text-teal-300 text-sm font-semibold hover:bg-teal-100 dark:hover:bg-teal-950/70 transition-colors"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-white text-blue-700 text-xs sm:text-sm font-bold hover:bg-blue-50 transition-colors"
             >
               <CategoryIcon sx={{ fontSize: 18 }} />
               Topics &amp; Study
             </Link>
             <Link
               href="/exams"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 transition-colors"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-amber-400 text-slate-950 text-xs sm:text-sm font-bold hover:bg-amber-300 transition-colors"
             >
               <PlayArrowIcon fontSize="small" />
               Take Model Test
@@ -142,9 +145,9 @@ export default function DashboardPage() {
                 type="button"
                 onClick={startMistakeDrill}
                 disabled={startingDrill}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] text-sm font-semibold hover:bg-[var(--bg-subtle)] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-orange-600 text-white border border-orange-400 text-xs sm:text-sm font-bold hover:bg-orange-700 transition-colors cursor-pointer"
               >
-                <ErrorOutlineIcon sx={{ fontSize: 18 }} className="text-red-600" />
+                <ErrorOutlineIcon sx={{ fontSize: 18 }} />
                 Drill {data.overview.activeMistakes} Mistakes
               </button>
             )}
@@ -157,127 +160,127 @@ export default function DashboardPage() {
           </div>
         ) : (
           <>
-            {/* Top KPI Cards — Clean Flat Colorful Material Borders */}
+            {/* Top KPI Cards — Solid Color-Header EdTech Classic */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="rounded-xl bg-[var(--bg-card)] border-2 border-blue-200 dark:border-blue-900 border-t-4 border-t-blue-600 p-5 shadow-xs">
-                <div className="flex items-center justify-between text-xs text-[var(--text-muted)] font-semibold">
+              <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border-2 border-blue-600 shadow-xs">
+                <div className="px-4 py-2 bg-blue-600 text-white flex items-center justify-between text-xs font-bold">
                   <span>Exams Completed</span>
-                  <span className="h-7 w-7 rounded-md bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center">
-                    <AssignmentIcon sx={{ fontSize: 17 }} />
-                  </span>
+                  <AssignmentIcon sx={{ fontSize: 17 }} />
                 </div>
-                <div className="mt-2 text-2xl font-bold font-mono-code">
-                  {data.overview.totalExamsTaken}
-                </div>
-                <div className="mt-1 text-xs text-[var(--text-muted)]">
-                  {data.overview.uniqueQuestionsPracticed} / {data.overview.totalBankQuestions} Qs practiced
+                <div className="p-4">
+                  <div className="text-2xl font-bold font-mono-code text-blue-700 dark:text-blue-400">
+                    {data.overview.totalExamsTaken}
+                  </div>
+                  <div className="mt-1 text-xs text-[var(--text-muted)]">
+                    {data.overview.uniqueQuestionsPracticed} / {data.overview.totalBankQuestions} Qs practiced
+                  </div>
                 </div>
               </div>
 
-              <div className="rounded-xl bg-[var(--bg-card)] border-2 border-teal-200 dark:border-teal-900 border-t-4 border-t-teal-600 p-5 shadow-xs">
-                <div className="flex items-center justify-between text-xs text-[var(--text-muted)] font-semibold">
+              <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border-2 border-teal-600 shadow-xs">
+                <div className="px-4 py-2 bg-teal-600 text-white flex items-center justify-between text-xs font-bold">
                   <span>Overall Accuracy</span>
-                  <span className="h-7 w-7 rounded-md bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-400 flex items-center justify-center">
-                    <TrackChangesIcon sx={{ fontSize: 17 }} />
-                  </span>
+                  <TrackChangesIcon sx={{ fontSize: 17 }} />
                 </div>
-                <div className="mt-2 text-2xl font-bold font-mono-code">
-                  {data.overview.overallAccuracy}%
-                </div>
-                <div className="mt-1 text-xs text-[var(--text-muted)]">
-                  Target ≥ 75% for safe cutoffs
+                <div className="p-4">
+                  <div className="text-2xl font-bold font-mono-code text-teal-700 dark:text-teal-400">
+                    {data.overview.overallAccuracy}%
+                  </div>
+                  <div className="mt-1 text-xs text-[var(--text-muted)]">
+                    Target ≥ 75% for safe cutoffs
+                  </div>
                 </div>
               </div>
 
-              <div className="rounded-xl bg-[var(--bg-card)] border-2 border-amber-200 dark:border-amber-900 border-t-4 border-t-amber-600 p-5 shadow-xs">
-                <div className="flex items-center justify-between text-xs text-[var(--text-muted)] font-semibold">
+              <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border-2 border-orange-600 shadow-xs">
+                <div className="px-4 py-2 bg-orange-600 text-white flex items-center justify-between text-xs font-bold">
                   <span>Mistake Bank</span>
-                  <span className="h-7 w-7 rounded-md bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-400 flex items-center justify-center">
-                    <ErrorOutlineIcon sx={{ fontSize: 17 }} />
-                  </span>
+                  <ErrorOutlineIcon sx={{ fontSize: 17 }} />
                 </div>
-                <div className="mt-2 text-2xl font-bold font-mono-code">
-                  {data.overview.activeMistakes}
-                </div>
-                <div className="mt-1 text-xs text-[var(--text-muted)]">
-                  {data.overview.bookmarksCount} bookmarked
+                <div className="p-4">
+                  <div className="text-2xl font-bold font-mono-code text-orange-700 dark:text-orange-400">
+                    {data.overview.activeMistakes}
+                  </div>
+                  <div className="mt-1 text-xs text-[var(--text-muted)]">
+                    {data.overview.bookmarksCount} bookmarked
+                  </div>
                 </div>
               </div>
 
-              <div className="rounded-xl bg-[var(--bg-card)] border-2 border-indigo-200 dark:border-indigo-900 border-t-4 border-t-indigo-600 p-5 shadow-xs">
-                <div className="flex items-center justify-between text-xs text-[var(--text-muted)] font-semibold">
+              <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border-2 border-indigo-600 shadow-xs">
+                <div className="px-4 py-2 bg-indigo-600 text-white flex items-center justify-between text-xs font-bold">
                   <span>Best Net Typing</span>
-                  <span className="h-7 w-7 rounded-md bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
-                    <KeyboardIcon sx={{ fontSize: 17 }} />
-                  </span>
+                  <KeyboardIcon sx={{ fontSize: 17 }} />
                 </div>
-                <div className="mt-2 text-2xl font-bold font-mono-code">
-                  {data.overview.bestEnWpm || "—"}{" "}
-                  <span className="text-xs font-normal text-[var(--text-muted)]">EN</span>
-                  {" / "}
-                  {data.overview.bestBnWpm || "—"}{" "}
-                  <span className="text-xs font-normal text-[var(--text-muted)]">BN</span>
+                <div className="p-4">
+                  <div className="text-2xl font-bold font-mono-code text-indigo-700 dark:text-indigo-400">
+                    {data.overview.bestEnWpm || "—"}{" "}
+                    <span className="text-xs font-normal text-[var(--text-muted)]">EN</span>
+                    {" / "}
+                    {data.overview.bestBnWpm || "—"}{" "}
+                    <span className="text-xs font-normal text-[var(--text-muted)]">BN</span>
+                  </div>
+                  <Link
+                    href="/typing"
+                    className="mt-1 inline-block text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
+                  >
+                    Open typing test →
+                  </Link>
                 </div>
-                <Link
-                  href="/typing"
-                  className="mt-1 inline-block text-xs font-medium text-indigo-600 dark:text-indigo-400 hover:underline"
-                >
-                  Open typing test →
-                </Link>
               </div>
             </div>
 
-            {/* 3 Target Track Cards — Material Distinct Flat Top Borders */}
+            {/* 3 Target Track Cards — Solid Color-Header Style */}
             <div className="grid md:grid-cols-3 gap-4">
               {data.trackReadiness.map((t, idx) => {
                 const accent =
                   idx === 0
                     ? {
-                        border: "border-2 border-blue-200 dark:border-blue-900 border-t-4 border-t-blue-600",
-                        badge:
-                          "bg-blue-50 text-blue-800 border-blue-200 dark:bg-blue-950/60 dark:text-blue-300 dark:border-blue-800",
+                        border: "border-2 border-blue-600",
+                        header: "bg-blue-600 text-white",
                         bar: "bg-blue-600",
+                        link: "text-blue-700 dark:text-blue-400",
                       }
                     : idx === 1
                     ? {
-                        border: "border-2 border-teal-200 dark:border-teal-900 border-t-4 border-t-teal-600",
-                        badge:
-                          "bg-teal-50 text-teal-800 border-teal-200 dark:bg-teal-950/60 dark:text-teal-300 dark:border-teal-800",
+                        border: "border-2 border-teal-600",
+                        header: "bg-teal-600 text-white",
                         bar: "bg-teal-600",
+                        link: "text-teal-700 dark:text-teal-400",
                       }
                     : {
-                        border: "border-2 border-indigo-200 dark:border-indigo-900 border-t-4 border-t-indigo-600",
-                        badge:
-                          "bg-indigo-50 text-indigo-800 border-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800",
+                        border: "border-2 border-indigo-600",
+                        header: "bg-indigo-600 text-white",
                         bar: "bg-indigo-600",
+                        link: "text-indigo-700 dark:text-indigo-400",
                       };
                 return (
                   <div
                     key={t.slug}
-                    className={`rounded-xl bg-[var(--bg-card)] ${accent.border} p-5 shadow-xs flex flex-col justify-between`}
+                    className={`rounded-xl overflow-hidden bg-[var(--bg-card)] ${accent.border} shadow-xs flex flex-col justify-between`}
                   >
                     <div>
-                      <div className="flex items-center justify-between gap-2">
-                        <span
-                          className={`text-xs font-semibold px-2.5 py-0.5 rounded border ${accent.badge}`}
-                        >
-                          {t.gradeRange}
-                        </span>
-                        <span className="text-xs font-mono-code text-[var(--text-muted)]">
-                          {t.attemptsCount} exam(s)
-                        </span>
+                      <div className={`px-4 py-3 ${accent.header}`}>
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-[11px] font-bold px-2.5 py-0.5 rounded bg-white text-slate-900">
+                            {t.gradeRange}
+                          </span>
+                          <span className="text-xs font-mono-code text-white/90 font-semibold">
+                            {t.attemptsCount} exam(s)
+                          </span>
+                        </div>
+                        <h2 className="mt-2 font-bold text-base leading-snug">{t.titleEn}</h2>
+                        <p className="text-xs text-white/85 font-bangla">{t.titleBn}</p>
                       </div>
-                      <h2 className="mt-2.5 font-bold text-base">{t.titleEn}</h2>
-                      <p className="text-xs text-[var(--text-muted)] font-bangla">{t.titleBn}</p>
 
-                      <div className="mt-4">
-                        <div className="flex items-center justify-between text-xs mb-1">
-                          <span className="text-[var(--text-muted)]">Avg Score</span>
-                          <span className="font-mono-code font-semibold">
+                      <div className="p-4">
+                        <div className="flex items-center justify-between text-xs mb-1.5">
+                          <span className="text-[var(--text-muted)] font-medium">Avg Score</span>
+                          <span className="font-mono-code font-bold">
                             {t.averagePercentage}%
                           </span>
                         </div>
-                        <div className="h-2 rounded-full bg-[var(--bg-subtle)] overflow-hidden">
+                        <div className="h-2.5 rounded-full bg-[var(--bg-subtle)] overflow-hidden">
                           <div
                             className={`h-full rounded-full ${accent.bar} transition-all`}
                             style={{
@@ -290,7 +293,7 @@ export default function DashboardPage() {
 
                     <Link
                       href={`/exams?track=${t.slug}`}
-                      className="mt-4 inline-flex items-center justify-between text-xs font-semibold text-blue-600 dark:text-blue-400 pt-3 border-t border-[var(--border-subtle)] hover:underline"
+                      className={`px-4 py-3 inline-flex items-center justify-between text-xs font-bold ${accent.link} border-t border-[var(--border-subtle)] bg-[var(--bg-page)] hover:underline`}
                     >
                       <span>Open Track Tests</span>
                       <ArrowForwardIcon sx={{ fontSize: 16 }} />
@@ -302,14 +305,15 @@ export default function DashboardPage() {
 
             {/* Subject Accuracy + Recent Exams */}
             <div className="grid lg:grid-cols-2 gap-6">
-              <div className="rounded-xl bg-[var(--bg-card)] border-2 border-blue-200 dark:border-blue-900 border-t-4 border-t-blue-600 p-5 shadow-xs">
-                <div className="flex items-center justify-between mb-4">
+              <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border-2 border-blue-600 shadow-xs">
+                <div className="px-5 py-3 bg-blue-600 text-white flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <TrendingUpIcon sx={{ fontSize: 18 }} className="text-blue-600" />
+                    <TrendingUpIcon sx={{ fontSize: 18 }} />
                     <h2 className="font-bold text-sm">Subject Accuracy</h2>
                   </div>
-                  <span className="text-xs text-[var(--text-muted)]">Weakest first</span>
+                  <span className="text-xs text-blue-100 font-medium">Weakest first</span>
                 </div>
+                <div className="p-5">
 
                 {data.subjectHeatmap.length === 0 ? (
                   <div className="py-10 text-center text-sm text-[var(--text-muted)]">
@@ -327,21 +331,21 @@ export default function DashboardPage() {
                         className="block group"
                       >
                         <div className="flex items-center justify-between text-xs mb-1">
-                          <span className="font-medium truncate pr-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                          <span className="font-semibold truncate pr-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
                             {sub.subjectName}
                           </span>
-                          <span className="font-mono-code shrink-0">
+                          <span className="font-mono-code shrink-0 font-bold">
                             {sub.correct}/{sub.attempted} ({sub.accuracy}%)
                           </span>
                         </div>
-                        <div className="h-2 rounded-full bg-[var(--bg-subtle)] overflow-hidden">
+                        <div className="h-2.5 rounded-full bg-[var(--bg-subtle)] overflow-hidden">
                           <div
                             className={`h-full rounded-full ${
                               sub.level === "strong"
-                                ? "bg-green-600"
+                                ? "bg-emerald-600"
                                 : sub.level === "moderate"
-                                ? "bg-amber-500"
-                                : "bg-red-600"
+                                ? "bg-orange-500"
+                                : "bg-rose-600"
                             }`}
                             style={{ width: `${Math.max(4, sub.accuracy)}%` }}
                           />
@@ -350,18 +354,20 @@ export default function DashboardPage() {
                     ))}
                   </div>
                 )}
+                </div>
               </div>
 
-              <div className="rounded-xl bg-[var(--bg-card)] border-2 border-teal-200 dark:border-teal-900 border-t-4 border-t-teal-600 p-5 shadow-xs">
-                <div className="flex items-center justify-between mb-4">
+              <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border-2 border-teal-600 shadow-xs">
+                <div className="px-5 py-3 bg-teal-600 text-white flex items-center justify-between">
                   <h2 className="font-bold text-sm">Recent Attempts</h2>
                   <Link
                     href="/analytics"
-                    className="text-xs font-semibold text-teal-700 dark:text-teal-400 hover:underline"
+                    className="text-xs font-bold px-2.5 py-0.5 rounded bg-white text-teal-700 hover:bg-teal-50"
                   >
                     Full Analytics →
                   </Link>
                 </div>
+                <div className="p-5">
 
                 {data.recentAttempts.length === 0 ? (
                   <div className="py-10 text-center text-sm text-[var(--text-muted)]">
@@ -373,10 +379,10 @@ export default function DashboardPage() {
                       <Link
                         key={a.id}
                         href={`/exams/${a.id}/review`}
-                        className="py-3 flex items-center justify-between gap-3 hover:bg-[var(--bg-subtle)] -mx-2 px-2 rounded-lg transition-colors"
+                        className="py-3 flex items-center justify-between gap-3 hover:bg-[var(--bg-subtle)]/60 -mx-2 px-2 rounded-lg transition-colors"
                       >
                         <div className="min-w-0">
-                          <div className="text-sm font-medium truncate">{a.title}</div>
+                          <div className="text-sm font-semibold truncate">{a.title}</div>
                           <div className="text-xs text-[var(--text-muted)] mt-0.5">
                             {new Date(a.submittedAt).toLocaleDateString()} •{" "}
                             <span className="capitalize">{a.mode}</span>
@@ -388,10 +394,10 @@ export default function DashboardPage() {
                               {a.summary.netScore}/{a.summary.maxScore}
                             </div>
                             <span
-                              className={`text-xs font-semibold ${
+                              className={`text-xs font-bold ${
                                 a.summary.passed
-                                  ? "text-green-700 dark:text-green-400"
-                                  : "text-red-600 dark:text-red-400"
+                                  ? "text-emerald-700 dark:text-emerald-400"
+                                  : "text-rose-600 dark:text-rose-400"
                               }`}
                             >
                               {a.summary.percentage}% • {a.summary.passed ? "PASS" : "RETRY"}
@@ -402,6 +408,7 @@ export default function DashboardPage() {
                     ))}
                   </div>
                 )}
+                </div>
               </div>
             </div>
           </>

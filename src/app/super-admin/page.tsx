@@ -287,13 +287,17 @@ export default function SuperAdminPage() {
   return (
     <AppShell>
       <div className="space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        {/* Solid Indigo Super Admin Hero Banner */}
+        <div className="rounded-xl bg-indigo-700 text-white border-2 border-indigo-800 p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight flex items-center gap-2">
-              <SupervisorAccountIcon className="text-indigo-600" />
+            <div className="text-[11px] font-bold uppercase tracking-wider text-indigo-200">
+              Platform Governance &amp; QA Control
+            </div>
+            <h1 className="text-2xl font-bold tracking-tight flex items-center gap-2 mt-0.5">
+              <SupervisorAccountIcon />
               Super Admin Console
             </h1>
-            <p className="text-sm text-[var(--text-muted)]">
+            <p className="text-xs sm:text-sm text-indigo-100 mt-0.5">
               Manage users &amp; admin roles, fix wrong questions/reports, and configure model tests.
             </p>
           </div>

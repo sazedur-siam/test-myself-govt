@@ -154,22 +154,26 @@ function ExamsContent() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      {/* Solid Blue Hero Banner */}
+      <div className="rounded-xl bg-blue-700 text-white border-2 border-blue-800 p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Model Tests</h1>
-          <p className="text-sm text-[var(--text-muted)]">
+          <div className="text-[11px] font-bold uppercase tracking-wider text-blue-200">
+            Full-Page Question Paper + Right-Side OMR Sheet
+          </div>
+          <h1 className="text-2xl font-bold tracking-tight mt-0.5">Model Tests</h1>
+          <p className="text-xs sm:text-sm text-blue-100 mt-0.5">
             Take preset exams or build a custom test from any subjects or your Mistake Bank.
           </p>
         </div>
 
-        <div className="inline-flex rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] p-1 self-start">
+        <div className="inline-flex rounded-lg border-2 border-blue-500 bg-blue-800 p-1 self-start shrink-0">
           <button
             type="button"
             onClick={() => setTab("presets")}
-            className={`px-3.5 py-2 rounded-md text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer ${
+            className={`px-3.5 py-2 rounded-md text-xs font-bold transition-colors flex items-center gap-1.5 cursor-pointer ${
               tab === "presets"
-                ? "bg-blue-600 text-white"
-                : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                ? "bg-amber-400 text-slate-950"
+                : "text-blue-100 hover:text-white"
             }`}
           >
             <QuizIcon sx={{ fontSize: 16 }} />
@@ -178,10 +182,10 @@ function ExamsContent() {
           <button
             type="button"
             onClick={() => setTab("custom")}
-            className={`px-3.5 py-2 rounded-md text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer ${
+            className={`px-3.5 py-2 rounded-md text-xs font-bold transition-colors flex items-center gap-1.5 cursor-pointer ${
               tab === "custom"
-                ? "bg-blue-600 text-white"
-                : "text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                ? "bg-amber-400 text-slate-950"
+                : "text-blue-100 hover:text-white"
             }`}
           >
             <TuneIcon sx={{ fontSize: 16 }} />
@@ -241,63 +245,86 @@ function ExamsContent() {
                 const track = EXAM_TRACKS.find((x) => x.slug === t.trackSlug);
                 const accent =
                   t.trackSlug === "technical-ict-8-10"
-                    ? { border: "border-2 border-blue-200 dark:border-blue-900 border-t-4 border-t-blue-600", badge: "bg-blue-50 text-blue-800 border-blue-200 dark:bg-blue-950/60 dark:text-blue-300 dark:border-blue-800" }
+                    ? {
+                        border: "border-2 border-blue-600",
+                        header: "bg-blue-600 text-white",
+                        pillText: "text-blue-700",
+                        btnMain: "bg-blue-600 hover:bg-blue-700 text-white",
+                        btnAlt: "border-blue-600 text-blue-700 dark:text-blue-300 hover:bg-blue-50 dark:hover:bg-blue-950/50",
+                      }
                     : t.trackSlug === "computer-ops-11-16"
-                    ? { border: "border-2 border-teal-200 dark:border-teal-900 border-t-4 border-t-teal-600", badge: "bg-teal-50 text-teal-800 border-teal-200 dark:bg-teal-950/60 dark:text-teal-300 dark:border-teal-800" }
-                    : { border: "border-2 border-indigo-200 dark:border-indigo-900 border-t-4 border-t-indigo-600", badge: "bg-indigo-50 text-indigo-800 border-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800" };
+                    ? {
+                        border: "border-2 border-teal-600",
+                        header: "bg-teal-600 text-white",
+                        pillText: "text-teal-700",
+                        btnMain: "bg-teal-600 hover:bg-teal-700 text-white",
+                        btnAlt: "border-teal-600 text-teal-700 dark:text-teal-300 hover:bg-teal-50 dark:hover:bg-teal-950/50",
+                      }
+                    : {
+                        border: "border-2 border-indigo-600",
+                        header: "bg-indigo-600 text-white",
+                        pillText: "text-indigo-700",
+                        btnMain: "bg-indigo-600 hover:bg-indigo-700 text-white",
+                        btnAlt: "border-indigo-600 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-50 dark:hover:bg-indigo-950/50",
+                      };
                 return (
                   <div
                     key={t.id}
-                    className={`rounded-xl bg-[var(--bg-card)] ${accent.border} p-5 shadow-xs flex flex-col justify-between`}
+                    className={`rounded-xl overflow-hidden bg-[var(--bg-card)] ${accent.border} shadow-xs flex flex-col justify-between`}
                   >
                     <div>
-                      <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                        <span className={`text-xs font-semibold px-2.5 py-0.5 rounded border ${accent.badge}`}>
-                          {track?.gradeRange ?? t.trackSlug}
-                        </span>
-                        <div className="flex items-center gap-2 text-xs font-mono-code text-[var(--text-muted)]">
-                          <span>{t.questionCount} Qs</span>
-                          <span>•</span>
-                          <span className="inline-flex items-center gap-1">
-                            <AccessTimeIcon sx={{ fontSize: 14 }} /> {t.durationMinutes}m
+                      <div className={`px-5 py-3.5 ${accent.header}`}>
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded bg-white ${accent.pillText}`}>
+                            {track?.gradeRange ?? t.trackSlug}
                           </span>
-                          <span>•</span>
-                          <span>Neg -{t.negativeMarkPerWrong}</span>
+                          <div className="flex items-center gap-2 text-xs font-mono-code font-semibold text-white/95">
+                            <span>{t.questionCount} Qs</span>
+                            <span>•</span>
+                            <span className="inline-flex items-center gap-1">
+                              <AccessTimeIcon sx={{ fontSize: 14 }} /> {t.durationMinutes}m
+                            </span>
+                            <span>•</span>
+                            <span>Neg -{t.negativeMarkPerWrong}</span>
+                          </div>
                         </div>
+
+                        <h2 className="text-base font-bold leading-snug mt-2.5">{t.title}</h2>
+                        {t.titleBn && (
+                          <p className="text-xs text-white/85 font-bangla mt-0.5">
+                            {t.titleBn}
+                          </p>
+                        )}
                       </div>
 
-                      <h2 className="text-base font-bold leading-snug">{t.title}</h2>
-                      {t.titleBn && (
-                        <p className="text-xs text-[var(--text-muted)] font-bangla mt-0.5">
-                          {t.titleBn}
+                      <div className="p-5">
+                        <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+                          {t.description}
                         </p>
-                      )}
-                      <p className="text-xs text-[var(--text-muted)] mt-2.5 leading-relaxed">
-                        {t.description}
-                      </p>
 
-                      {t.userStats && (
-                        <div className="mt-3 inline-flex items-center gap-2 px-2.5 py-1 rounded bg-[var(--bg-subtle)] text-xs">
-                          <span className="text-[var(--text-muted)]">
-                            Best:{" "}
-                            <strong className="font-mono-code text-[var(--text-main)]">
-                              {t.userStats.bestPercentage}%
-                            </strong>
-                          </span>
-                          <span className="text-[var(--text-muted)]">•</span>
-                          <span className="text-[var(--text-muted)]">
-                            {t.userStats.attemptsCount} attempt(s)
-                          </span>
-                        </div>
-                      )}
+                        {t.userStats && (
+                          <div className="mt-3 inline-flex items-center gap-2 px-2.5 py-1 rounded bg-[var(--bg-subtle)] text-xs">
+                            <span className="text-[var(--text-muted)]">
+                              Best:{" "}
+                              <strong className="font-mono-code text-[var(--text-main)]">
+                                {t.userStats.bestPercentage}%
+                              </strong>
+                            </span>
+                            <span className="text-[var(--text-muted)]">•</span>
+                            <span className="text-[var(--text-muted)]">
+                              {t.userStats.attemptsCount} attempt(s)
+                            </span>
+                          </div>
+                        )}
+                      </div>
                     </div>
 
-                    <div className="mt-5 pt-4 border-t border-[var(--border-subtle)] flex items-center gap-2.5">
+                    <div className="px-5 py-3.5 border-t border-[var(--border-subtle)] bg-[var(--bg-page)]/60 flex items-center gap-2.5">
                       <button
                         type="button"
                         onClick={() => startPreset(t.id, "exam")}
                         disabled={startingId !== null}
-                        className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 disabled:opacity-60 transition-colors cursor-pointer"
+                        className={`flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold disabled:opacity-60 transition-colors cursor-pointer ${accent.btnMain}`}
                       >
                         {startingId === `${t.id}:exam` ? (
                           <SyncIcon sx={{ fontSize: 15 }} className="animate-spin" />
@@ -310,7 +337,7 @@ function ExamsContent() {
                         type="button"
                         onClick={() => startPreset(t.id, "practice")}
                         disabled={startingId !== null}
-                        className="px-4 py-2 rounded-lg border border-teal-600 text-teal-700 dark:text-teal-300 bg-teal-50/70 dark:bg-teal-950/40 text-xs font-semibold hover:bg-teal-100 dark:hover:bg-teal-950/70 disabled:opacity-60 transition-colors cursor-pointer"
+                        className={`px-4 py-2 rounded-lg border-2 bg-[var(--bg-card)] text-xs font-bold disabled:opacity-60 transition-colors cursor-pointer ${accent.btnAlt}`}
                       >
                         {startingId === `${t.id}:practice` ? "Starting..." : `Practice (${t.durationMinutes}m)`}
                       </button>
@@ -324,17 +351,18 @@ function ExamsContent() {
       ) : (
         <form
           onSubmit={startCustom}
-          className="rounded-xl bg-[var(--bg-card)] border-2 border-indigo-200 dark:border-indigo-900 border-t-4 border-t-indigo-600 p-6 shadow-xs space-y-6"
+          className="rounded-xl overflow-hidden bg-[var(--bg-card)] border-2 border-indigo-600 shadow-xs"
         >
-          <div className="flex items-center gap-2">
-            <AutoAwesomeIcon fontSize="small" className="text-blue-600" />
+          <div className="px-6 py-4 bg-indigo-600 text-white flex items-center gap-2.5">
+            <AutoAwesomeIcon fontSize="small" />
             <div>
               <h2 className="font-bold text-base">Custom Dynamic Test Generator</h2>
-              <p className="text-xs text-[var(--text-muted)]">
-                Combine subjects, exam patterns, or your Mistake Bank into a timed test.
+              <p className="text-xs text-indigo-100">
+                Combine subjects, exam patterns, or your Mistake Bank into a timed OMR test.
               </p>
             </div>
           </div>
+          <div className="p-6 space-y-6">
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             <div>
@@ -516,6 +544,7 @@ function ExamsContent() {
             )}
             Generate &amp; Start Custom Test
           </button>
+          </div>
         </form>
       )}
     </div>

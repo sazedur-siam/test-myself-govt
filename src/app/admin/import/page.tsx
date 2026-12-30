@@ -108,20 +108,24 @@ export default function BulkImportPage() {
   return (
     <AppShell>
       <div className="space-y-6">
-        <div>
+        <div className="rounded-xl bg-blue-700 text-white border-2 border-blue-800 p-5 sm:p-6 shadow-xs space-y-2">
           <Link
             href="/admin"
-            className="inline-flex items-center gap-1 text-xs text-[var(--text-muted)] hover:text-[var(--text-main)] mb-2"
+            className="inline-flex items-center gap-1 text-xs font-bold text-blue-200 hover:text-white"
           >
             <ArrowBackIcon sx={{ fontSize: 15 }} /> Back to Question Studio
           </Link>
           <h1 className="text-2xl font-bold tracking-tight">Bulk JSON Question Importer</h1>
-          <p className="text-sm text-[var(--text-muted)]">
+          <p className="text-xs sm:text-sm text-blue-100">
             Import batches of up to 500 structured MCQs with automatic duplicate skipping.
           </p>
         </div>
 
-        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 space-y-4">
+        <div className="rounded-xl overflow-hidden border-2 border-blue-600 bg-[var(--bg-card)] shadow-xs">
+          <div className="px-6 py-3 bg-blue-600 text-white text-xs font-bold">
+            JSON Batch Payload (max 500 questions)
+          </div>
+          <div className="p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               <label className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[var(--border-subtle)] text-xs font-semibold hover:bg-[var(--bg-subtle)] cursor-pointer">
@@ -181,6 +185,7 @@ export default function BulkImportPage() {
             placeholder='Paste JSON array [...] or { "questions": [...] } here...'
             className="w-full p-4 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-xs font-mono-code focus:outline-none focus:ring-2 focus:ring-blue-600"
           />
+          </div>
         </div>
       </div>
     </AppShell>

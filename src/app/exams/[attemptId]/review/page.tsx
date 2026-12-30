@@ -153,20 +153,22 @@ export default function ExamReviewPage() {
             </Link>
           </div>
 
-          <div className="rounded-xl bg-[var(--bg-card)] border-2 border-blue-200 dark:border-blue-900 border-t-4 border-t-blue-600 p-6 shadow-xs">
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div
+            className={`rounded-xl overflow-hidden bg-[var(--bg-card)] border-2 ${
+              summary.passed ? "border-emerald-600" : "border-rose-600"
+            } shadow-xs`}
+          >
+            <div
+              className={`px-6 py-4 text-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 ${
+                summary.passed ? "bg-emerald-600" : "bg-rose-600"
+              }`}
+            >
               <div>
                 <div className="flex items-center gap-2">
-                  <span
-                    className={`px-2.5 py-0.5 rounded text-xs font-bold ${
-                      summary.passed
-                        ? "bg-green-100 dark:bg-green-950/60 text-green-800 dark:text-green-300"
-                        : "bg-red-100 dark:bg-red-950/60 text-red-800 dark:text-red-300"
-                    }`}
-                  >
+                  <span className="px-2.5 py-0.5 rounded text-xs font-extrabold bg-white text-slate-900">
                     {summary.passed ? "PASSED" : "NEEDS MORE PRACTICE"}
                   </span>
-                  <span className="text-xs text-[var(--text-muted)]">
+                  <span className="text-xs text-white/90 font-semibold">
                     Neg: -{summary.negativeMarkPerWrong} per wrong
                   </span>
                 </div>
@@ -174,82 +176,84 @@ export default function ExamReviewPage() {
               </div>
 
               <div className="text-left sm:text-right">
-                <div className="text-3xl font-bold font-mono-code text-blue-600 dark:text-blue-400">
+                <div className="text-3xl font-bold font-mono-code">
                   {summary.netScore} / {summary.maxScore}
                 </div>
-                <div className="text-xs text-[var(--text-muted)]">
+                <div className="text-xs text-white/90">
                   Score: <strong>{summary.percentage}%</strong> • Accuracy:{" "}
                   <strong>{summary.accuracyPercent}%</strong>
                 </div>
               </div>
             </div>
 
-            <div className="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-3 pt-5 border-t border-[var(--border-subtle)]">
-              <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] p-3">
-                <div className="text-xs text-[var(--text-muted)]">Correct</div>
-                <div className="text-lg font-bold font-mono-code text-green-700 dark:text-green-400">
-                  +{summary.correct}
+            <div className="p-6">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div className="rounded-lg border-2 border-emerald-600 bg-emerald-50/70 dark:bg-emerald-950/30 p-3">
+                  <div className="text-xs font-semibold text-emerald-800 dark:text-emerald-300">Correct</div>
+                  <div className="text-lg font-bold font-mono-code text-emerald-700 dark:text-emerald-400">
+                    +{summary.correct}
+                  </div>
+                </div>
+                <div className="rounded-lg border-2 border-rose-600 bg-rose-50/70 dark:bg-rose-950/30 p-3">
+                  <div className="text-xs font-semibold text-rose-800 dark:text-rose-300">Wrong</div>
+                  <div className="text-lg font-bold font-mono-code text-rose-700 dark:text-rose-400">
+                    {summary.wrong} (-{summary.negativePenalty})
+                  </div>
+                </div>
+                <div className="rounded-lg border-2 border-slate-400 dark:border-slate-600 bg-[var(--bg-page)] p-3">
+                  <div className="text-xs font-semibold text-[var(--text-muted)]">Skipped</div>
+                  <div className="text-lg font-bold font-mono-code">{summary.skipped}</div>
+                </div>
+                <div className="rounded-lg border-2 border-blue-600 bg-blue-50/70 dark:bg-blue-950/30 p-3">
+                  <div className="text-xs font-semibold text-blue-800 dark:text-blue-300">Attempted</div>
+                  <div className="text-lg font-bold font-mono-code text-blue-700 dark:text-blue-400">
+                    {summary.attempted}/{summary.totalQuestions}
+                  </div>
                 </div>
               </div>
-              <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] p-3">
-                <div className="text-xs text-[var(--text-muted)]">Wrong</div>
-                <div className="text-lg font-bold font-mono-code text-red-600 dark:text-red-400">
-                  {summary.wrong} (-{summary.negativePenalty})
-                </div>
-              </div>
-              <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] p-3">
-                <div className="text-xs text-[var(--text-muted)]">Skipped</div>
-                <div className="text-lg font-bold font-mono-code">{summary.skipped}</div>
-              </div>
-              <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] p-3">
-                <div className="text-xs text-[var(--text-muted)]">Attempted</div>
-                <div className="text-lg font-bold font-mono-code">
-                  {summary.attempted}/{summary.totalQuestions}
-                </div>
-              </div>
-            </div>
 
-            {summary.subjectBreakdown.length > 0 && (
-              <div className="mt-5 pt-5 border-t border-[var(--border-subtle)]">
-                <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)] mb-3">
-                  Subject Breakdown
-                </h2>
-                <div className="overflow-x-auto">
-                  <table className="w-full text-xs">
-                    <thead>
-                      <tr className="border-b border-[var(--border-subtle)] text-[var(--text-muted)] text-left">
-                        <th className="py-2 pr-4">Subject</th>
-                        <th className="py-2 px-2">Correct</th>
-                        <th className="py-2 px-2">Wrong</th>
-                        <th className="py-2 px-2">Skipped</th>
-                        <th className="py-2 px-2">Net</th>
-                        <th className="py-2 pl-2 text-right">Accuracy</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-[var(--border-subtle)]">
-                      {summary.subjectBreakdown.map((sub) => (
-                        <tr key={sub.subjectSlug}>
-                          <td className="py-2.5 pr-4 font-medium">{sub.subjectName}</td>
-                          <td className="py-2.5 px-2 font-mono-code text-green-700 dark:text-green-400">
-                            {sub.correct}
-                          </td>
-                          <td className="py-2.5 px-2 font-mono-code text-red-600 dark:text-red-400">
-                            {sub.wrong}
-                          </td>
-                          <td className="py-2.5 px-2 font-mono-code">{sub.skipped}</td>
-                          <td className="py-2.5 px-2 font-mono-code font-semibold">
-                            {sub.netScore}
-                          </td>
-                          <td className="py-2.5 pl-2 text-right font-mono-code">
-                            {sub.accuracyPercent}%
-                          </td>
+              {summary.subjectBreakdown.length > 0 && (
+                <div className="mt-5 pt-5 border-t border-[var(--border-subtle)]">
+                  <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)] mb-3">
+                    Subject Breakdown
+                  </h2>
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-xs">
+                      <thead>
+                        <tr className="border-b border-[var(--border-subtle)] text-[var(--text-muted)] text-left">
+                          <th className="py-2 pr-4">Subject</th>
+                          <th className="py-2 px-2">Correct</th>
+                          <th className="py-2 px-2">Wrong</th>
+                          <th className="py-2 px-2">Skipped</th>
+                          <th className="py-2 px-2">Net</th>
+                          <th className="py-2 pl-2 text-right">Accuracy</th>
                         </tr>
-                      ))}
-                    </tbody>
-                  </table>
+                      </thead>
+                      <tbody className="divide-y divide-[var(--border-subtle)]">
+                        {summary.subjectBreakdown.map((sub) => (
+                          <tr key={sub.subjectSlug}>
+                            <td className="py-2.5 pr-4 font-medium">{sub.subjectName}</td>
+                            <td className="py-2.5 px-2 font-mono-code text-emerald-700 dark:text-emerald-400 font-bold">
+                              {sub.correct}
+                            </td>
+                            <td className="py-2.5 px-2 font-mono-code text-rose-600 dark:text-rose-400 font-bold">
+                              {sub.wrong}
+                            </td>
+                            <td className="py-2.5 px-2 font-mono-code">{sub.skipped}</td>
+                            <td className="py-2.5 px-2 font-mono-code font-semibold">
+                              {sub.netScore}
+                            </td>
+                            <td className="py-2.5 pl-2 text-right font-mono-code font-bold">
+                              {sub.accuracyPercent}%
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
                 </div>
-              </div>
-            )}
+              )}
+            </div>
           </div>
 
           <div className="flex flex-wrap gap-2">

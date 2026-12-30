@@ -166,29 +166,35 @@ export default function TypingSimulatorPage() {
   return (
     <AppShell>
       <div className="space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        {/* Solid Indigo Hero Banner */}
+        <div className="rounded-xl bg-indigo-700 text-white border-2 border-indigo-800 p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight flex items-center gap-2">
-              <KeyboardIcon className="text-blue-600" />
+            <div className="text-[11px] font-bold uppercase tracking-wider text-indigo-200">
+              BCC Standard Aptitude &amp; Speed Drill
+            </div>
+            <h1 className="text-2xl font-bold tracking-tight flex items-center gap-2 mt-0.5">
+              <KeyboardIcon />
               Govt Typing Simulator
             </h1>
-            <p className="text-sm text-[var(--text-muted)]">
+            <p className="text-xs sm:text-sm text-indigo-100 mt-0.5">
               Computer Operator (30/25 WPM) &amp; Office Assistant cum Typist (20/20 WPM) speed &amp; accuracy tests.
             </p>
           </div>
-          <div className="flex gap-2.5 text-xs font-mono-code">
-            <div className="px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)]">
-              Best EN: <strong>{bestEn} WPM</strong>
+          <div className="flex gap-2.5 text-xs font-mono-code shrink-0">
+            <div className="px-3 py-2 rounded-lg bg-white text-indigo-800 font-bold">
+              Best EN: {bestEn} WPM
             </div>
-            <div className="px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)]">
-              Best BN: <strong>{bestBn} WPM</strong>
+            <div className="px-3 py-2 rounded-lg bg-amber-400 text-slate-950 font-bold">
+              Best BN: {bestBn} WPM
             </div>
           </div>
         </div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          {TYPING_BENCHMARKS.map((b) => {
+          {TYPING_BENCHMARKS.map((b, i) => {
             const active = b.id === benchmarkId;
+            const headColors = ["bg-blue-600", "bg-teal-600", "bg-indigo-600", "bg-orange-600"];
+            const borderColors = ["border-blue-600", "border-teal-600", "border-indigo-600", "border-orange-600"];
             return (
               <button
                 key={b.id}
@@ -198,18 +204,20 @@ export default function TypingSimulatorPage() {
                   setPassageIdx(0);
                   resetTest(durationSec);
                 }}
-                className={`text-left p-4 rounded-xl bg-[var(--bg-card)] border-2 border-t-4 shadow-xs transition-colors cursor-pointer ${
-                  active
-                    ? "border-blue-400 border-t-blue-600 bg-blue-50/70 dark:bg-blue-950/40"
-                    : "border-violet-200 dark:border-violet-900 border-t-violet-500 hover:border-blue-400"
+                className={`text-left rounded-xl overflow-hidden bg-[var(--bg-card)] border-2 ${borderColors[i % 4]} shadow-xs transition-all cursor-pointer ${
+                  active ? "ring-2 ring-offset-1 ring-blue-500" : "opacity-90 hover:opacity-100"
                 }`}
               >
-                <div className="text-xs font-bold">{b.title}</div>
-                <div className="mt-1 text-lg font-bold font-mono-code text-blue-600 dark:text-blue-400">
-                  {b.targetWpm} WPM
+                <div className={`px-3.5 py-2 text-xs font-bold text-white ${headColors[i % 4]}`}>
+                  {b.title}
                 </div>
-                <div className="text-[11px] text-[var(--text-muted)] mt-0.5">
-                  Min {b.minAccuracy}% accuracy • {b.gradeNote}
+                <div className="p-3.5">
+                  <div className="text-lg font-bold font-mono-code text-[var(--text-main)]">
+                    {b.targetWpm} WPM
+                  </div>
+                  <div className="text-[11px] text-[var(--text-muted)] mt-0.5">
+                    Min {b.minAccuracy}% accuracy • {b.gradeNote}
+                  </div>
                 </div>
               </button>
             );
@@ -274,7 +282,12 @@ export default function TypingSimulatorPage() {
           </div>
         </div>
 
-        <div className="rounded-xl bg-[var(--bg-card)] border-2 border-teal-200 dark:border-teal-900 border-t-4 border-t-teal-600 p-6 shadow-xs space-y-4">
+        <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border-2 border-teal-600 shadow-xs">
+          <div className="px-5 py-2.5 bg-teal-600 text-white text-xs font-bold flex items-center justify-between">
+            <span>Live Typing Passage ({benchmark.language === "bn" ? "Bangla" : "English"})</span>
+            <span className="font-mono-code">Target: {benchmark.targetWpm} Net WPM</span>
+          </div>
+          <div className="p-6 space-y-4">
           <div className="p-4 rounded-lg bg-[var(--bg-subtle)] text-base sm:text-lg leading-loose font-bangla select-none">
             {targetText.split("").map((ch, idx) => {
               let cls = "text-[var(--text-muted)]";
@@ -342,6 +355,7 @@ export default function TypingSimulatorPage() {
               </button>
             </div>
           )}
+          </div>
         </div>
 
         {history.length > 0 && (

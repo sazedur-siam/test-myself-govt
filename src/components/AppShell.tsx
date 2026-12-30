@@ -106,19 +106,19 @@ export function AppShell({ children, user: initialUser }: AppShellProps) {
   return (
     <div className="min-h-screen flex flex-col lg:flex-row bg-[var(--bg-page)] text-[var(--text-main)]">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 border-r border-[var(--border-subtle)] bg-[var(--bg-card)]">
-        <div className="px-5 py-4 border-b border-[var(--border-subtle)] flex items-center gap-3">
-          <div className="h-9 w-9 rounded-lg bg-blue-600 text-white flex items-center justify-center">
+      <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 border-r-2 border-slate-200 dark:border-slate-800 bg-[var(--bg-card)]">
+        <div className="px-5 py-4 bg-blue-700 text-white border-b-2 border-blue-800 flex items-center gap-3">
+          <div className="h-9 w-9 rounded-lg bg-white text-blue-700 flex items-center justify-center shrink-0">
             <SchoolIcon fontSize="small" />
           </div>
           <div>
             <div className="font-bold text-sm leading-tight">Test Myself Govt</div>
-            <div className="text-xs text-[var(--text-muted)]">IT &amp; Grade 9–11 Prep</div>
+            <div className="text-xs text-blue-100">IT &amp; Grade 9–11 Prep</div>
           </div>
         </div>
 
         <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
-          <div className="px-3 pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+          <div className="px-3 pb-1.5 text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
             Study &amp; Exams
           </div>
           {navItems.map(({ href, label, Icon }) => {
@@ -127,10 +127,10 @@ export function AppShell({ children, user: initialUser }: AppShellProps) {
               <Link
                 key={href}
                 href={href}
-                className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors border ${
+                className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold transition-colors border-2 ${
                   active
-                    ? "bg-blue-50 dark:bg-blue-950/60 border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300 font-semibold"
-                    : "border-transparent text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-main)]"
+                    ? "bg-blue-600 border-blue-700 text-white shadow-xs"
+                    : "border-transparent text-[var(--text-muted)] hover:bg-blue-50 dark:hover:bg-blue-950/40 hover:text-blue-700 dark:hover:text-blue-300"
                 }`}
               >
                 <Icon fontSize="small" />
@@ -141,7 +141,7 @@ export function AppShell({ children, user: initialUser }: AppShellProps) {
 
           {adminItems.length > 0 && (
             <>
-              <div className="pt-5 px-3 pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+              <div className="pt-5 px-3 pb-1.5 text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
                 Administration
               </div>
               {adminItems.map(({ href, label, Icon }) => {
@@ -151,12 +151,12 @@ export function AppShell({ children, user: initialUser }: AppShellProps) {
                   <Link
                     key={href}
                     href={href}
-                    className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors border ${
+                    className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold transition-colors border-2 ${
                       active
                         ? isSuper
-                          ? "bg-indigo-50 dark:bg-indigo-950/60 border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 font-semibold"
-                          : "bg-blue-50 dark:bg-blue-950/60 border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300 font-semibold"
-                        : "border-transparent text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-main)]"
+                          ? "bg-indigo-600 border-indigo-700 text-white shadow-xs"
+                          : "bg-blue-600 border-blue-700 text-white shadow-xs"
+                        : "border-transparent text-[var(--text-muted)] hover:bg-indigo-50 dark:hover:bg-indigo-950/40 hover:text-indigo-700 dark:hover:text-indigo-300"
                     }`}
                   >
                     <Icon fontSize="small" />
@@ -211,9 +211,9 @@ export function AppShell({ children, user: initialUser }: AppShellProps) {
       </aside>
 
       {/* Mobile Top Bar */}
-      <header className="lg:hidden sticky top-0 z-30 border-b border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 py-3 flex items-center justify-between">
+      <header className="lg:hidden sticky top-0 z-30 border-b-2 border-blue-800 bg-blue-700 text-white px-4 py-3 flex items-center justify-between">
         <Link href="/dashboard" className="flex items-center gap-2.5">
-          <div className="h-8 w-8 rounded-lg bg-blue-600 text-white flex items-center justify-center">
+          <div className="h-8 w-8 rounded-lg bg-white text-blue-700 flex items-center justify-center">
             <SchoolIcon sx={{ fontSize: 18 }} />
           </div>
           <span className="font-bold text-sm">Test Myself Govt</span>
@@ -222,7 +222,7 @@ export function AppShell({ children, user: initialUser }: AppShellProps) {
           <button
             type="button"
             onClick={toggleTheme}
-            className="p-2 rounded-lg border border-[var(--border-subtle)]"
+            className="p-2 rounded-lg border border-blue-500 bg-blue-600 text-white"
             aria-label="Toggle theme"
           >
             {theme === "dark" ? (
@@ -234,7 +234,7 @@ export function AppShell({ children, user: initialUser }: AppShellProps) {
           <button
             type="button"
             onClick={() => setMobileMenuOpen((v) => !v)}
-            className="p-2 rounded-lg border border-[var(--border-subtle)]"
+            className="p-2 rounded-lg border border-blue-500 bg-blue-600 text-white"
             aria-label="Toggle navigation"
           >
             {mobileMenuOpen ? (
@@ -248,17 +248,17 @@ export function AppShell({ children, user: initialUser }: AppShellProps) {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden border-b border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 py-3 space-y-1">
+        <div className="lg:hidden border-b-2 border-blue-600 bg-[var(--bg-card)] px-4 py-3 space-y-1">
           {[...navItems, ...adminItems].map(({ href, label, Icon }) => {
-            const active = pathname === href;
+            const active = pathname === href || pathname.startsWith(`${href}/`);
             return (
               <Link
                 key={href}
                 href={href}
                 onClick={() => setMobileMenuOpen(false)}
-                className={`flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium ${
+                className={`flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-semibold ${
                   active
-                    ? "bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 font-semibold"
+                    ? "bg-blue-600 text-white"
                     : "text-[var(--text-muted)] hover:bg-[var(--bg-subtle)]"
                 }`}
               >

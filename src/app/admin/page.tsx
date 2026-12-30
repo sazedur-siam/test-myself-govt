@@ -235,16 +235,20 @@ export default function AdminStudioPage() {
   return (
     <AppShell>
       <div className="space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        {/* Solid Blue Hero Banner */}
+        <div className="rounded-xl bg-blue-700 text-white border-2 border-blue-800 p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight">Question Studio</h1>
-            <p className="text-sm text-[var(--text-muted)]">
+            <div className="text-[11px] font-bold uppercase tracking-wider text-blue-200">
+              Admin Authoring &amp; Verification
+            </div>
+            <h1 className="text-2xl font-bold tracking-tight mt-0.5">Question Studio</h1>
+            <p className="text-xs sm:text-sm text-blue-100 mt-0.5">
               Add Bangla/English/KaTeX questions or verify imported question sets.
             </p>
           </div>
           <Link
             href="/admin/import"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 self-start"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-amber-400 text-slate-950 text-xs font-bold hover:bg-amber-300 self-start shrink-0"
           >
             <UploadFileIcon sx={{ fontSize: 16 }} /> Bulk JSON Importer
           </Link>
@@ -252,11 +256,12 @@ export default function AdminStudioPage() {
 
         <form
           onSubmit={handleCreate}
-          className="m-card rounded-xl border-t-4 border-t-blue-600 p-6 space-y-4"
+          className="rounded-xl overflow-hidden bg-[var(--bg-card)] border-2 border-blue-600 shadow-xs"
         >
-          <div className="font-bold text-sm flex items-center gap-1.5">
-            <AddIcon sx={{ fontSize: 18 }} className="text-blue-600" /> Add New Question
+          <div className="px-6 py-3 bg-blue-600 text-white font-bold text-sm flex items-center gap-1.5">
+            <AddIcon sx={{ fontSize: 18 }} /> Add New Question
           </div>
+          <div className="p-6 space-y-4">
 
           {error && (
             <div className="rounded-lg bg-red-50 dark:bg-red-950/40 border border-red-200 px-3 py-2 text-xs text-red-700 dark:text-red-300">
@@ -446,19 +451,20 @@ export default function AdminStudioPage() {
               Save Question
             </button>
           </div>
+          </div>
         </form>
 
-        <div className="m-card rounded-xl border-t-4 border-t-teal-600 p-5 space-y-4">
-          <div className="flex items-center justify-between">
+        <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border-2 border-teal-600 shadow-xs">
+          <div className="px-5 py-3 bg-teal-600 text-white flex items-center justify-between">
             <h2 className="font-bold text-sm">Question Management Queue</h2>
             <div className="flex gap-1.5">
               <button
                 type="button"
                 onClick={() => setReviewFilter("all")}
-                className={`px-3 py-1 rounded-lg text-xs border cursor-pointer ${
+                className={`px-3 py-1 rounded-lg text-xs font-bold cursor-pointer ${
                   reviewFilter === "all"
-                    ? "bg-blue-600 text-white border-blue-600"
-                    : "border-[var(--border-subtle)]"
+                    ? "bg-white text-teal-800"
+                    : "bg-teal-700 text-teal-100 hover:bg-teal-800"
                 }`}
               >
                 Latest
@@ -466,16 +472,17 @@ export default function AdminStudioPage() {
               <button
                 type="button"
                 onClick={() => setReviewFilter("needs_review")}
-                className={`px-3 py-1 rounded-lg text-xs border cursor-pointer ${
+                className={`px-3 py-1 rounded-lg text-xs font-bold cursor-pointer ${
                   reviewFilter === "needs_review"
-                    ? "bg-amber-600 text-white border-amber-600"
-                    : "border-[var(--border-subtle)]"
+                    ? "bg-amber-400 text-slate-950"
+                    : "bg-teal-700 text-teal-100 hover:bg-teal-800"
                 }`}
               >
                 Needs Review
               </button>
             </div>
           </div>
+          <div className="p-5">
 
           {loading ? (
             <div className="py-8 text-center text-xs text-[var(--text-muted)]">
@@ -537,6 +544,7 @@ export default function AdminStudioPage() {
               ))}
             </div>
           )}
+          </div>
         </div>
       </div>
 

@@ -4,14 +4,14 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg-page: #f4f6f9;
+  --bg-page: #f1f5f9;
   --bg-card: #ffffff;
-  --bg-subtle: #eef2f6;
-  --text-main: #111827;
-  --text-muted: #4b5563;
+  --bg-subtle: #e2e8f0;
+  --text-main: #0f172a;
+  --text-muted: #475569;
   --border-subtle: #cbd5e1;
-  --accent: #1976d2;
-  --accent-soft: #e3f2fd;
+  --accent: #2563eb;
+  --accent-soft: #eff6ff;
 }
 
 .dark {

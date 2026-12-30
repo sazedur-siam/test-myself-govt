@@ -100,10 +100,14 @@ export default function MistakesPage() {
   return (
     <AppShell>
       <div className="space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        {/* Solid Orange Hero Banner */}
+        <div className="rounded-xl bg-orange-600 text-white border-2 border-orange-700 p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight">Mistake Bank &amp; Bookmarks</h1>
-            <p className="text-sm text-[var(--text-muted)]">
+            <div className="text-[11px] font-bold uppercase tracking-wider text-orange-100">
+              Spaced Mastery &amp; Bookmarks
+            </div>
+            <h1 className="text-2xl font-bold tracking-tight mt-0.5">Mistake Bank &amp; Bookmarks</h1>
+            <p className="text-xs sm:text-sm text-orange-100 mt-0.5">
               Wrong answers save automatically and clear after 2 consecutive correct re-tests.
             </p>
           </div>
@@ -112,7 +116,7 @@ export default function MistakesPage() {
               type="button"
               onClick={startRetest}
               disabled={starting}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 disabled:opacity-60 cursor-pointer self-start"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-white text-orange-700 text-xs font-bold hover:bg-orange-50 disabled:opacity-60 cursor-pointer self-start shrink-0"
             >
               {starting ? (
                 <SyncIcon sx={{ fontSize: 16 }} className="animate-spin" />

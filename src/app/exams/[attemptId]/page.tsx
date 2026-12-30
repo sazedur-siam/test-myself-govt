@@ -248,20 +248,20 @@ export default function ExamHallPage() {
 
   const renderOmrPanel = (isMobileDrawer = false) => (
     <div
-      className={`rounded-xl bg-[var(--bg-card)] border-2 border-indigo-300 dark:border-indigo-800 border-t-4 border-t-indigo-600 shadow-xs flex flex-col ${
+      className={`rounded-xl overflow-hidden bg-[var(--bg-card)] border-2 border-teal-600 shadow-xs flex flex-col ${
         isMobileDrawer ? "h-full rounded-none border-0" : "sticky top-20 max-h-[calc(100vh-6rem)]"
       }`}
     >
-      {/* OMR Header */}
-      <div className="px-4 py-3.5 border-b-2 border-indigo-100 dark:border-indigo-900 bg-indigo-50/70 dark:bg-indigo-950/40 rounded-t-lg">
+      {/* Solid Teal OMR Header */}
+      <div className="px-4 py-3.5 bg-teal-600 text-white">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <AssignmentIcon sx={{ fontSize: 18 }} className="text-indigo-700 dark:text-indigo-400" />
+            <AssignmentIcon sx={{ fontSize: 18 }} />
             <div>
-              <div className="text-xs font-extrabold tracking-wider uppercase text-indigo-900 dark:text-indigo-200">
+              <div className="text-xs font-extrabold tracking-wider uppercase">
                 OMR Answer Sheet
               </div>
-              <div className="text-[11px] text-[var(--text-muted)]">
+              <div className="text-[11px] text-teal-100">
                 Fill circles here • Click # to jump
               </div>
             </div>
@@ -270,13 +270,13 @@ export default function ExamHallPage() {
             <button
               type="button"
               onClick={() => setMobileOmrOpen(false)}
-              className="p-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] cursor-pointer"
+              className="p-1.5 rounded-lg border border-teal-400 bg-teal-700 text-white cursor-pointer"
               aria-label="Close OMR sheet"
             >
               <CloseIcon sx={{ fontSize: 18 }} />
             </button>
           ) : (
-            <span className="px-2 py-0.5 rounded bg-indigo-600 text-white font-mono-code text-xs font-bold">
+            <span className="px-2.5 py-0.5 rounded bg-white text-teal-800 font-mono-code text-xs font-bold">
               {stats.answered}/{questions.length}
             </span>
           )}
@@ -295,10 +295,10 @@ export default function ExamHallPage() {
               key={fKey}
               type="button"
               onClick={() => setOmrFilter(fKey)}
-              className={`flex-1 py-1 rounded-md text-[11px] font-semibold border transition-colors cursor-pointer ${
+              className={`flex-1 py-1 rounded-md text-[11px] font-bold border transition-colors cursor-pointer ${
                 omrFilter === fKey
-                  ? "bg-indigo-600 text-white border-indigo-600"
-                  : "bg-[var(--bg-card)] border-indigo-200 dark:border-indigo-800 text-[var(--text-muted)] hover:text-[var(--text-main)]"
+                  ? "bg-amber-400 text-slate-950 border-amber-400"
+                  : "bg-teal-700 border-teal-500 text-teal-50 hover:bg-teal-800"
               }`}
             >
               {fLabel}
@@ -439,23 +439,23 @@ export default function ExamHallPage() {
 
   return (
     <div className="min-h-screen bg-[var(--bg-page)] text-[var(--text-main)] flex flex-col">
-      {/* Sticky Exam Top Bar */}
-      <header className="sticky top-0 z-30 border-b-2 border-blue-600 bg-[var(--bg-card)] px-4 sm:px-6 h-16 flex items-center justify-between gap-3 shadow-xs">
+      {/* Sticky Solid Blue Exam Top Bar */}
+      <header className="sticky top-0 z-30 border-b-2 border-blue-900 bg-blue-700 text-white px-4 sm:px-6 h-16 flex items-center justify-between gap-3 shadow-sm">
         <div className="min-w-0">
           <div className="text-sm sm:text-base font-bold truncate">{attempt.title}</div>
-          <div className="text-xs text-[var(--text-muted)] flex flex-wrap items-center gap-2">
+          <div className="text-xs text-blue-100 flex flex-wrap items-center gap-2">
             <span
-              className={`px-2 py-0.5 rounded font-semibold text-[11px] ${
+              className={`px-2 py-0.5 rounded font-bold text-[11px] ${
                 attempt.mode === "exam"
-                  ? "bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300"
-                  : "bg-teal-100 text-teal-800 dark:bg-teal-950 dark:text-teal-300"
+                  ? "bg-white text-blue-800"
+                  : "bg-teal-400 text-slate-950"
               }`}
             >
               {attempt.mode === "exam" ? "Main Exam" : "Timed Practice"}
             </span>
             <span>Neg: -{attempt.negativeMarkPerWrong}</span>
             <span>•</span>
-            <span className="font-mono-code font-semibold text-[var(--text-main)]">
+            <span className="font-mono-code font-bold text-white">
               OMR: {stats.answered}/{questions.length}
             </span>
           </div>
@@ -465,10 +465,10 @@ export default function ExamHallPage() {
           <div
             className={`px-3 py-1.5 rounded-lg font-mono-code text-sm font-bold flex items-center gap-1.5 border-2 ${
               timerDanger
-                ? "bg-red-50 dark:bg-red-950/60 border-red-500 text-red-700 dark:text-red-300"
+                ? "bg-rose-600 border-white text-white"
                 : timerWarn
-                ? "bg-amber-50 dark:bg-amber-950/60 border-amber-500 text-amber-800 dark:text-amber-300"
-                : "bg-blue-50 dark:bg-blue-950/40 border-blue-300 dark:border-blue-800 text-blue-800 dark:text-blue-200"
+                ? "bg-amber-400 border-amber-200 text-slate-950"
+                : "bg-white border-blue-300 text-blue-900"
             }`}
           >
             <AccessTimeIcon sx={{ fontSize: 17 }} />
@@ -479,7 +479,7 @@ export default function ExamHallPage() {
             type="button"
             onClick={() => setShowConfirm(true)}
             disabled={submitting}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-500 text-white text-xs font-bold hover:bg-emerald-600 transition-colors cursor-pointer"
           >
             <SendIcon sx={{ fontSize: 15 }} />
             Submit

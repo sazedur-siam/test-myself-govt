@@ -264,32 +264,32 @@ function TopicDetailContent() {
 
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div className="space-y-2">
+      {/* Solid Indigo Topic Hero Header */}
+      <div className="rounded-xl bg-indigo-700 text-white border-2 border-indigo-800 p-5 sm:p-6 shadow-xs space-y-3">
         <Link
           href="/topics"
-          className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text-main)]"
+          className="inline-flex items-center gap-1 text-xs font-bold text-indigo-200 hover:text-white"
         >
           <ArrowBackIcon sx={{ fontSize: 15 }} /> Back to All Topics
         </Link>
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
           <div>
             <h1 className="text-2xl font-bold tracking-tight">{subject.nameEn}</h1>
-            <p className="text-sm text-[var(--text-muted)] font-bangla">
+            <p className="text-sm text-indigo-100 font-bangla mt-0.5">
               {subject.nameBn}
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2 text-xs font-mono-code">
-            <span className="px-2.5 py-1 rounded-lg bg-blue-600 text-white font-bold">
+            <span className="px-2.5 py-1 rounded-lg bg-white text-indigo-700 font-bold">
               {subject.questionCount} Questions
             </span>
             {subject.prevYearCount > 0 && (
-              <span className="px-2.5 py-1 rounded-lg bg-amber-50 dark:bg-amber-950/50 border border-amber-300 dark:border-amber-800 text-amber-800 dark:text-amber-300 font-semibold">
+              <span className="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 font-bold">
                 {subject.prevYearCount} Previous Year
               </span>
             )}
             {subject.userStats && (
-              <span className="px-2.5 py-1 rounded-lg bg-teal-50 dark:bg-teal-950/50 border border-teal-300 dark:border-teal-800 text-teal-800 dark:text-teal-300 font-semibold">
+              <span className="px-2.5 py-1 rounded-lg bg-teal-500 text-white font-bold">
                 Practiced: {subject.userStats.attemptedCount}/{subject.questionCount}
                 {subject.userStats.accuracyPercent !== null
                   ? ` (${subject.userStats.accuracyPercent}%)`
@@ -300,27 +300,25 @@ function TopicDetailContent() {
         </div>
       </div>
 
-      {/* Topic-Wise Exam Launcher Panel */}
-      <div className="rounded-xl bg-[var(--bg-card)] border-2 border-indigo-200 dark:border-indigo-900 border-t-4 border-t-indigo-600 p-5 shadow-xs space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2">
+      {/* Topic-Wise Exam Launcher Card — Solid Blue Header */}
+      <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border-2 border-blue-600 shadow-xs">
+        <div className="px-5 py-3 bg-blue-600 text-white flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <PlayArrowIcon className="text-indigo-600" fontSize="small" />
+            <PlayArrowIcon fontSize="small" />
             <div>
               <h2 className="font-bold text-sm">
                 Take Timed OMR Exam on{" "}
-                <span className="text-indigo-700 dark:text-indigo-400">
+                <span className="underline decoration-amber-300 decoration-2">
                   {activeSubTopicMeta ? activeSubTopicMeta.nameEn : subject.nameEn}
                 </span>
               </h2>
-              <p className="text-[11px] text-[var(--text-muted)]">
-                Select a sub-topic chip below to focus both your study list and timed OMR test.
-              </p>
             </div>
           </div>
-          <span className="inline-flex items-center gap-1 text-[11px] text-[var(--text-muted)]">
+          <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded bg-blue-800 text-blue-100">
             <AccessTimeIcon sx={{ fontSize: 14 }} /> Full-Page Paper + Right OMR Sheet
           </span>
         </div>
+        <div className="p-5 space-y-4">
 
         {/* Interactive Sub-Topic Chips */}
         {subject.topics.length > 0 && (
@@ -460,26 +458,27 @@ function TopicDetailContent() {
             Start Timed Practice ({examDuration}m)
           </button>
         </div>
+        </div>
       </div>
 
-      {/* Topic Study Notes / Cheat Sheets */}
+      {/* Topic Study Notes / Cheat Sheets — Solid Teal Header */}
       {subject.studyNotes && subject.studyNotes.length > 0 && (
-        <div className="rounded-xl bg-[var(--bg-card)] border-2 border-teal-200 dark:border-teal-900 border-l-4 border-l-teal-600 p-5 shadow-xs space-y-3">
-          <div className="flex items-center justify-between gap-2">
-            <h2 className="font-bold text-sm flex items-center gap-1.5 text-teal-800 dark:text-teal-300">
+        <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border-2 border-teal-600 shadow-xs">
+          <div className="px-5 py-3 bg-teal-600 text-white flex items-center justify-between gap-2">
+            <h2 className="font-bold text-sm flex items-center gap-1.5">
               <AutoStoriesIcon sx={{ fontSize: 18 }} />
               Topic Quick Cheat Sheet ({subject.studyNotes.length})
             </h2>
             <button
               type="button"
               onClick={() => setShowNotes((v) => !v)}
-              className="text-xs font-semibold text-teal-700 dark:text-teal-300 hover:underline cursor-pointer"
+              className="text-xs font-bold px-2.5 py-0.5 rounded bg-white text-teal-700 hover:bg-teal-50 cursor-pointer"
             >
               {showNotes ? "Hide Notes" : "Show Notes"}
             </button>
           </div>
           {showNotes && (
-            <div className="space-y-4 pt-1">
+            <div className="p-5 space-y-4">
               {subject.studyNotes.map((n) => (
                 <div
                   key={n.id}

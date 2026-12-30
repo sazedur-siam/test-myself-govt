@@ -181,18 +181,21 @@ export default function ExamAnalyticsPage() {
   return (
     <AppShell>
       <div className="space-y-6">
-        {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        {/* Solid Blue Hero Header */}
+        <div className="rounded-xl bg-blue-700 text-white border-2 border-blue-800 p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight flex items-center gap-2">
-              <InsightsIcon className="text-blue-600" />
+            <div className="text-[11px] font-bold uppercase tracking-wider text-blue-200">
+              Performance Intelligence
+            </div>
+            <h1 className="text-2xl font-bold tracking-tight flex items-center gap-2 mt-0.5">
+              <InsightsIcon />
               Exam Analytics
             </h1>
-            <p className="text-sm text-[var(--text-muted)]">
+            <p className="text-xs sm:text-sm text-blue-100 mt-0.5">
               Deep breakdown of your score trends, negative marking loss, subject mastery, and typing readiness.
             </p>
           </div>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-1.5 bg-blue-800 border-2 border-blue-500 p-1 rounded-lg self-start shrink-0">
             {(
               [
                 ["all", "All Tests"],
@@ -204,10 +207,10 @@ export default function ExamAnalyticsPage() {
                 key={key}
                 type="button"
                 onClick={() => setModeFilter(key)}
-                className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold border-2 transition-colors cursor-pointer ${
+                className={`px-3 py-1.5 rounded-md text-xs font-bold transition-colors cursor-pointer ${
                   modeFilter === key
-                    ? "bg-blue-600 text-white border-blue-600"
-                    : "border-slate-300 dark:border-slate-700 bg-[var(--bg-card)] hover:border-blue-400"
+                    ? "bg-amber-400 text-slate-950"
+                    : "text-blue-100 hover:text-white"
                 }`}
               >
                 {label}
@@ -222,123 +225,124 @@ export default function ExamAnalyticsPage() {
           </div>
         ) : (
           <>
-            {/* 6 Colorful Material-Bordered KPI Cards */}
+            {/* 6 Solid Color-Header KPI Cards */}
             <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
-              <div className="rounded-xl bg-[var(--bg-card)] border-2 border-blue-200 dark:border-blue-900 border-t-4 border-t-blue-600 p-4 shadow-xs">
-                <div className="flex items-center justify-between text-xs font-semibold text-[var(--text-muted)]">
+              <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border-2 border-blue-600 shadow-xs">
+                <div className="px-4 py-2 bg-blue-600 text-white flex items-center justify-between text-xs font-bold">
                   <span>Total Exams Taken</span>
-                  <span className="h-7 w-7 rounded-md bg-blue-50 dark:bg-blue-950 text-blue-600 flex items-center justify-center">
-                    <AssignmentIcon sx={{ fontSize: 17 }} />
-                  </span>
+                  <AssignmentIcon sx={{ fontSize: 17 }} />
                 </div>
-                <div className="mt-2 text-2xl font-bold font-mono-code text-blue-700 dark:text-blue-400">
-                  {data.overview.totalExamsTaken}
-                </div>
-                <div className="mt-1 text-xs text-[var(--text-muted)]">
-                  {data.overview.mainExamsCount} Main • {data.overview.practiceExamsCount} Practice
+                <div className="p-4">
+                  <div className="text-2xl font-bold font-mono-code text-blue-700 dark:text-blue-400">
+                    {data.overview.totalExamsTaken}
+                  </div>
+                  <div className="mt-1 text-xs text-[var(--text-muted)]">
+                    {data.overview.mainExamsCount} Main • {data.overview.practiceExamsCount} Practice
+                  </div>
                 </div>
               </div>
 
-              <div className="rounded-xl bg-[var(--bg-card)] border-2 border-teal-200 dark:border-teal-900 border-t-4 border-t-teal-600 p-4 shadow-xs">
-                <div className="flex items-center justify-between text-xs font-semibold text-[var(--text-muted)]">
+              <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border-2 border-teal-600 shadow-xs">
+                <div className="px-4 py-2 bg-teal-600 text-white flex items-center justify-between text-xs font-bold">
                   <span>Average Score &amp; Pass Rate</span>
-                  <span className="h-7 w-7 rounded-md bg-teal-50 dark:bg-teal-950 text-teal-700 flex items-center justify-center">
-                    <EmojiEventsIcon sx={{ fontSize: 17 }} />
-                  </span>
+                  <EmojiEventsIcon sx={{ fontSize: 17 }} />
                 </div>
-                <div className="mt-2 text-2xl font-bold font-mono-code text-teal-700 dark:text-teal-400">
-                  {data.overview.averageNetPercentage}%
-                </div>
-                <div className="mt-1 text-xs text-[var(--text-muted)]">
-                  Pass rate: <strong>{data.overview.passRatePercent}%</strong> • Best:{" "}
-                  <strong>{data.overview.bestExamPercentage}%</strong>
+                <div className="p-4">
+                  <div className="text-2xl font-bold font-mono-code text-teal-700 dark:text-teal-400">
+                    {data.overview.averageNetPercentage}%
+                  </div>
+                  <div className="mt-1 text-xs text-[var(--text-muted)]">
+                    Pass rate: <strong>{data.overview.passRatePercent}%</strong> • Best:{" "}
+                    <strong>{data.overview.bestExamPercentage}%</strong>
+                  </div>
                 </div>
               </div>
 
-              <div className="rounded-xl bg-[var(--bg-card)] border-2 border-green-200 dark:border-green-900 border-t-4 border-t-green-600 p-4 shadow-xs">
-                <div className="flex items-center justify-between text-xs font-semibold text-[var(--text-muted)]">
+              <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border-2 border-emerald-600 shadow-xs">
+                <div className="px-4 py-2 bg-emerald-600 text-white flex items-center justify-between text-xs font-bold">
                   <span>Overall Accuracy</span>
-                  <span className="h-7 w-7 rounded-md bg-green-50 dark:bg-green-950 text-green-700 flex items-center justify-center">
-                    <TrackChangesIcon sx={{ fontSize: 17 }} />
-                  </span>
+                  <TrackChangesIcon sx={{ fontSize: 17 }} />
                 </div>
-                <div className="mt-2 text-2xl font-bold font-mono-code text-green-700 dark:text-green-400">
-                  {data.overview.overallAccuracy}%
-                </div>
-                <div className="mt-1 text-xs text-[var(--text-muted)]">
-                  {data.overview.totalCorrect} right / {data.overview.totalWrong} wrong
+                <div className="p-4">
+                  <div className="text-2xl font-bold font-mono-code text-emerald-700 dark:text-emerald-400">
+                    {data.overview.overallAccuracy}%
+                  </div>
+                  <div className="mt-1 text-xs text-[var(--text-muted)]">
+                    {data.overview.totalCorrect} right / {data.overview.totalWrong} wrong
+                  </div>
                 </div>
               </div>
 
-              <div className="rounded-xl bg-[var(--bg-card)] border-2 border-rose-200 dark:border-rose-900 border-t-4 border-t-rose-600 p-4 shadow-xs">
-                <div className="flex items-center justify-between text-xs font-semibold text-[var(--text-muted)]">
+              <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border-2 border-rose-600 shadow-xs">
+                <div className="px-4 py-2 bg-rose-600 text-white flex items-center justify-between text-xs font-bold">
                   <span>Negative Marks Lost</span>
-                  <span className="h-7 w-7 rounded-md bg-rose-50 dark:bg-rose-950 text-rose-600 flex items-center justify-center">
-                    <ErrorOutlineIcon sx={{ fontSize: 17 }} />
-                  </span>
+                  <ErrorOutlineIcon sx={{ fontSize: 17 }} />
                 </div>
-                <div className="mt-2 text-2xl font-bold font-mono-code text-rose-600 dark:text-rose-400">
-                  -{data.negativeMarkingImpact.totalNegativeMarksLost}
-                </div>
-                <div className="mt-1 text-xs text-[var(--text-muted)]">
-                  Gross +{data.negativeMarkingImpact.totalPositiveMarks} → Net{" "}
-                  {data.negativeMarkingImpact.totalNetMarks}
+                <div className="p-4">
+                  <div className="text-2xl font-bold font-mono-code text-rose-600 dark:text-rose-400">
+                    -{data.negativeMarkingImpact.totalNegativeMarksLost}
+                  </div>
+                  <div className="mt-1 text-xs text-[var(--text-muted)]">
+                    Gross +{data.negativeMarkingImpact.totalPositiveMarks} → Net{" "}
+                    {data.negativeMarkingImpact.totalNetMarks}
+                  </div>
                 </div>
               </div>
 
-              <div className="rounded-xl bg-[var(--bg-card)] border-2 border-indigo-200 dark:border-indigo-900 border-t-4 border-t-indigo-600 p-4 shadow-xs">
-                <div className="flex items-center justify-between text-xs font-semibold text-[var(--text-muted)]">
+              <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border-2 border-indigo-600 shadow-xs">
+                <div className="px-4 py-2 bg-indigo-600 text-white flex items-center justify-between text-xs font-bold">
                   <span>Question Bank Coverage</span>
-                  <span className="h-7 w-7 rounded-md bg-indigo-50 dark:bg-indigo-950 text-indigo-600 flex items-center justify-center">
-                    <MenuBookIcon sx={{ fontSize: 17 }} />
-                  </span>
+                  <MenuBookIcon sx={{ fontSize: 17 }} />
                 </div>
-                <div className="mt-2 text-2xl font-bold font-mono-code text-indigo-700 dark:text-indigo-400">
-                  {data.overview.coveragePercent}%
-                </div>
-                <div className="mt-1 text-xs text-[var(--text-muted)]">
-                  {data.overview.uniqueQuestionsPracticed} / {data.overview.totalBankQuestions} unique Qs
+                <div className="p-4">
+                  <div className="text-2xl font-bold font-mono-code text-indigo-700 dark:text-indigo-400">
+                    {data.overview.coveragePercent}%
+                  </div>
+                  <div className="mt-1 text-xs text-[var(--text-muted)]">
+                    {data.overview.uniqueQuestionsPracticed} / {data.overview.totalBankQuestions} unique Qs
+                  </div>
                 </div>
               </div>
 
-              <div className="rounded-xl bg-[var(--bg-card)] border-2 border-amber-200 dark:border-amber-900 border-t-4 border-t-amber-600 p-4 shadow-xs">
-                <div className="flex items-center justify-between text-xs font-semibold text-[var(--text-muted)]">
+              <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border-2 border-orange-600 shadow-xs">
+                <div className="px-4 py-2 bg-orange-600 text-white flex items-center justify-between text-xs font-bold">
                   <span>Mistakes vs Mastered</span>
-                  <span className="h-7 w-7 rounded-md bg-amber-50 dark:bg-amber-950 text-amber-700 flex items-center justify-center">
-                    <SpeedIcon sx={{ fontSize: 17 }} />
-                  </span>
+                  <SpeedIcon sx={{ fontSize: 17 }} />
                 </div>
-                <div className="mt-2 text-2xl font-bold font-mono-code text-amber-700 dark:text-amber-400">
-                  {data.overview.activeMistakes}{" "}
-                  <span className="text-sm font-normal text-[var(--text-muted)]">
-                    / {data.overview.masteredQuestions} mastered
-                  </span>
+                <div className="p-4">
+                  <div className="text-2xl font-bold font-mono-code text-orange-700 dark:text-orange-400">
+                    {data.overview.activeMistakes}{" "}
+                    <span className="text-sm font-normal text-[var(--text-muted)]">
+                      / {data.overview.masteredQuestions} mastered
+                    </span>
+                  </div>
+                  <Link
+                    href="/mistakes"
+                    className="mt-1 inline-block text-xs font-bold text-orange-700 dark:text-orange-400 hover:underline"
+                  >
+                    Open Mistake Bank →
+                  </Link>
                 </div>
-                <Link
-                  href="/mistakes"
-                  className="mt-1 inline-block text-xs font-semibold text-amber-700 dark:text-amber-400 hover:underline"
-                >
-                  Open Mistake Bank →
-                </Link>
               </div>
             </div>
 
-            {/* Score Trend Bar Chart */}
-            <div className="rounded-xl bg-[var(--bg-card)] border-2 border-blue-200 dark:border-blue-900 border-t-4 border-t-blue-600 p-5 shadow-xs">
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+            {/* Score Trend Bar Chart — Solid Blue Header */}
+            <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border-2 border-blue-600 shadow-xs">
+              <div className="px-5 py-3 bg-blue-600 text-white flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <BarChartIcon className="text-blue-600" fontSize="small" />
+                  <BarChartIcon fontSize="small" />
                   <h2 className="font-bold text-sm">Score Progression (Last {filteredTrend.length} Tests)</h2>
                 </div>
-                <div className="flex items-center gap-3 text-xs text-[var(--text-muted)]">
+                <div className="flex items-center gap-3 text-xs text-blue-100">
                   <span className="flex items-center gap-1.5">
-                    <span className="h-2.5 w-2.5 rounded-xs bg-green-600" /> Passed
+                    <span className="h-2.5 w-2.5 rounded-xs bg-emerald-400" /> Passed
                   </span>
                   <span className="flex items-center gap-1.5">
-                    <span className="h-2.5 w-2.5 rounded-xs bg-rose-500" /> Below Pass
+                    <span className="h-2.5 w-2.5 rounded-xs bg-rose-400" /> Below Pass
                   </span>
                 </div>
               </div>
+              <div className="p-5">
 
               {filteredTrend.length === 0 ? (
                 <div className="py-10 text-center text-sm text-[var(--text-muted)]">
@@ -389,17 +393,18 @@ export default function ExamAnalyticsPage() {
                   </div>
                 </div>
               )}
+              </div>
             </div>
 
             {/* Category Mastery + Typing Readiness */}
             <div className="grid lg:grid-cols-2 gap-5">
               {/* Category Breakdown */}
-              <div className="rounded-xl bg-[var(--bg-card)] border-2 border-indigo-200 dark:border-indigo-900 border-t-4 border-t-indigo-600 p-5 shadow-xs space-y-4">
-                <div className="flex items-center gap-2">
-                  <PieChartIcon className="text-indigo-600" fontSize="small" />
-                  <h2 className="font-bold text-sm">Domain Mastery (CSE vs Operational ICT vs General 9–11)</h2>
+              <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border-2 border-indigo-600 shadow-xs">
+                <div className="px-5 py-3 bg-indigo-600 text-white flex items-center gap-2">
+                  <PieChartIcon fontSize="small" />
+                  <h2 className="font-bold text-sm">Domain Mastery (CSE vs Ops ICT vs General 9–11)</h2>
                 </div>
-                <div className="space-y-4">
+                <div className="p-5 space-y-4">
                   {data.categoryBreakdown.map((cat) => {
                     const barColor =
                       cat.category === "cse_core"
@@ -411,11 +416,11 @@ export default function ExamAnalyticsPage() {
                       <div key={cat.category}>
                         <div className="flex items-center justify-between text-xs mb-1">
                           <span className="font-semibold">{cat.label}</span>
-                          <span className="font-mono-code">
+                          <span className="font-mono-code font-bold">
                             {cat.correct}/{cat.attempted} ({cat.accuracy}%)
                           </span>
                         </div>
-                        <div className="h-2.5 rounded-full bg-[var(--bg-subtle)] overflow-hidden border border-[var(--border-subtle)]">
+                        <div className="h-2.5 rounded-full bg-[var(--bg-subtle)] overflow-hidden">
                           <div
                             className={`h-full rounded-full ${barColor}`}
                             style={{ width: `${Math.max(cat.attempted > 0 ? 4 : 0, cat.accuracy)}%` }}
@@ -428,21 +433,21 @@ export default function ExamAnalyticsPage() {
               </div>
 
               {/* Typing Benchmark Readiness */}
-              <div className="rounded-xl bg-[var(--bg-card)] border-2 border-violet-200 dark:border-violet-900 border-t-4 border-t-violet-600 p-5 shadow-xs space-y-4">
-                <div className="flex items-center justify-between">
+              <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border-2 border-orange-600 shadow-xs">
+                <div className="px-5 py-3 bg-orange-600 text-white flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <KeyboardIcon className="text-violet-600" fontSize="small" />
-                    <h2 className="font-bold text-sm">Typing Speed Readiness (Computer Operator Rules)</h2>
+                    <KeyboardIcon fontSize="small" />
+                    <h2 className="font-bold text-sm">Typing Speed Readiness</h2>
                   </div>
                   <Link
                     href="/typing"
-                    className="text-xs font-semibold text-violet-700 dark:text-violet-400 hover:underline"
+                    className="text-xs font-bold px-2.5 py-0.5 rounded bg-white text-orange-700 hover:bg-orange-50"
                   >
                     Practice →
                   </Link>
                 </div>
 
-                <div className="space-y-4">
+                <div className="p-5 space-y-4">
                   <div>
                     <div className="flex items-center justify-between text-xs mb-1">
                       <span className="font-semibold">English Typing Target (30 Net WPM)</span>
@@ -485,33 +490,33 @@ export default function ExamAnalyticsPage() {
               </div>
             </div>
 
-            {/* Track-by-Track Readiness Cards */}
+            {/* Track-by-Track Readiness Cards — Solid Color Headers */}
             <div className="grid md:grid-cols-3 gap-4">
               {data.trackReadiness.map((tr, i) => {
                 const styles =
                   i === 0
-                    ? { card: "border-blue-300 dark:border-blue-800 border-t-blue-600", pill: "bg-blue-50 text-blue-800 border-blue-200 dark:bg-blue-950 dark:text-blue-300 dark:border-blue-800" }
+                    ? { border: "border-blue-600", header: "bg-blue-600 text-white", pillText: "text-blue-700" }
                     : i === 1
-                    ? { card: "border-teal-300 dark:border-teal-800 border-t-teal-600", pill: "bg-teal-50 text-teal-800 border-teal-200 dark:bg-teal-950 dark:text-teal-300 dark:border-teal-800" }
-                    : { card: "border-indigo-300 dark:border-indigo-800 border-t-indigo-600", pill: "bg-indigo-50 text-indigo-800 border-indigo-200 dark:bg-indigo-950 dark:text-indigo-300 dark:border-indigo-800" };
+                    ? { border: "border-teal-600", header: "bg-teal-600 text-white", pillText: "text-teal-700" }
+                    : { border: "border-indigo-600", header: "bg-indigo-600 text-white", pillText: "text-indigo-700" };
                 return (
                   <div
                     key={tr.slug}
-                    className={`rounded-xl bg-[var(--bg-card)] border-2 border-t-4 ${styles.card} p-5 shadow-xs space-y-3`}
+                    className={`rounded-xl overflow-hidden bg-[var(--bg-card)] border-2 ${styles.border} shadow-xs`}
                   >
-                    <div className="flex items-center justify-between">
-                      <span className={`text-xs font-semibold px-2.5 py-0.5 rounded border ${styles.pill}`}>
-                        {tr.gradeRange}
-                      </span>
-                      <span className="text-xs font-mono-code text-[var(--text-muted)]">
-                        {tr.attemptsCount} tests
-                      </span>
+                    <div className={`px-4 py-3 ${styles.header}`}>
+                      <div className="flex items-center justify-between">
+                        <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded bg-white ${styles.pillText}`}>
+                          {tr.gradeRange}
+                        </span>
+                        <span className="text-xs font-mono-code text-white/90 font-semibold">
+                          {tr.attemptsCount} tests
+                        </span>
+                      </div>
+                      <div className="font-bold text-sm mt-2">{tr.titleEn}</div>
+                      <div className="text-xs text-white/85 font-bangla">{tr.titleBn}</div>
                     </div>
-                    <div>
-                      <div className="font-bold text-sm">{tr.titleEn}</div>
-                      <div className="text-xs text-[var(--text-muted)] font-bangla">{tr.titleBn}</div>
-                    </div>
-                    <div className="grid grid-cols-3 gap-2 pt-2 border-t border-[var(--border-subtle)] text-center">
+                    <div className="p-4 grid grid-cols-3 gap-2 text-center">
                       <div>
                         <div className="text-[11px] text-[var(--text-muted)]">Avg</div>
                         <div className="font-mono-code font-bold text-sm">{tr.averagePercentage}%</div>
@@ -530,15 +535,16 @@ export default function ExamAnalyticsPage() {
               })}
             </div>
 
-            {/* Subject Mastery Matrix with Instant Targeted Drill */}
-            <div className="rounded-xl bg-[var(--bg-card)] border-2 border-teal-200 dark:border-teal-900 border-t-4 border-t-teal-600 p-5 shadow-xs space-y-4">
-              <div className="flex items-center justify-between">
+            {/* Subject Mastery Matrix with Instant Targeted Drill — Solid Teal Header */}
+            <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border-2 border-teal-600 shadow-xs">
+              <div className="px-5 py-3 bg-teal-600 text-white flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <TrendingUpIcon className="text-teal-600" fontSize="small" />
+                  <TrendingUpIcon fontSize="small" />
                   <h2 className="font-bold text-sm">Subject-Wise Performance &amp; Instant Weak-Area Drills</h2>
                 </div>
-                <span className="text-xs text-[var(--text-muted)]">Sorted weakest → strongest</span>
+                <span className="text-xs text-teal-100">Weakest → strongest</span>
               </div>
+              <div className="p-5">
 
               {data.subjectHeatmap.length === 0 ? (
                 <div className="py-8 text-center text-sm text-[var(--text-muted)]">
@@ -598,13 +604,15 @@ export default function ExamAnalyticsPage() {
                   })}
                 </div>
               )}
+              </div>
             </div>
 
-            {/* Complete Exam History Table */}
-            <div className="rounded-xl bg-[var(--bg-card)] border-2 border-slate-300 dark:border-slate-700 border-t-4 border-t-indigo-600 p-5 shadow-xs">
-              <h2 className="font-bold text-sm mb-3">
+            {/* Complete Exam History Table — Solid Indigo Header */}
+            <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border-2 border-indigo-600 shadow-xs">
+              <div className="px-5 py-3 bg-indigo-600 text-white font-bold text-sm">
                 Exam History ({filteredAttempts.length})
-              </h2>
+              </div>
+              <div className="p-5">
               {filteredAttempts.length === 0 ? (
                 <div className="py-8 text-center text-sm text-[var(--text-muted)]">
                   No attempts recorded yet.
@@ -684,6 +692,7 @@ export default function ExamAnalyticsPage() {
                   </table>
                 </div>
               )}
+              </div>
             </div>
           </>
         )}
