@@ -10,6 +10,10 @@ import { SEED_QUESTIONS_BP_BOOK } from "./seed-questions-bp-book";
 import { SEED_QUESTIONS_CSE } from "./seed-questions-cse";
 import { SEED_QUESTIONS_DBMS_BOOK } from "./seed-questions-dbms-book";
 import { SEED_QUESTIONS_DBMS_RESEARCHED } from "./seed-questions-dbms-researched";
+import { SEED_QUESTIONS_DCN_BOOK } from "./seed-questions-dcn-book";
+import { SEED_QUESTIONS_DCN_RESEARCHED } from "./seed-questions-dcn-researched";
+import { SEED_QUESTIONS_DLD_BOOK } from "./seed-questions-dld-book";
+import { SEED_QUESTIONS_DLD_RESEARCHED } from "./seed-questions-dld-researched";
 import { SEED_QUESTIONS_DSA_BOOK } from "./seed-questions-dsa-book";
 import { SEED_QUESTIONS_DSA_RESEARCHED } from "./seed-questions-dsa-researched";
 import { SEED_QUESTIONS_GENERAL } from "./seed-questions-general";
@@ -18,6 +22,8 @@ import { SEED_QUESTIONS_IT_RESEARCHED } from "./seed-questions-it-researched";
 import { SEED_QUESTIONS_JAVA_BOOK } from "./seed-questions-java-book";
 import { SEED_QUESTIONS_JAVA_RESEARCHED } from "./seed-questions-java-researched";
 import { SEED_QUESTIONS_OPS } from "./seed-questions-ops";
+import { SEED_QUESTIONS_OS_LINUX_BOOK } from "./seed-questions-os-linux-book";
+import { SEED_QUESTIONS_OS_LINUX_RESEARCHED } from "./seed-questions-os-linux-researched";
 import { SEED_SUBJECTS } from "./seed-subjects";
 
 export async function runSeed() {
@@ -83,6 +89,12 @@ export async function runSeed() {
     ...SEED_QUESTIONS_DSA_RESEARCHED,
     ...SEED_QUESTIONS_DBMS_BOOK,
     ...SEED_QUESTIONS_DBMS_RESEARCHED,
+    ...SEED_QUESTIONS_OS_LINUX_BOOK,
+    ...SEED_QUESTIONS_OS_LINUX_RESEARCHED,
+    ...SEED_QUESTIONS_DLD_BOOK,
+    ...SEED_QUESTIONS_DLD_RESEARCHED,
+    ...SEED_QUESTIONS_DCN_BOOK,
+    ...SEED_QUESTIONS_DCN_RESEARCHED,
     ...SEED_QUESTIONS_CSE,
     ...SEED_QUESTIONS_OPS,
     ...SEED_QUESTIONS_GENERAL,
@@ -183,6 +195,30 @@ export async function runSeed() {
       markdown:
         "### Normal Forms\n| NF | Eliminates | Rule |\n| :--- | :--- | :--- |\n| **1NF** | Repeating groups | Atomic attribute values |\n| **2NF** | Partial dependency | Full FD on whole candidate key |\n| **3NF** | Transitive dependency | Non-key → non-key removed |\n| **BCNF** | Determinant anomalies | Every determinant is a superkey |\n| **4NF / 5NF** | MVD / Join dependency | Independent multivalued facts split |\n\n### SQL Logical Execution Order\n`FROM / JOIN` → `WHERE` → `GROUP BY` → `HAVING` → `SELECT / DISTINCT` → `ORDER BY` → `LIMIT`",
       bookSource: { bookTitle: "Core IT Study Notes", page: 201 },
+    },
+    {
+      slug: "os-scheduling-raid-linux-cheat-sheet",
+      subjectSlug: "operating-system",
+      title: "OS & Basic Linux Cheat Sheet: RAID, Deadlocks & Permissions",
+      markdown:
+        "### RAID Summary\n| RAID | Method | Min Disks | Tolerance |\n| :--- | :--- | :---: | :--- |\n| **RAID 0** | Striping | 2 | None (fastest) |\n| **RAID 1** | Mirroring | 2 | 1 disk |\n| **RAID 5** | Striping + Parity | 3 | 1 disk |\n| **RAID 10** | Mirror + Stripe | 4 | High speed + safety |\n\n### Essential Linux Rules\n- `chmod`: `r=4, w=2, x=1` (`755` = `rwxr-xr-x`, `644` = `rw-r--r--`)\n- `umask 022` → files `644`, directories `755`\n- `fork()` × $n$ times → **$2^n$** total processes (**$2^n - 1$** new children)\n- `kill -15` (`SIGTERM`, graceful) vs `kill -9` (`SIGKILL`, forced)",
+      bookSource: { bookTitle: "Core IT Study Notes", page: 375 },
+    },
+    {
+      slug: "dld-gates-flipflops-cheat-sheet",
+      subjectSlug: "digital-logic",
+      title: "Digital Logic Cheat Sheet: Universal Gates, Flip-Flops & IEEE-754",
+      markdown:
+        "### Minimum Universal Gates\n| Target Gate | Min NAND | Min NOR |\n| :--- | :---: | :---: |\n| **NOT** | 1 | 1 |\n| **AND** | 2 | 3 |\n| **OR** | 3 | 2 |\n| **XOR** | **4** | **5** |\n\n### Flip-Flops & Floating Point\n- **SR (`1,1`)**: Invalid • **JK (`1,1`)**: Toggle (Master-Slave fixes Race-Around) • **D**: Registers • **T (`1`)**: Toggle\n- **IEEE-754 32-bit**: `1` Sign + `8` Exponent (bias `127`) + `23` Mantissa",
+      bookSource: { bookTitle: "Core IT Study Notes", page: 349 },
+    },
+    {
+      slug: "networking-subnetting-protocols-cheat-sheet",
+      subjectSlug: "computer-networking",
+      title: "Networking Quick Sheet: CIDR Subnetting, RFC 1918 & Routing Protocols",
+      markdown:
+        "### Common CIDR Masks\n| Prefix | Mask | Total IPs | Usable Hosts |\n| :--- | :--- | :---: | :---: |\n| `/24` | `255.255.255.0` | 256 | 254 |\n| `/25` | `255.255.255.128` | 128 | 126 |\n| `/26` | `255.255.255.192` | 64 | **62** |\n| `/27` | `255.255.255.224` | 32 | 30 |\n| `/28` | `255.255.255.240` | 16 | **14** |\n| `/30` | `255.255.255.252` | 4 | 2 (Point-to-Point) |\n\n### Routing Administrative Distance\n`Connected (0) < Static (1) < eBGP (20) < EIGRP (90) < OSPF (110) < RIP (120)`",
+      bookSource: { bookTitle: "Core IT Study Notes", page: 295 },
     },
   ];
   for (const n of notes) {
@@ -321,6 +357,106 @@ export async function runSeed() {
           questionIds: pickBy(
             (q) => q.subjectSlug === "dbms-sql",
             75
+          ),
+        },
+      ],
+    },
+    {
+      slug: "operating-system-linux-chapter-test",
+      title: "Operating System & Basic Linux — Chapter Model Test",
+      titleBn: "অপারেটিং সিস্টেম ও বেসিক লিনাক্স — অধ্যায়ভিত্তিক মডেল টেস্ট",
+      description:
+        "60+ Bank, BPSC & BUET MCQs covering Kernels, Scheduling, Banker's Deadlock, Virtual Memory/TLB/LRU, RAID, fork(), Inodes, umask, Permissions, cron, vi & Linux Administration.",
+      trackSlug: "technical-ict-8-10" as const,
+      examPattern: "buet" as const,
+      examType: "chapter_model_test" as const,
+      durationMinutes: 45,
+      markPerQuestion: 1,
+      negativeMarkPerWrong: 0.25,
+      passPercentage: 50,
+      shuffleQuestions: false,
+      sections: [
+        {
+          title: "Operating System Core & Basic Linux CLI",
+          subjectSlug: "operating-system",
+          questionIds: pickBy(
+            (q) => q.subjectSlug === "operating-system",
+            65
+          ),
+        },
+      ],
+    },
+    {
+      slug: "digital-logic-chapter-test",
+      title: "Digital Logic Design & Number Systems — Chapter Model Test",
+      titleBn: "ডিজিটাল লজিক ও সংখ্যা পদ্ধতি — অধ্যায়ভিত্তিক মডেল টেস্ট",
+      description:
+        "45+ Bank, BPSC & BUET MCQs covering Base Conversions, 2's Complement, Gray/BCD, IEEE-754, Universal Gates, K-Maps, Adders, MUX/Decoders, SR/JK/D/T Flip-Flops, Counters & FSMs.",
+      trackSlug: "technical-ict-8-10" as const,
+      examPattern: "buet" as const,
+      examType: "chapter_model_test" as const,
+      durationMinutes: 35,
+      markPerQuestion: 1,
+      negativeMarkPerWrong: 0.25,
+      passPercentage: 50,
+      shuffleQuestions: false,
+      sections: [
+        {
+          title: "Number Systems, Boolean Logic, Flip-Flops & Counters",
+          subjectSlug: "digital-logic",
+          questionIds: pickBy(
+            (q) => q.subjectSlug === "digital-logic",
+            50
+          ),
+        },
+      ],
+    },
+    {
+      slug: "data-communication-chapter-test",
+      title: "Data Communication — Chapter Model Test",
+      titleBn: "ডেটা কমিউনিকেশন — অধ্যায়ভিত্তিক মডেল টেস্ট",
+      description:
+        "23 verified MCQs covering Transmission Modes, Guided/Wireless Media, Optical Fiber, Nyquist/Shannon Capacity, Manchester Encoding, Multiplexing (WDM/TDM/FDM), CRC, HDLC & ARQ.",
+      trackSlug: "technical-ict-8-10" as const,
+      examPattern: "bank" as const,
+      examType: "chapter_model_test" as const,
+      durationMinutes: 20,
+      markPerQuestion: 1,
+      negativeMarkPerWrong: 0.25,
+      passPercentage: 50,
+      shuffleQuestions: false,
+      sections: [
+        {
+          title: "Data Communication, Media, Modulation & Error Control",
+          subjectSlug: "data-communication",
+          questionIds: pickBy(
+            (q) => q.subjectSlug === "data-communication",
+            30
+          ),
+        },
+      ],
+    },
+    {
+      slug: "computer-networking-chapter-test",
+      title: "Computer Networking & IP Subnetting — Chapter Model Test",
+      titleBn: "কম্পিউটার নেটওয়ার্কিং ও আইপি সাবনেটিং — অধ্যায়ভিত্তিক মডেল টেস্ট",
+      description:
+        "48+ BUET, BPSC & Bank IT MCQs covering OSI/TCP-IP, CIDR/VLSM Subnetting, Route Summarization, TCP Handshake & Congestion Control, OSPF/RIP/BGP, NAT/PAT, ACLs, DNS, HTTP/3 & VLAN/STP.",
+      trackSlug: "technical-ict-8-10" as const,
+      examPattern: "buet" as const,
+      examType: "chapter_model_test" as const,
+      durationMinutes: 40,
+      markPerQuestion: 1,
+      negativeMarkPerWrong: 0.25,
+      passPercentage: 50,
+      shuffleQuestions: false,
+      sections: [
+        {
+          title: "OSI/TCP-IP, Subnetting, Routing & Network Protocols",
+          subjectSlug: "computer-networking",
+          questionIds: pickBy(
+            (q) => q.subjectSlug === "computer-networking",
+            55
           ),
         },
       ],
