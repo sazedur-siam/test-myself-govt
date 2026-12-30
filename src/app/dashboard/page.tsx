@@ -1,0 +1,374 @@
+"use client";
+
+import React, { useEffect, useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import {
+  AlertTriangle,
+  ArrowRight,
+  BookOpen,
+  ClipboardCheck,
+  Keyboard,
+  Loader2,
+  Play,
+  Target,
+  TrendingUp,
+} from "lucide-react";
+import { AppShell } from "@/components/AppShell";
+
+interface AnalyticsData {
+  overview: {
+    totalBankQuestions: number;
+    totalExamsTaken: number;
+    uniqueQuestionsPracticed: number;
+    overallAccuracy: number;
+    activeMistakes: number;
+    bookmarksCount: number;
+    bestEnWpm: number;
+    bestBnWpm: number;
+  };
+  trackReadiness: {
+    slug: string;
+    titleEn: string;
+    titleBn: string;
+    gradeRange: string;
+    attemptsCount: number;
+    averagePercentage: number;
+    uniquePracticed: number;
+  }[];
+  subjectHeatmap: {
+    subjectSlug: string;
+    subjectName: string;
+    subjectNameBn: string;
+    attempted: number;
+    correct: number;
+    mistakes: number;
+    accuracy: number;
+    level: "strong" | "moderate" | "weak";
+  }[];
+  scoreTrend: {
+    id: string;
+    title: string;
+    percentage: number;
+    netScore: number;
+    maxScore: number;
+    passed: boolean;
+  }[];
+  recentAttempts: {
+    id: string;
+    title: string;
+    mode: string;
+    status: string;
+    submittedAt: string;
+    summary?: {
+      netScore: number;
+      maxScore: number;
+      percentage: number;
+      passed: boolean;
+      correct: number;
+      wrong: number;
+    };
+  }[];
+}
+
+export default function DashboardPage() {
+  const router = useRouter();
+  const [data, setData] = useState<AnalyticsData | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [startingDrill, setStartingDrill] = useState(false);
+
+  useEffect(() => {
+    fetch("/api/analytics")
+      .then((res) => {
+        if (res.status === 401) {
+          router.replace("/login");
+          return null;
+        }
+        return res.json();
+      })
+      .then((json) => {
+        if (json && !json.error) setData(json);
+      })
+      .finally(() => setLoading(false));
+  }, [router]);
+
+  const startMistakeDrill = async () => {
+    setStartingDrill(true);
+    try {
+      const res = await fetch("/api/attempts/start", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          mode: "practice",
+          customConfig: {
+            title: "Mistake Bank Recovery Drill",
+            pool: "mistakes",
+            count: 20,
+            durationMinutes: 20,
+            negativeMarkPerWrong: 0.25,
+          },
+        }),
+      });
+      const json = await res.json();
+      if (res.ok && json.attemptId) {
+        router.push(`/exams/${json.attemptId}`);
+      }
+    } finally {
+      setStartingDrill(false);
+    }
+  };
+
+  return (
+    <AppShell>
+      <div className="space-y-6">
+        {/* Header */}
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <h1 className="text-2xl font-bold tracking-tight">Preparation Dashboard</h1>
+            <p className="text-sm text-[var(--text-muted)]">
+              Track your readiness across IT/CSE, Computer Operator, and Strict Grade 9–11 General exams.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <Link
+              href="/exams"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-700 text-white text-sm font-semibold hover:bg-emerald-800 transition-colors"
+            >
+              <Play className="h-4 w-4" />
+              Take Model Test
+            </Link>
+            {data && data.overview.activeMistakes > 0 && (
+              <button
+                type="button"
+                onClick={startMistakeDrill}
+                disabled={startingDrill}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 text-sm font-semibold hover:bg-amber-100 transition-colors cursor-pointer"
+              >
+                <AlertTriangle className="h-4 w-4" />
+                Drill {data.overview.activeMistakes} Mistakes
+              </button>
+            )}
+          </div>
+        </div>
+
+        {loading || !data ? (
+          <div className="flex items-center justify-center py-20 text-[var(--text-muted)] gap-2">
+            <Loader2 className="h-5 w-5 animate-spin" /> Loading your analytics...
+          </div>
+        ) : (
+          <>
+            {/* Top KPI Cards */}
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5">
+                <div className="flex items-center justify-between text-xs text-[var(--text-muted)] font-medium">
+                  <span>Exams Completed</span>
+                  <ClipboardCheck className="h-4 w-4 text-emerald-600" />
+                </div>
+                <div className="mt-2 text-2xl font-bold font-mono-code">
+                  {data.overview.totalExamsTaken}
+                </div>
+                <div className="mt-1 text-xs text-[var(--text-muted)]">
+                  {data.overview.uniqueQuestionsPracticed} / {data.overview.totalBankQuestions} Qs practiced
+                </div>
+              </div>
+
+              <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5">
+                <div className="flex items-center justify-between text-xs text-[var(--text-muted)] font-medium">
+                  <span>Overall Accuracy</span>
+                  <Target className="h-4 w-4 text-blue-600" />
+                </div>
+                <div className="mt-2 text-2xl font-bold font-mono-code">
+                  {data.overview.overallAccuracy}%
+                </div>
+                <div className="mt-1 text-xs text-[var(--text-muted)]">
+                  Target ≥ 75% for safe cutoffs
+                </div>
+              </div>
+
+              <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5">
+                <div className="flex items-center justify-between text-xs text-[var(--text-muted)] font-medium">
+                  <span>Active Mistake Bank</span>
+                  <AlertTriangle className="h-4 w-4 text-amber-600" />
+                </div>
+                <div className="mt-2 text-2xl font-bold font-mono-code">
+                  {data.overview.activeMistakes}
+                </div>
+                <div className="mt-1 text-xs text-[var(--text-muted)]">
+                  {data.overview.bookmarksCount} bookmarked for revision
+                </div>
+              </div>
+
+              <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5">
+                <div className="flex items-center justify-between text-xs text-[var(--text-muted)] font-medium">
+                  <span>Best Net Typing</span>
+                  <Keyboard className="h-4 w-4 text-violet-600" />
+                </div>
+                <div className="mt-2 text-2xl font-bold font-mono-code">
+                  {data.overview.bestEnWpm || "—"}{" "}
+                  <span className="text-xs font-normal text-[var(--text-muted)]">EN</span>
+                  {" / "}
+                  {data.overview.bestBnWpm || "—"}{" "}
+                  <span className="text-xs font-normal text-[var(--text-muted)]">BN</span>
+                </div>
+                <Link
+                  href="/typing"
+                  className="mt-1 inline-block text-xs text-emerald-700 dark:text-emerald-400 hover:underline"
+                >
+                  Practice 30/25 WPM test →
+                </Link>
+              </div>
+            </div>
+
+            {/* 3 Target Track Cards */}
+            <div className="grid md:grid-cols-3 gap-4">
+              {data.trackReadiness.map((t) => (
+                <div
+                  key={t.slug}
+                  className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[var(--bg-subtle)] text-emerald-700 dark:text-emerald-400">
+                        {t.gradeRange}
+                      </span>
+                      <span className="text-xs font-mono-code text-[var(--text-muted)]">
+                        {t.attemptsCount} exam(s)
+                      </span>
+                    </div>
+                    <h2 className="mt-2.5 font-bold text-base">{t.titleEn}</h2>
+                    <p className="text-xs text-[var(--text-muted)] font-bangla">{t.titleBn}</p>
+
+                    <div className="mt-4">
+                      <div className="flex items-center justify-between text-xs mb-1">
+                        <span className="text-[var(--text-muted)]">Avg Score</span>
+                        <span className="font-mono-code font-semibold">
+                          {t.averagePercentage}%
+                        </span>
+                      </div>
+                      <div className="h-2 rounded-full bg-[var(--bg-subtle)] overflow-hidden">
+                        <div
+                          className="h-full rounded-full bg-emerald-600 transition-all"
+                          style={{ width: `${Math.min(100, Math.max(0, t.averagePercentage))}%` }}
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  <Link
+                    href={`/exams?track=${t.slug}`}
+                    className="mt-4 inline-flex items-center justify-between text-xs font-semibold text-emerald-700 dark:text-emerald-400 pt-3 border-t border-[var(--border-subtle)] hover:underline"
+                  >
+                    <span>Open {t.titleEn.split(" ")[0]} Tests</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
+              ))}
+            </div>
+
+            {/* Subject Weakness Heatmap + Recent Exams */}
+            <div className="grid lg:grid-cols-2 gap-6">
+              {/* Subject Heatmap */}
+              <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5">
+                <div className="flex items-center justify-between mb-4">
+                  <div className="flex items-center gap-2">
+                    <TrendingUp className="h-4 w-4 text-emerald-700 dark:text-emerald-400" />
+                    <h2 className="font-bold text-sm">Subject Accuracy Heatmap</h2>
+                  </div>
+                  <span className="text-[11px] text-[var(--text-muted)]">
+                    Weakest first
+                  </span>
+                </div>
+
+                {data.subjectHeatmap.length === 0 ? (
+                  <div className="py-10 text-center text-sm text-[var(--text-muted)]">
+                    <BookOpen className="h-7 w-7 mx-auto mb-2 opacity-50" />
+                    Complete your first model test to unlock subject weakness analytics.
+                  </div>
+                ) : (
+                  <div className="space-y-3">
+                    {data.subjectHeatmap.slice(0, 8).map((sub) => (
+                      <div key={sub.subjectSlug}>
+                        <div className="flex items-center justify-between text-xs mb-1">
+                          <span className="font-medium truncate pr-2">{sub.subjectName}</span>
+                          <span className="font-mono-code shrink-0">
+                            {sub.correct}/{sub.attempted} ({sub.accuracy}%)
+                          </span>
+                        </div>
+                        <div className="h-2 rounded-full bg-[var(--bg-subtle)] overflow-hidden">
+                          <div
+                            className={`h-full rounded-full ${
+                              sub.level === "strong"
+                                ? "bg-emerald-600"
+                                : sub.level === "moderate"
+                                ? "bg-amber-500"
+                                : "bg-rose-500"
+                            }`}
+                            style={{ width: `${Math.max(4, sub.accuracy)}%` }}
+                          />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* Recent Exam Attempts */}
+              <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5">
+                <div className="flex items-center justify-between mb-4">
+                  <h2 className="font-bold text-sm">Recent Attempts</h2>
+                  <Link
+                    href="/exams"
+                    className="text-xs text-emerald-700 dark:text-emerald-400 hover:underline"
+                  >
+                    New test →
+                  </Link>
+                </div>
+
+                {data.recentAttempts.length === 0 ? (
+                  <div className="py-10 text-center text-sm text-[var(--text-muted)]">
+                    No exams submitted yet. Start with a preset or custom drill!
+                  </div>
+                ) : (
+                  <div className="divide-y divide-[var(--border-subtle)]">
+                    {data.recentAttempts.map((a) => (
+                      <Link
+                        key={a.id}
+                        href={`/exams/${a.id}/review`}
+                        className="py-3 flex items-center justify-between gap-3 hover:bg-[var(--bg-subtle)]/60 -mx-2 px-2 rounded-lg transition-colors"
+                      >
+                        <div className="min-w-0">
+                          <div className="text-sm font-medium truncate">{a.title}</div>
+                          <div className="text-xs text-[var(--text-muted)] mt-0.5">
+                            {new Date(a.submittedAt).toLocaleDateString()} •{" "}
+                            <span className="capitalize">{a.mode}</span>
+                          </div>
+                        </div>
+                        {a.summary && (
+                          <div className="text-right shrink-0">
+                            <div className="text-sm font-bold font-mono-code">
+                              {a.summary.netScore}/{a.summary.maxScore}
+                            </div>
+                            <span
+                              className={`text-[11px] font-semibold ${
+                                a.summary.passed
+                                  ? "text-emerald-700 dark:text-emerald-400"
+                                  : "text-rose-600 dark:text-rose-400"
+                              }`}
+                            >
+                              {a.summary.percentage}% •{" "}
+                              {a.summary.passed ? "PASS" : "RETRY"}
+                            </span>
+                          </div>
+                        )}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          </>
+        )}
+      </div>
+    </AppShell>
+  );
+}
