@@ -159,7 +159,10 @@ const QuestionSchema = new Schema<IQuestion>(
 
 QuestionSchema.index({ subjectSlug: 1, status: 1, sourceCategory: 1 });
 QuestionSchema.index({ applicableTracks: 1, status: 1 });
-QuestionSchema.index({ "stem.markdown": "text", "explanation.markdown": "text" });
+QuestionSchema.index(
+  { "stem.markdown": "text", "explanation.markdown": "text" },
+  { default_language: "none", language_override: "textSearchLang" }
+);
 
 export const Question: Model<IQuestion> =
   mongoose.models.Question || mongoose.model<IQuestion>("Question", QuestionSchema);
