@@ -36,7 +36,15 @@ export async function GET(req: NextRequest) {
 
     const userStatsMap = new Map<
       string,
-      { attemptsCount: number; bestPercentage: number; latestPercentage: number; passedOnce: boolean }
+      {
+        attemptsCount: number;
+        bestPercentage: number;
+        latestPercentage: number;
+        bestScore: number;
+        latestScore: number;
+        latestAttemptId: string;
+        passedOnce: boolean;
+      }
     >();
 
     for (const a of attempts) {
@@ -44,16 +52,23 @@ export async function GET(req: NextRequest) {
       const key = a.modelTestId.toString();
       const prev = userStatsMap.get(key);
       const pct = a.summary.percentage ?? 0;
+      const score = a.summary.netScore ?? 0;
       if (!prev) {
         userStatsMap.set(key, {
           attemptsCount: 1,
           bestPercentage: pct,
           latestPercentage: pct,
+          bestScore: score,
+          latestScore: score,
+          latestAttemptId: a._id.toString(),
           passedOnce: Boolean(a.summary.passed),
         });
       } else {
         prev.attemptsCount += 1;
-        prev.bestPercentage = Math.max(prev.bestPercentage, pct);
+        if (pct > prev.bestPercentage || (pct === prev.bestPercentage && score > prev.bestScore)) {
+          prev.bestPercentage = pct;
+          prev.bestScore = score;
+        }
         prev.passedOnce = prev.passedOnce || Boolean(a.summary.passed);
       }
     }

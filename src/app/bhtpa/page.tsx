@@ -36,6 +36,15 @@ interface ModelTestItem {
   negativeMarkPerWrong: number;
   questionCount: number;
   totalMarks: number;
+  userStats?: {
+    attemptsCount: number;
+    bestPercentage: number;
+    latestPercentage: number;
+    bestScore: number;
+    latestScore: number;
+    latestAttemptId: string;
+    passedOnce: boolean;
+  } | null;
 }
 
 const EXAM_DATE_ISO = "2027-01-02T10:00:00+06:00";
@@ -467,6 +476,32 @@ export default function BhtpaSpecialPage() {
                         <span>•</span>
                         <span>{t.totalMarks} marks</span>
                       </div>
+
+                      {t.userStats && (
+                        <div className="mt-3 rounded-lg border border-[#C8E6C9] dark:border-emerald-800 bg-[#E8F5E9]/70 dark:bg-emerald-950/40 px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="inline-flex items-center gap-1 font-bold text-[#1B5E20] dark:text-emerald-200">
+                              <CheckCircleIcon sx={{ fontSize: 15 }} />
+                              Completed
+                            </span>
+                            <span className="text-[#2E7D32]/60">•</span>
+                            <span className="font-mono-code font-bold text-[#1B5E20] dark:text-emerald-100">
+                              {t.userStats.latestScore}/{t.totalMarks} ({t.userStats.latestPercentage}%)
+                            </span>
+                            {t.userStats.attemptsCount > 1 && (
+                              <span className="text-[11px] text-[#2E7D32] dark:text-emerald-300 font-mono-code">
+                                Best: {t.userStats.bestScore}/{t.totalMarks} ({t.userStats.bestPercentage}%)
+                              </span>
+                            )}
+                          </div>
+                          <Link
+                            href={`/exams/${t.userStats.latestAttemptId}/review`}
+                            className="text-[11px] font-bold text-[#1B5E20] dark:text-emerald-200 hover:underline"
+                          >
+                            View Result →
+                          </Link>
+                        </div>
+                      )}
                     </div>
 
                     <div className="flex items-center gap-2 pt-2 border-t border-[var(--border-subtle)]">
@@ -477,7 +512,11 @@ export default function BhtpaSpecialPage() {
                         className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[#2E7D32] hover:bg-[#1B5E20] text-white text-xs font-bold transition-colors disabled:opacity-60 cursor-pointer"
                       >
                         <PlayArrowIcon sx={{ fontSize: 16 }} />
-                        {startingId === `${t.id}:exam` ? "Starting..." : "Start Main Exam"}
+                        {startingId === `${t.id}:exam`
+                          ? "Starting..."
+                          : t.userStats
+                          ? "Retake Exam"
+                          : "Start Main Exam"}
                       </button>
                       <button
                         type="button"

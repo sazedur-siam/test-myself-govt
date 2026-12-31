@@ -38,6 +38,9 @@ interface ModelTestItem {
     attemptsCount: number;
     bestPercentage: number;
     latestPercentage: number;
+    bestScore: number;
+    latestScore: number;
+    latestAttemptId: string;
     passedOnce: boolean;
   } | null;
 }
@@ -306,17 +309,26 @@ function ExamsContent() {
                         </p>
 
                         {t.userStats && (
-                          <div className="mt-3 inline-flex items-center gap-2 px-2.5 py-1 rounded bg-[var(--bg-subtle)] text-xs">
-                            <span className="text-[var(--text-muted)]">
-                              Best:{" "}
-                              <strong className="font-mono-code text-[var(--text-main)]">
-                                {t.userStats.bestPercentage}%
-                              </strong>
-                            </span>
-                            <span className="text-[var(--text-muted)]">•</span>
-                            <span className="text-[var(--text-muted)]">
-                              {t.userStats.attemptsCount} attempt(s)
-                            </span>
+                          <div className="mt-3 rounded-lg border border-[#C8E6C9] dark:border-emerald-800 bg-[#E8F5E9]/70 dark:bg-emerald-950/40 px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <span className="font-bold text-[#1B5E20] dark:text-emerald-200">
+                                ✓ Completed
+                              </span>
+                              <span className="text-[#2E7D32]/60">•</span>
+                              <span className="font-mono-code font-bold text-[#1B5E20] dark:text-emerald-100">
+                                {t.userStats.latestScore}/{t.totalMarks} ({t.userStats.latestPercentage}%)
+                              </span>
+                              <span className="text-[11px] text-[#2E7D32] dark:text-emerald-300 font-mono-code">
+                                Best: {t.userStats.bestPercentage}% ({t.userStats.attemptsCount})
+                              </span>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => router.push(`/exams/${t.userStats!.latestAttemptId}/review`)}
+                              className="text-[11px] font-bold text-[#1B5E20] dark:text-emerald-200 hover:underline cursor-pointer"
+                            >
+                              View Result →
+                            </button>
                           </div>
                         )}
                       </div>
