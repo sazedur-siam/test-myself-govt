@@ -101,7 +101,7 @@ export default function MistakesPage() {
     <AppShell>
       <div className="space-y-6">
         {/* Demo D Soft Blue Grey Hero Banner */}
-        <div className="rounded-xl bg-[#ECEFF1] dark:bg-slate-800/70 text-[#263238] dark:text-slate-100 border border-[#CFD8DC] dark:border-slate-700 border-t-4 border-t-[#455A64] p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div className="rounded-xl bg-[#ECEFF1] dark:bg-slate-800/70 text-[#263238] dark:text-slate-100 border border-[#CFD8DC] dark:border-slate-700 border-t-2 border-t-[#455A64] p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
             <div className="text-[11px] font-bold uppercase tracking-wider text-[#455A64] dark:text-slate-300">
               Spaced Mastery &amp; Bookmarks

@@ -127,7 +127,7 @@ export default function QuestionBankPage() {
     <AppShell>
       <div className="space-y-6">
         {/* Demo D Soft Tinted Hero Banner */}
-        <div className="rounded-xl bg-[#E0F2F1] dark:bg-teal-950/40 text-[#004D40] dark:text-teal-100 border border-[#B2DFDB] dark:border-teal-800 border-t-4 border-t-[#00796B] p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div className="rounded-xl bg-[#E0F2F1] dark:bg-teal-950/40 text-[#004D40] dark:text-teal-100 border border-[#B2DFDB] dark:border-teal-800 border-t-2 border-t-[#00796B] p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
             <div className="text-[11px] font-bold uppercase tracking-wider text-[#00695C] dark:text-teal-300">
               Searchable Bilingual MCQ Archive
@@ -146,7 +146,7 @@ export default function QuestionBankPage() {
           </Link>
         </div>
 
-        <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[#CFD8DC] dark:border-slate-700 border-t-4 border-t-[#455A64] shadow-xs">
+        <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[#CFD8DC] dark:border-slate-700 border-t-2 border-t-[#455A64] shadow-xs">
           <div className="px-4 py-2 bg-[#ECEFF1] dark:bg-slate-800/70 text-[#263238] dark:text-slate-100 border-b border-[#CFD8DC] dark:border-slate-700 text-xs font-bold">
             Filter Questions by Keyword, Subject, Track or Exam Pattern
           </div>

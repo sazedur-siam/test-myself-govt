@@ -108,7 +108,7 @@ export default function BulkImportPage() {
   return (
     <AppShell>
       <div className="space-y-6">
-        <div className="rounded-xl bg-[#ECEFF1] dark:bg-slate-800/70 text-[#263238] dark:text-slate-100 border border-[#CFD8DC] dark:border-slate-700 border-t-4 border-t-[#455A64] p-5 sm:p-6 shadow-xs space-y-2">
+        <div className="rounded-xl bg-[#ECEFF1] dark:bg-slate-800/70 text-[#263238] dark:text-slate-100 border border-[#CFD8DC] dark:border-slate-700 border-t-2 border-t-[#455A64] p-5 sm:p-6 shadow-xs space-y-2">
           <Link
             href="/admin"
             className="inline-flex items-center gap-1 text-xs font-bold text-[#455A64] dark:text-slate-300 hover:underline"
@@ -121,7 +121,7 @@ export default function BulkImportPage() {
           </p>
         </div>
 
-        <div className="rounded-xl overflow-hidden border border-[#B2DFDB] dark:border-teal-800 border-t-4 border-t-[#00796B] bg-[var(--bg-card)] shadow-xs">
+        <div className="rounded-xl overflow-hidden border border-[#B2DFDB] dark:border-teal-800 border-t-2 border-t-[#00796B] bg-[var(--bg-card)] shadow-xs">
           <div className="px-6 py-3 bg-[#E0F2F1] dark:bg-teal-950/50 text-[#004D40] dark:text-teal-100 border-b border-[#B2DFDB] dark:border-teal-900 text-xs font-bold">
             JSON Batch Payload (max 500 questions)
           </div>

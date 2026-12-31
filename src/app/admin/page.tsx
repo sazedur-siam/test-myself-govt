@@ -236,7 +236,7 @@ export default function AdminStudioPage() {
     <AppShell>
       <div className="space-y-6">
         {/* Demo D Soft Blue Grey Hero Banner */}
-        <div className="rounded-xl bg-[#ECEFF1] dark:bg-slate-800/70 text-[#263238] dark:text-slate-100 border border-[#CFD8DC] dark:border-slate-700 border-t-4 border-t-[#455A64] p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div className="rounded-xl bg-[#ECEFF1] dark:bg-slate-800/70 text-[#263238] dark:text-slate-100 border border-[#CFD8DC] dark:border-slate-700 border-t-2 border-t-[#455A64] p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
             <div className="text-[11px] font-bold uppercase tracking-wider text-[#455A64] dark:text-slate-300">
               Admin Authoring &amp; Verification
@@ -256,7 +256,7 @@ export default function AdminStudioPage() {
 
         <form
           onSubmit={handleCreate}
-          className="rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[#B2DFDB] dark:border-teal-800 border-t-4 border-t-[#00796B] shadow-xs"
+          className="rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[#B2DFDB] dark:border-teal-800 border-t-2 border-t-[#00796B] shadow-xs"
         >
           <div className="px-6 py-3 bg-[#E0F2F1] dark:bg-teal-950/50 text-[#004D40] dark:text-teal-100 border-b border-[#B2DFDB] dark:border-teal-900 font-bold text-sm flex items-center gap-1.5">
             <AddIcon sx={{ fontSize: 18 }} /> Add New Question
@@ -454,7 +454,7 @@ export default function AdminStudioPage() {
           </div>
         </form>
 
-        <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[#CFD8DC] dark:border-slate-700 border-t-4 border-t-[#455A64] shadow-xs">
+        <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[#CFD8DC] dark:border-slate-700 border-t-2 border-t-[#455A64] shadow-xs">
           <div className="px-5 py-3 bg-[#ECEFF1] dark:bg-slate-800/70 text-[#263238] dark:text-slate-100 border-b border-[#CFD8DC] dark:border-slate-700 flex items-center justify-between">
             <h2 className="font-bold text-sm">Question Management Queue</h2>
             <div className="flex gap-1.5">
@@ -553,7 +553,7 @@ export default function AdminStudioPage() {
         <div className="fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-4 overflow-y-auto">
           <form
             onSubmit={saveEdit}
-            className="m-card w-full max-w-2xl rounded-xl border-t-4 border-t-[#00796B] p-6 space-y-4 my-8"
+            className="m-card w-full max-w-2xl rounded-xl border-t-2 border-t-[#00796B] p-6 space-y-4 my-8"
           >
             <h2 className="font-bold text-base">Edit &amp; Fix Question</h2>
             <textarea

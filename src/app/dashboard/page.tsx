@@ -115,7 +115,7 @@ export default function DashboardPage() {
     <AppShell>
       <div className="space-y-6">
         {/* Demo D Soft Tinted Hero Header Banner */}
-        <div className="rounded-xl bg-[#E0F2F1] dark:bg-teal-950/40 text-[#004D40] dark:text-teal-100 border border-[#B2DFDB] dark:border-teal-800 border-t-4 border-t-[#00796B] p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div className="rounded-xl bg-[#E0F2F1] dark:bg-teal-950/40 text-[#004D40] dark:text-teal-100 border border-[#B2DFDB] dark:border-teal-800 border-t-2 border-t-[#00796B] p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
             <div className="text-[11px] font-bold uppercase tracking-wider text-[#00695C] dark:text-teal-300">
               Preparation Command Center
@@ -162,7 +162,7 @@ export default function DashboardPage() {
           <>
             {/* Top KPI Cards — Demo D Soft Tinted MUI Headers */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[#B2DFDB] dark:border-teal-800 border-t-4 border-t-[#00796B] shadow-xs">
+              <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[#B2DFDB] dark:border-teal-800 border-t-2 border-t-[#00796B] shadow-xs">
                 <div className="px-4 py-2 bg-[#E0F2F1] dark:bg-teal-950/50 text-[#004D40] dark:text-teal-100 border-b border-[#B2DFDB] dark:border-teal-900 flex items-center justify-between text-xs font-bold">
                   <span>Exams Completed</span>
                   <AssignmentIcon sx={{ fontSize: 17 }} />
@@ -177,7 +177,7 @@ export default function DashboardPage() {
                 </div>
               </div>
 
-              <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[#C8E6C9] dark:border-emerald-800 border-t-4 border-t-[#2E7D32] shadow-xs">
+              <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[#C8E6C9] dark:border-emerald-800 border-t-2 border-t-[#2E7D32] shadow-xs">
                 <div className="px-4 py-2 bg-[#E8F5E9] dark:bg-emerald-950/50 text-[#1B5E20] dark:text-emerald-100 border-b border-[#C8E6C9] dark:border-emerald-900 flex items-center justify-between text-xs font-bold">
                   <span>Overall Accuracy</span>
                   <TrackChangesIcon sx={{ fontSize: 17 }} />
@@ -192,7 +192,7 @@ export default function DashboardPage() {
                 </div>
               </div>
 
-              <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[#CFD8DC] dark:border-slate-700 border-t-4 border-t-[#455A64] shadow-xs">
+              <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[#CFD8DC] dark:border-slate-700 border-t-2 border-t-[#455A64] shadow-xs">
                 <div className="px-4 py-2 bg-[#ECEFF1] dark:bg-slate-800/70 text-[#263238] dark:text-slate-100 border-b border-[#CFD8DC] dark:border-slate-700 flex items-center justify-between text-xs font-bold">
                   <span>Mistake Bank</span>
                   <ErrorOutlineIcon sx={{ fontSize: 17 }} />
@@ -207,7 +207,7 @@ export default function DashboardPage() {
                 </div>
               </div>
 
-              <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[#B2EBF2] dark:border-cyan-800 border-t-4 border-t-[#00838F] shadow-xs">
+              <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[#B2EBF2] dark:border-cyan-800 border-t-2 border-t-[#00838F] shadow-xs">
                 <div className="px-4 py-2 bg-[#E0F7FA] dark:bg-cyan-950/50 text-[#006064] dark:text-cyan-100 border-b border-[#B2EBF2] dark:border-cyan-900 flex items-center justify-between text-xs font-bold">
                   <span>Best Net Typing</span>
                   <KeyboardIcon sx={{ fontSize: 17 }} />
@@ -236,7 +236,7 @@ export default function DashboardPage() {
                 const accent =
                   idx === 0
                     ? {
-                        border: "border border-[#B2DFDB] border-t-4 border-t-[#00796B] dark:border-teal-800",
+                        border: "border border-[#B2DFDB] border-t-2 border-t-[#00796B] dark:border-teal-800",
                         header: "bg-[#E0F2F1] dark:bg-teal-950/50 text-[#004D40] dark:text-teal-100 border-b border-[#B2DFDB] dark:border-teal-900",
                         sub: "text-[#00695C] dark:text-teal-300",
                         bar: "bg-[#00796B]",
@@ -244,14 +244,14 @@ export default function DashboardPage() {
                       }
                     : idx === 1
                     ? {
-                        border: "border border-[#C8E6C9] border-t-4 border-t-[#2E7D32] dark:border-emerald-800",
+                        border: "border border-[#C8E6C9] border-t-2 border-t-[#2E7D32] dark:border-emerald-800",
                         header: "bg-[#E8F5E9] dark:bg-emerald-950/50 text-[#1B5E20] dark:text-emerald-100 border-b border-[#C8E6C9] dark:border-emerald-900",
                         sub: "text-[#2E7D32] dark:text-emerald-300",
                         bar: "bg-[#2E7D32]",
                         link: "text-[#2E7D32] dark:text-emerald-300",
                       }
                     : {
-                        border: "border border-[#CFD8DC] border-t-4 border-t-[#455A64] dark:border-slate-700",
+                        border: "border border-[#CFD8DC] border-t-2 border-t-[#455A64] dark:border-slate-700",
                         header: "bg-[#ECEFF1] dark:bg-slate-800/70 text-[#263238] dark:text-slate-100 border-b border-[#CFD8DC] dark:border-slate-700",
                         sub: "text-[#455A64] dark:text-slate-300",
                         bar: "bg-[#455A64]",
@@ -308,7 +308,7 @@ export default function DashboardPage() {
 
             {/* Subject Accuracy + Recent Exams */}
             <div className="grid lg:grid-cols-2 gap-6">
-              <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[#B2DFDB] dark:border-teal-800 border-t-4 border-t-[#00796B] shadow-xs">
+              <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[#B2DFDB] dark:border-teal-800 border-t-2 border-t-[#00796B] shadow-xs">
                 <div className="px-5 py-3 bg-[#E0F2F1] dark:bg-teal-950/50 text-[#004D40] dark:text-teal-100 border-b border-[#B2DFDB] dark:border-teal-900 flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <TrendingUpIcon sx={{ fontSize: 18 }} />
@@ -360,7 +360,7 @@ export default function DashboardPage() {
                 </div>
               </div>
 
-              <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[#C8E6C9] dark:border-emerald-800 border-t-4 border-t-[#2E7D32] shadow-xs">
+              <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[#C8E6C9] dark:border-emerald-800 border-t-2 border-t-[#2E7D32] shadow-xs">
                 <div className="px-5 py-3 bg-[#E8F5E9] dark:bg-emerald-950/50 text-[#1B5E20] dark:text-emerald-100 border-b border-[#C8E6C9] dark:border-emerald-900 flex items-center justify-between">
                   <h2 className="font-bold text-sm">Recent Attempts</h2>
                   <Link

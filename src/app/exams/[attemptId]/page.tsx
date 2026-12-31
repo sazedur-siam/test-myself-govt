@@ -248,7 +248,7 @@ export default function ExamHallPage() {
 
   const renderOmrPanel = (isMobileDrawer = false) => (
     <div
-      className={`rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[#B2DFDB] dark:border-teal-800 border-t-4 border-t-[#00796B] shadow-xs flex flex-col ${
+      className={`rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[#B2DFDB] dark:border-teal-800 border-t-2 border-t-[#00796B] shadow-xs flex flex-col ${
         isMobileDrawer ? "h-full rounded-none border-0" : "max-h-[calc(100vh-6rem)]"
       }`}
     >
@@ -440,7 +440,7 @@ export default function ExamHallPage() {
   return (
     <div className="min-h-screen bg-[var(--bg-page)] text-[var(--text-main)] flex flex-col">
       {/* Sticky Demo D Soft Tinted Exam Top Bar */}
-      <header className="sticky top-0 z-30 border-t-4 border-t-[#00796B] border-b border-[#B2DFDB] dark:border-slate-800 bg-[#E0F2F1] dark:bg-slate-900 text-[#004D40] dark:text-teal-100 px-4 sm:px-6 h-16 flex items-center justify-between gap-3 shadow-xs">
+      <header className="sticky top-0 z-30 border-t-2 border-t-[#00796B] border-b border-[#B2DFDB] dark:border-slate-800 bg-[#E0F2F1] dark:bg-slate-900 text-[#004D40] dark:text-teal-100 px-4 sm:px-6 h-16 flex items-center justify-between gap-3 shadow-xs">
         <div className="min-w-0">
           <div className="text-sm sm:text-base font-bold truncate">{attempt.title}</div>
           <div className="text-xs text-[#00695C] dark:text-teal-300 flex flex-wrap items-center gap-2">
@@ -625,7 +625,7 @@ export default function ExamHallPage() {
           })}
 
           {/* End-of-Paper Submit Card */}
-          <div className="rounded-xl bg-[var(--bg-card)] border border-[#B2DFDB] dark:border-teal-800 border-t-4 border-t-[#00796B] p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="rounded-xl bg-[var(--bg-card)] border border-[#B2DFDB] dark:border-teal-800 border-t-2 border-t-[#00796B] p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <div className="font-bold text-base">Ready to submit your OMR Sheet?</div>
               <p className="text-xs text-[var(--text-muted)] mt-0.5">
@@ -682,7 +682,7 @@ export default function ExamHallPage() {
       {/* Submit Confirmation Modal */}
       {showConfirm && (
         <div className="fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-4">
-          <div className="rounded-xl bg-[var(--bg-card)] border border-[#B2DFDB] dark:border-teal-800 border-t-4 border-t-[#00796B] w-full max-w-md p-6 shadow-xl">
+          <div className="rounded-xl bg-[var(--bg-card)] border border-[#B2DFDB] dark:border-teal-800 border-t-2 border-t-[#00796B] w-full max-w-md p-6 shadow-xl">
             <h2 className="text-lg font-bold">Submit OMR Sheet Now?</h2>
             <p className="text-sm text-[var(--text-muted)] mt-2">
               You have bubbled <strong>{stats.answered}</strong> out of{" "}

@@ -182,7 +182,7 @@ export default function ExamAnalyticsPage() {
     <AppShell>
       <div className="space-y-6">
         {/* Demo D Soft Cyan Hero Header */}
-        <div className="rounded-xl bg-[#E0F7FA] dark:bg-cyan-950/40 text-[#006064] dark:text-cyan-100 border border-[#B2EBF2] dark:border-cyan-800 border-t-4 border-t-[#00838F] p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div className="rounded-xl bg-[#E0F7FA] dark:bg-cyan-950/40 text-[#006064] dark:text-cyan-100 border border-[#B2EBF2] dark:border-cyan-800 border-t-2 border-t-[#00838F] p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
             <div className="text-[11px] font-bold uppercase tracking-wider text-[#00838F] dark:text-cyan-300">
               Performance Intelligence
@@ -227,7 +227,7 @@ export default function ExamAnalyticsPage() {
           <>
             {/* 6 Demo D Soft Tinted KPI Cards */}
             <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
-              <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[#B2DFDB] dark:border-teal-800 border-t-4 border-t-[#00796B] shadow-xs">
+              <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[#B2DFDB] dark:border-teal-800 border-t-2 border-t-[#00796B] shadow-xs">
                 <div className="px-4 py-2 bg-[#E0F2F1] dark:bg-teal-950/50 text-[#004D40] dark:text-teal-100 border-b border-[#B2DFDB] dark:border-teal-900 flex items-center justify-between text-xs font-bold">
                   <span>Total Exams Taken</span>
                   <AssignmentIcon sx={{ fontSize: 17 }} />
@@ -242,7 +242,7 @@ export default function ExamAnalyticsPage() {
                 </div>
               </div>
 
-              <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[#C8E6C9] dark:border-emerald-800 border-t-4 border-t-[#2E7D32] shadow-xs">
+              <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[#C8E6C9] dark:border-emerald-800 border-t-2 border-t-[#2E7D32] shadow-xs">
                 <div className="px-4 py-2 bg-[#E8F5E9] dark:bg-emerald-950/50 text-[#1B5E20] dark:text-emerald-100 border-b border-[#C8E6C9] dark:border-emerald-900 flex items-center justify-between text-xs font-bold">
                   <span>Average Score &amp; Pass Rate</span>
                   <EmojiEventsIcon sx={{ fontSize: 17 }} />
@@ -258,7 +258,7 @@ export default function ExamAnalyticsPage() {
                 </div>
               </div>
 
-              <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[#B2EBF2] dark:border-cyan-800 border-t-4 border-t-[#00838F] shadow-xs">
+              <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[#B2EBF2] dark:border-cyan-800 border-t-2 border-t-[#00838F] shadow-xs">
                 <div className="px-4 py-2 bg-[#E0F7FA] dark:bg-cyan-950/50 text-[#006064] dark:text-cyan-100 border-b border-[#B2EBF2] dark:border-cyan-900 flex items-center justify-between text-xs font-bold">
                   <span>Overall Accuracy</span>
                   <TrackChangesIcon sx={{ fontSize: 17 }} />
@@ -273,7 +273,7 @@ export default function ExamAnalyticsPage() {
                 </div>
               </div>
 
-              <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border border-rose-200 dark:border-rose-900 border-t-4 border-t-[#C62828] shadow-xs">
+              <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border border-rose-200 dark:border-rose-900 border-t-2 border-t-[#C62828] shadow-xs">
                 <div className="px-4 py-2 bg-[#FFEBEE] dark:bg-rose-950/50 text-[#B71C1C] dark:text-rose-100 border-b border-rose-200 dark:border-rose-900 flex items-center justify-between text-xs font-bold">
                   <span>Negative Marks Lost</span>
                   <ErrorOutlineIcon sx={{ fontSize: 17 }} />
@@ -289,7 +289,7 @@ export default function ExamAnalyticsPage() {
                 </div>
               </div>
 
-              <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[#CFD8DC] dark:border-slate-700 border-t-4 border-t-[#455A64] shadow-xs">
+              <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[#CFD8DC] dark:border-slate-700 border-t-2 border-t-[#455A64] shadow-xs">
                 <div className="px-4 py-2 bg-[#ECEFF1] dark:bg-slate-800/70 text-[#263238] dark:text-slate-100 border-b border-[#CFD8DC] dark:border-slate-700 flex items-center justify-between text-xs font-bold">
                   <span>Question Bank Coverage</span>
                   <MenuBookIcon sx={{ fontSize: 17 }} />
@@ -304,7 +304,7 @@ export default function ExamAnalyticsPage() {
                 </div>
               </div>
 
-              <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[#B2DFDB] dark:border-teal-800 border-t-4 border-t-[#00796B] shadow-xs">
+              <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[#B2DFDB] dark:border-teal-800 border-t-2 border-t-[#00796B] shadow-xs">
                 <div className="px-4 py-2 bg-[#E0F2F1] dark:bg-teal-950/50 text-[#004D40] dark:text-teal-100 border-b border-[#B2DFDB] dark:border-teal-900 flex items-center justify-between text-xs font-bold">
                   <span>Mistakes vs Mastered</span>
                   <SpeedIcon sx={{ fontSize: 17 }} />
@@ -327,7 +327,7 @@ export default function ExamAnalyticsPage() {
             </div>
 
             {/* Score Trend Bar Chart — Demo D Teal 50 Header */}
-            <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[#B2DFDB] dark:border-teal-800 border-t-4 border-t-[#00796B] shadow-xs">
+            <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[#B2DFDB] dark:border-teal-800 border-t-2 border-t-[#00796B] shadow-xs">
               <div className="px-5 py-3 bg-[#E0F2F1] dark:bg-teal-950/50 text-[#004D40] dark:text-teal-100 border-b border-[#B2DFDB] dark:border-teal-900 flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <BarChartIcon fontSize="small" />
@@ -399,7 +399,7 @@ export default function ExamAnalyticsPage() {
             {/* Category Mastery + Typing Readiness */}
             <div className="grid lg:grid-cols-2 gap-5">
               {/* Category Breakdown */}
-              <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[#CFD8DC] dark:border-slate-700 border-t-4 border-t-[#455A64] shadow-xs">
+              <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[#CFD8DC] dark:border-slate-700 border-t-2 border-t-[#455A64] shadow-xs">
                 <div className="px-5 py-3 bg-[#ECEFF1] dark:bg-slate-800/70 text-[#263238] dark:text-slate-100 border-b border-[#CFD8DC] dark:border-slate-700 flex items-center gap-2">
                   <PieChartIcon fontSize="small" />
                   <h2 className="font-bold text-sm">Domain Mastery (CSE vs Ops ICT vs General 9–11)</h2>
@@ -433,7 +433,7 @@ export default function ExamAnalyticsPage() {
               </div>
 
               {/* Typing Benchmark Readiness */}
-              <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[#B2EBF2] dark:border-cyan-800 border-t-4 border-t-[#00838F] shadow-xs">
+              <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[#B2EBF2] dark:border-cyan-800 border-t-2 border-t-[#00838F] shadow-xs">
                 <div className="px-5 py-3 bg-[#E0F7FA] dark:bg-cyan-950/50 text-[#006064] dark:text-cyan-100 border-b border-[#B2EBF2] dark:border-cyan-900 flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <KeyboardIcon fontSize="small" />
@@ -496,20 +496,20 @@ export default function ExamAnalyticsPage() {
                 const styles =
                   i === 0
                     ? {
-                        border: "border border-[#B2DFDB] border-t-4 border-t-[#00796B] dark:border-teal-800",
+                        border: "border border-[#B2DFDB] border-t-2 border-t-[#00796B] dark:border-teal-800",
                         header: "bg-[#E0F2F1] dark:bg-teal-950/50 text-[#004D40] dark:text-teal-100 border-b border-[#B2DFDB] dark:border-teal-900",
                         sub: "text-[#00695C] dark:text-teal-300",
                         pill: "bg-white dark:bg-slate-900 border border-[#B2DFDB] text-[#004D40] dark:text-teal-200",
                       }
                     : i === 1
                     ? {
-                        border: "border border-[#C8E6C9] border-t-4 border-t-[#2E7D32] dark:border-emerald-800",
+                        border: "border border-[#C8E6C9] border-t-2 border-t-[#2E7D32] dark:border-emerald-800",
                         header: "bg-[#E8F5E9] dark:bg-emerald-950/50 text-[#1B5E20] dark:text-emerald-100 border-b border-[#C8E6C9] dark:border-emerald-900",
                         sub: "text-[#2E7D32] dark:text-emerald-300",
                         pill: "bg-white dark:bg-slate-900 border border-[#C8E6C9] text-[#1B5E20] dark:text-emerald-200",
                       }
                     : {
-                        border: "border border-[#CFD8DC] border-t-4 border-t-[#455A64] dark:border-slate-700",
+                        border: "border border-[#CFD8DC] border-t-2 border-t-[#455A64] dark:border-slate-700",
                         header: "bg-[#ECEFF1] dark:bg-slate-800/70 text-[#263238] dark:text-slate-100 border-b border-[#CFD8DC] dark:border-slate-700",
                         sub: "text-[#455A64] dark:text-slate-300",
                         pill: "bg-white dark:bg-slate-900 border border-[#CFD8DC] text-[#263238] dark:text-slate-200",
@@ -551,7 +551,7 @@ export default function ExamAnalyticsPage() {
             </div>
 
             {/* Subject Mastery Matrix with Instant Targeted Drill — Demo D Green 50 Header */}
-            <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[#C8E6C9] dark:border-emerald-800 border-t-4 border-t-[#2E7D32] shadow-xs">
+            <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[#C8E6C9] dark:border-emerald-800 border-t-2 border-t-[#2E7D32] shadow-xs">
               <div className="px-5 py-3 bg-[#E8F5E9] dark:bg-emerald-950/50 text-[#1B5E20] dark:text-emerald-100 border-b border-[#C8E6C9] dark:border-emerald-900 flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <TrendingUpIcon fontSize="small" />
@@ -623,7 +623,7 @@ export default function ExamAnalyticsPage() {
             </div>
 
             {/* Complete Exam History Table — Demo D Blue Grey 50 Header */}
-            <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[#CFD8DC] dark:border-slate-700 border-t-4 border-t-[#455A64] shadow-xs">
+            <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[#CFD8DC] dark:border-slate-700 border-t-2 border-t-[#455A64] shadow-xs">
               <div className="px-5 py-3 bg-[#ECEFF1] dark:bg-slate-800/70 text-[#263238] dark:text-slate-100 border-b border-[#CFD8DC] dark:border-slate-700 font-bold text-sm">
                 Exam History ({filteredAttempts.length})
               </div>

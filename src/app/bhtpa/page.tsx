@@ -204,7 +204,7 @@ export default function BhtpaSpecialPage() {
     <AppShell>
       <div className="space-y-6 max-w-6xl mx-auto">
         {/* Hero Banner (Demo D Soft Teal Header) */}
-        <section className="rounded-xl border border-[#B2DFDB] dark:border-teal-800 border-t-4 border-t-[#00796B] bg-[#E0F2F1] dark:bg-teal-950/40 p-6 sm:p-7">
+        <section className="rounded-xl border border-[#B2DFDB] dark:border-teal-800 border-t-2 border-t-[#00796B] bg-[#E0F2F1] dark:bg-teal-950/40 p-6 sm:p-7">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
             <div className="space-y-2 max-w-3xl">
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-white dark:bg-slate-900 border border-[#80CBC4] dark:border-teal-700 text-[#00695C] dark:text-teal-200 text-xs font-bold">
@@ -257,7 +257,7 @@ export default function BhtpaSpecialPage() {
         )}
 
         {/* 120-Minute Written + MCQ Strategy Strip */}
-        <section className="rounded-xl border border-[#B2EBF2] dark:border-cyan-900 border-t-4 border-t-[#00838F] bg-[var(--bg-card)] overflow-hidden">
+        <section className="rounded-xl border border-[#B2EBF2] dark:border-cyan-900 border-t-2 border-t-[#00838F] bg-[var(--bg-card)] overflow-hidden">
           <div className="px-6 py-4 bg-[#E0F7FA] dark:bg-cyan-950/40 border-b border-[#B2EBF2] dark:border-cyan-900 flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2.5">
               <AccessTimeIcon className="text-[#006064] dark:text-cyan-200" fontSize="small" />
@@ -295,7 +295,7 @@ export default function BhtpaSpecialPage() {
         </section>
 
         {/* Written & Descriptive Practice Bank */}
-        <section className="rounded-xl border border-[#B2DFDB] dark:border-teal-800 border-t-4 border-t-[#00796B] bg-[var(--bg-card)] overflow-hidden">
+        <section className="rounded-xl border border-[#B2DFDB] dark:border-teal-800 border-t-2 border-t-[#00796B] bg-[var(--bg-card)] overflow-hidden">
           <div className="px-6 py-4 bg-[#E0F2F1] dark:bg-teal-950/40 border-b border-[#B2DFDB] dark:border-teal-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div className="flex items-center gap-2.5">
               <MenuBookIcon className="text-[#004D40] dark:text-teal-200" fontSize="small" />
@@ -409,7 +409,7 @@ export default function BhtpaSpecialPage() {
         </section>
 
         {/* Dedicated BHTPA Model Tests */}
-        <section className="rounded-xl border border-[#C8E6C9] dark:border-emerald-900 border-t-4 border-t-[#2E7D32] bg-[var(--bg-card)] overflow-hidden">
+        <section className="rounded-xl border border-[#C8E6C9] dark:border-emerald-900 border-t-2 border-t-[#2E7D32] bg-[var(--bg-card)] overflow-hidden">
           <div className="px-6 py-4 bg-[#E8F5E9] dark:bg-emerald-950/40 border-b border-[#C8E6C9] dark:border-emerald-900 flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2.5">
               <AssignmentIcon className="text-[#1B5E20] dark:text-emerald-200" fontSize="small" />
@@ -496,7 +496,7 @@ export default function BhtpaSpecialPage() {
         </section>
 
         {/* High-Yield Revision Checklist */}
-        <section className="rounded-xl border border-[#B2EBF2] dark:border-cyan-900 border-t-4 border-t-[#00838F] bg-[var(--bg-card)] overflow-hidden">
+        <section className="rounded-xl border border-[#B2EBF2] dark:border-cyan-900 border-t-2 border-t-[#00838F] bg-[var(--bg-card)] overflow-hidden">
           <div className="px-6 py-4 bg-[#E0F7FA] dark:bg-cyan-950/40 border-b border-[#B2EBF2] dark:border-cyan-900 flex items-center gap-2.5">
             <CheckCircleIcon className="text-[#006064] dark:text-cyan-200" fontSize="small" />
             <div>
@@ -533,7 +533,7 @@ export default function BhtpaSpecialPage() {
 
         {/* Complete BHTPA Institutional Briefing */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <section className="rounded-xl border border-[#CFD8DC] dark:border-slate-800 border-t-4 border-t-[#455A64] bg-[var(--bg-card)] overflow-hidden">
+          <section className="rounded-xl border border-[#CFD8DC] dark:border-slate-800 border-t-2 border-t-[#455A64] bg-[var(--bg-card)] overflow-hidden">
             <div className="px-6 py-4 bg-[#ECEFF1] dark:bg-slate-900 border-b border-[#CFD8DC] dark:border-slate-800 flex items-center gap-2">
               <VerifiedUserIcon className="text-[#263238] dark:text-slate-200" fontSize="small" />
               <h2 className="text-base font-bold text-[#263238] dark:text-slate-100">
@@ -576,7 +576,7 @@ export default function BhtpaSpecialPage() {
             </div>
           </section>
 
-          <section className="rounded-xl border border-[#CFD8DC] dark:border-slate-800 border-t-4 border-t-[#455A64] bg-[var(--bg-card)] overflow-hidden">
+          <section className="rounded-xl border border-[#CFD8DC] dark:border-slate-800 border-t-2 border-t-[#455A64] bg-[var(--bg-card)] overflow-hidden">
             <div className="px-6 py-4 bg-[#ECEFF1] dark:bg-slate-900 border-b border-[#CFD8DC] dark:border-slate-800 flex items-center gap-2">
               <EmojiEventsIcon className="text-[#263238] dark:text-slate-200" fontSize="small" />
               <h2 className="text-base font-bold text-[#263238] dark:text-slate-100">
@@ -622,7 +622,7 @@ export default function BhtpaSpecialPage() {
         </div>
 
         {/* Parks, STPs & Incubation Centers Table */}
-        <section className="rounded-xl border border-[#B2DFDB] dark:border-teal-800 border-t-4 border-t-[#00796B] bg-[var(--bg-card)] overflow-hidden">
+        <section className="rounded-xl border border-[#B2DFDB] dark:border-teal-800 border-t-2 border-t-[#00796B] bg-[var(--bg-card)] overflow-hidden">
           <div className="px-6 py-4 bg-[#E0F2F1] dark:bg-teal-950/40 border-b border-[#B2DFDB] dark:border-teal-800 flex items-center gap-2">
             <AutoStoriesIcon className="text-[#004D40] dark:text-teal-200" fontSize="small" />
             <h2 className="text-base font-bold text-[#004D40] dark:text-teal-100">
@@ -654,7 +654,7 @@ export default function BhtpaSpecialPage() {
         </section>
 
         {/* Circular Snapshot */}
-        <section className="rounded-xl border border-[#C8E6C9] dark:border-emerald-900 border-t-4 border-t-[#2E7D32] bg-[var(--bg-card)] p-6 text-xs sm:text-sm text-[var(--text-main)] space-y-2">
+        <section className="rounded-xl border border-[#C8E6C9] dark:border-emerald-900 border-t-2 border-t-[#2E7D32] bg-[var(--bg-card)] p-6 text-xs sm:text-sm text-[var(--text-main)] space-y-2">
           <div className="font-bold text-[#1B5E20] dark:text-emerald-200">
             4. Official Exam Notice &amp; Circular Summary (Memo: 26-265 dated 21 Dec 2026)
           </div>

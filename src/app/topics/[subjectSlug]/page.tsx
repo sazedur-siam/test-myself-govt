@@ -265,7 +265,7 @@ function TopicDetailContent() {
   return (
     <div className="space-y-6">
       {/* Demo D Soft Tinted Topic Hero Header */}
-      <div className="rounded-xl bg-[#E0F2F1] dark:bg-teal-950/40 text-[#004D40] dark:text-teal-100 border border-[#B2DFDB] dark:border-teal-800 border-t-4 border-t-[#00796B] p-5 sm:p-6 shadow-xs space-y-3">
+      <div className="rounded-xl bg-[#E0F2F1] dark:bg-teal-950/40 text-[#004D40] dark:text-teal-100 border border-[#B2DFDB] dark:border-teal-800 border-t-2 border-t-[#00796B] p-5 sm:p-6 shadow-xs space-y-3">
         <Link
           href="/topics"
           className="inline-flex items-center gap-1 text-xs font-bold text-[#00695C] dark:text-teal-300 hover:underline"
@@ -301,7 +301,7 @@ function TopicDetailContent() {
       </div>
 
       {/* Topic-Wise Exam Launcher Card — Demo D Green 50 Header */}
-      <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[#C8E6C9] dark:border-emerald-800 border-t-4 border-t-[#2E7D32] shadow-xs">
+      <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[#C8E6C9] dark:border-emerald-800 border-t-2 border-t-[#2E7D32] shadow-xs">
         <div className="px-5 py-3 bg-[#E8F5E9] dark:bg-emerald-950/50 text-[#1B5E20] dark:text-emerald-100 border-b border-[#C8E6C9] dark:border-emerald-900 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <PlayArrowIcon fontSize="small" />
@@ -463,7 +463,7 @@ function TopicDetailContent() {
 
       {/* Topic Study Notes / Cheat Sheets — Demo D Cyan 50 Header */}
       {subject.studyNotes && subject.studyNotes.length > 0 && (
-        <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[#B2EBF2] dark:border-cyan-800 border-t-4 border-t-[#00838F] shadow-xs">
+        <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[#B2EBF2] dark:border-cyan-800 border-t-2 border-t-[#00838F] shadow-xs">
           <div className="px-5 py-3 bg-[#E0F7FA] dark:bg-cyan-950/50 text-[#006064] dark:text-cyan-100 border-b border-[#B2EBF2] dark:border-cyan-900 flex items-center justify-between gap-2">
             <h2 className="font-bold text-sm flex items-center gap-1.5">
               <AutoStoriesIcon sx={{ fontSize: 18 }} />

@@ -76,7 +76,7 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen flex items-center justify-center px-4 py-12 bg-[var(--bg-page)]">
-      <div className="w-full max-w-md rounded-xl border border-[#B2DFDB] dark:border-slate-700 border-t-4 border-t-[#00796B] bg-[var(--bg-card)] p-8 shadow-xs">
+      <div className="w-full max-w-md rounded-xl border border-[#B2DFDB] dark:border-slate-700 border-t-2 border-t-[#00796B] bg-[var(--bg-card)] p-8 shadow-xs">
         <div className="flex items-center gap-3 mb-6">
           <img
             src="/logo.jpg"

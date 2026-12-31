@@ -108,7 +108,7 @@ export function AppShell({ children, user: initialUser }: AppShellProps) {
     <div className="min-h-screen flex flex-col lg:flex-row bg-[var(--bg-page)] text-[var(--text-main)]">
       {/* Desktop Sidebar */}
       <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 border-r border-[#CFD8DC] dark:border-slate-800 bg-[var(--bg-card)]">
-        <div className="px-5 py-4 bg-[#E0F2F1] dark:bg-teal-950/60 text-[#004D40] dark:text-teal-100 border-t-4 border-t-[#00796B] border-b border-[#B2DFDB] dark:border-teal-900 flex items-center gap-3">
+        <div className="px-5 py-4 bg-[#E0F2F1] dark:bg-teal-950/60 text-[#004D40] dark:text-teal-100 border-t-2 border-t-[#00796B] border-b border-[#B2DFDB] dark:border-teal-900 flex items-center gap-3">
           <img
             src="/logo.jpg"
             alt="GovByte BD Logo"
@@ -211,7 +211,7 @@ export function AppShell({ children, user: initialUser }: AppShellProps) {
       </aside>
 
       {/* Mobile Top Bar */}
-      <header className="lg:hidden sticky top-0 z-30 border-t-4 border-t-[#00796B] border-b border-[#B2DFDB] dark:border-slate-800 bg-[#E0F2F1] dark:bg-slate-900 text-[#004D40] dark:text-teal-100 px-4 py-3 flex items-center justify-between">
+      <header className="lg:hidden sticky top-0 z-30 border-t-2 border-t-[#00796B] border-b border-[#B2DFDB] dark:border-slate-800 bg-[#E0F2F1] dark:bg-slate-900 text-[#004D40] dark:text-teal-100 px-4 py-3 flex items-center justify-between">
         <Link href="/dashboard" className="flex items-center gap-2.5">
           <img
             src="/logo.jpg"

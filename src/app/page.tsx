@@ -20,7 +20,7 @@ export default async function HomePage() {
   return (
     <div className="min-h-screen bg-[var(--bg-page)] text-[var(--text-main)]">
       {/* Calm Demo D Top Navbar */}
-      <header className="border-t-4 border-t-[#00796B] border-b border-[#B2DFDB] dark:border-slate-800 bg-[#E0F2F1] dark:bg-slate-900 text-[#004D40] dark:text-teal-100 sticky top-0 z-20">
+      <header className="border-t-2 border-t-[#00796B] border-b border-[#B2DFDB] dark:border-slate-800 bg-[#E0F2F1] dark:bg-slate-900 text-[#004D40] dark:text-teal-100 sticky top-0 z-20">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <img
@@ -54,7 +54,7 @@ export default async function HomePage() {
 
       {/* Soft Tinted Demo D Hero Card */}
       <section className="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
-        <div className="rounded-2xl bg-[#E0F2F1] dark:bg-teal-950/40 text-[#004D40] dark:text-teal-100 border border-[#B2DFDB] dark:border-teal-800 border-t-4 border-t-[#00796B] p-7 sm:p-10 shadow-xs">
+        <div className="rounded-2xl bg-[#E0F2F1] dark:bg-teal-950/40 text-[#004D40] dark:text-teal-100 border border-[#B2DFDB] dark:border-teal-800 border-t-2 border-t-[#00796B] p-7 sm:p-10 shadow-xs">
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-white dark:bg-slate-900 border border-[#B2DFDB] dark:border-teal-800 text-[#00695C] dark:text-teal-200 text-xs font-semibold mb-4">
               <CheckCircleIcon sx={{ fontSize: 16 }} />
@@ -92,20 +92,20 @@ export default async function HomePage() {
             const accent =
               idx === 0
                 ? {
-                    border: "border border-[#B2DFDB] border-t-4 border-t-[#00796B] dark:border-teal-800 dark:border-t-teal-500",
+                    border: "border border-[#B2DFDB] border-t-2 border-t-[#00796B] dark:border-teal-800 dark:border-t-teal-500",
                     header: "bg-[#E0F2F1] dark:bg-teal-950/50 text-[#004D40] dark:text-teal-100 border-b border-[#B2DFDB] dark:border-teal-900",
                     sub: "text-[#00695C] dark:text-teal-300",
                     bullet: "text-[#00796B]",
                   }
                 : idx === 1
                 ? {
-                    border: "border border-[#C8E6C9] border-t-4 border-t-[#2E7D32] dark:border-emerald-800 dark:border-t-emerald-500",
+                    border: "border border-[#C8E6C9] border-t-2 border-t-[#2E7D32] dark:border-emerald-800 dark:border-t-emerald-500",
                     header: "bg-[#E8F5E9] dark:bg-emerald-950/50 text-[#1B5E20] dark:text-emerald-100 border-b border-[#C8E6C9] dark:border-emerald-900",
                     sub: "text-[#2E7D32] dark:text-emerald-300",
                     bullet: "text-[#2E7D32]",
                   }
                 : {
-                    border: "border border-[#CFD8DC] border-t-4 border-t-[#455A64] dark:border-slate-700 dark:border-t-slate-400",
+                    border: "border border-[#CFD8DC] border-t-2 border-t-[#455A64] dark:border-slate-700 dark:border-t-slate-400",
                     header: "bg-[#ECEFF1] dark:bg-slate-800/70 text-[#263238] dark:text-slate-100 border-b border-[#CFD8DC] dark:border-slate-700",
                     sub: "text-[#455A64] dark:text-slate-300",
                     bullet: "text-[#455A64]",
@@ -153,28 +153,28 @@ export default async function HomePage() {
             {
               Icon: AssignmentIcon,
               header: "bg-[#E0F2F1] dark:bg-teal-950/50 text-[#004D40] dark:text-teal-100 border-b border-[#B2DFDB] dark:border-teal-900",
-              border: "border-[#B2DFDB] border-t-4 border-t-[#00796B] dark:border-teal-800",
+              border: "border-[#B2DFDB] border-t-2 border-t-[#00796B] dark:border-teal-800",
               title: "Full-Page Timed Exams",
               desc: "All questions at once with strict timers in both Main & Practice tests—answers revealed only after Submit.",
             },
             {
               Icon: MenuBookIcon,
               header: "bg-[#E8F5E9] dark:bg-emerald-950/50 text-[#1B5E20] dark:text-emerald-100 border-b border-[#C8E6C9] dark:border-emerald-900",
-              border: "border-[#C8E6C9] border-t-4 border-t-[#2E7D32] dark:border-emerald-800",
+              border: "border-[#C8E6C9] border-t-2 border-t-[#2E7D32] dark:border-emerald-800",
               title: "Curated Question Bank",
               desc: "Clean Bangla + English MCQs, tables, math formulas, code blocks, exam tags, and bulk JSON import.",
             },
             {
               Icon: KeyboardIcon,
               header: "bg-[#E0F7FA] dark:bg-cyan-950/50 text-[#006064] dark:text-cyan-100 border-b border-[#B2EBF2] dark:border-cyan-900",
-              border: "border-[#B2EBF2] border-t-4 border-t-[#00838F] dark:border-cyan-800",
+              border: "border-[#B2EBF2] border-t-2 border-t-[#00838F] dark:border-cyan-800",
               title: "Typing Simulator",
               desc: "20/25/30 WPM government typing benchmarks with 5-char word rule, Net WPM, and accuracy tracking.",
             },
             {
               Icon: VerifiedUserIcon,
               header: "bg-[#ECEFF1] dark:bg-slate-800/70 text-[#263238] dark:text-slate-100 border-b border-[#CFD8DC] dark:border-slate-700",
-              border: "border-[#CFD8DC] border-t-4 border-t-[#455A64] dark:border-slate-700",
+              border: "border-[#CFD8DC] border-t-2 border-t-[#455A64] dark:border-slate-700",
               title: "Mistake Bank & QA",
               desc: "Wrong answers save automatically, plus one-click issue reporting to Super Admin for fixing typos.",
             },

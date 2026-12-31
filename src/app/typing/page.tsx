@@ -167,7 +167,7 @@ export default function TypingSimulatorPage() {
     <AppShell>
       <div className="space-y-6">
         {/* Demo D Soft Cyan Hero Banner */}
-        <div className="rounded-xl bg-[#E0F7FA] dark:bg-cyan-950/40 text-[#006064] dark:text-cyan-100 border border-[#B2EBF2] dark:border-cyan-800 border-t-4 border-t-[#00838F] p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div className="rounded-xl bg-[#E0F7FA] dark:bg-cyan-950/40 text-[#006064] dark:text-cyan-100 border border-[#B2EBF2] dark:border-cyan-800 border-t-2 border-t-[#00838F] p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
             <div className="text-[11px] font-bold uppercase tracking-wider text-[#00838F] dark:text-cyan-300">
               BCC Standard Aptitude &amp; Speed Drill
@@ -195,19 +195,19 @@ export default function TypingSimulatorPage() {
             const active = b.id === benchmarkId;
             const styles = [
               {
-                border: "border-[#B2DFDB] border-t-4 border-t-[#00796B] dark:border-teal-800",
+                border: "border-[#B2DFDB] border-t-2 border-t-[#00796B] dark:border-teal-800",
                 head: "bg-[#E0F2F1] dark:bg-teal-950/50 text-[#004D40] dark:text-teal-100 border-b border-[#B2DFDB] dark:border-teal-900",
               },
               {
-                border: "border-[#C8E6C9] border-t-4 border-t-[#2E7D32] dark:border-emerald-800",
+                border: "border-[#C8E6C9] border-t-2 border-t-[#2E7D32] dark:border-emerald-800",
                 head: "bg-[#E8F5E9] dark:bg-emerald-950/50 text-[#1B5E20] dark:text-emerald-100 border-b border-[#C8E6C9] dark:border-emerald-900",
               },
               {
-                border: "border-[#CFD8DC] border-t-4 border-t-[#455A64] dark:border-slate-700",
+                border: "border-[#CFD8DC] border-t-2 border-t-[#455A64] dark:border-slate-700",
                 head: "bg-[#ECEFF1] dark:bg-slate-800/70 text-[#263238] dark:text-slate-100 border-b border-[#CFD8DC] dark:border-slate-700",
               },
               {
-                border: "border-[#B2EBF2] border-t-4 border-t-[#00838F] dark:border-cyan-800",
+                border: "border-[#B2EBF2] border-t-2 border-t-[#00838F] dark:border-cyan-800",
                 head: "bg-[#E0F7FA] dark:bg-cyan-950/50 text-[#006064] dark:text-cyan-100 border-b border-[#B2EBF2] dark:border-cyan-900",
               },
             ][i % 4];
@@ -298,7 +298,7 @@ export default function TypingSimulatorPage() {
           </div>
         </div>
 
-        <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[#B2DFDB] dark:border-teal-800 border-t-4 border-t-[#00796B] shadow-xs">
+        <div className="rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[#B2DFDB] dark:border-teal-800 border-t-2 border-t-[#00796B] shadow-xs">
           <div className="px-5 py-2.5 bg-[#E0F2F1] dark:bg-teal-950/50 text-[#004D40] dark:text-teal-100 border-b border-[#B2DFDB] dark:border-teal-900 text-xs font-bold flex items-center justify-between">
             <span>Live Typing Passage ({benchmark.language === "bn" ? "Bangla" : "English"})</span>
             <span className="font-mono-code">Target: {benchmark.targetWpm} Net WPM</span>

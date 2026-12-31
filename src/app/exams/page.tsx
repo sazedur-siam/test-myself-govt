@@ -155,7 +155,7 @@ function ExamsContent() {
   return (
     <div className="space-y-6">
       {/* Demo D Soft Green Hero Banner */}
-      <div className="rounded-xl bg-[#E8F5E9] dark:bg-emerald-950/40 text-[#1B5E20] dark:text-emerald-100 border border-[#C8E6C9] dark:border-emerald-800 border-t-4 border-t-[#2E7D32] p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div className="rounded-xl bg-[#E8F5E9] dark:bg-emerald-950/40 text-[#1B5E20] dark:text-emerald-100 border border-[#C8E6C9] dark:border-emerald-800 border-t-2 border-t-[#2E7D32] p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <div className="text-[11px] font-bold uppercase tracking-wider text-[#2E7D32] dark:text-emerald-300">
             Full-Page Question Paper + Right-Side OMR Sheet
@@ -246,7 +246,7 @@ function ExamsContent() {
                 const accent =
                   t.trackSlug === "technical-ict-8-10"
                     ? {
-                        border: "border border-[#B2DFDB] border-t-4 border-t-[#00796B] dark:border-teal-800",
+                        border: "border border-[#B2DFDB] border-t-2 border-t-[#00796B] dark:border-teal-800",
                         header: "bg-[#E0F2F1] dark:bg-teal-950/50 text-[#004D40] dark:text-teal-100 border-b border-[#B2DFDB] dark:border-teal-900",
                         sub: "text-[#00695C] dark:text-teal-300",
                         pill: "bg-white dark:bg-slate-900 border border-[#B2DFDB] text-[#004D40] dark:text-teal-200",
@@ -255,7 +255,7 @@ function ExamsContent() {
                       }
                     : t.trackSlug === "computer-ops-11-16"
                     ? {
-                        border: "border border-[#C8E6C9] border-t-4 border-t-[#2E7D32] dark:border-emerald-800",
+                        border: "border border-[#C8E6C9] border-t-2 border-t-[#2E7D32] dark:border-emerald-800",
                         header: "bg-[#E8F5E9] dark:bg-emerald-950/50 text-[#1B5E20] dark:text-emerald-100 border-b border-[#C8E6C9] dark:border-emerald-900",
                         sub: "text-[#2E7D32] dark:text-emerald-300",
                         pill: "bg-white dark:bg-slate-900 border border-[#C8E6C9] text-[#1B5E20] dark:text-emerald-200",
@@ -263,7 +263,7 @@ function ExamsContent() {
                         btnAlt: "border-[#A5D6A7] text-[#1B5E20] dark:text-emerald-300 hover:bg-[#E8F5E9] dark:hover:bg-emerald-950/50",
                       }
                     : {
-                        border: "border border-[#CFD8DC] border-t-4 border-t-[#455A64] dark:border-slate-700",
+                        border: "border border-[#CFD8DC] border-t-2 border-t-[#455A64] dark:border-slate-700",
                         header: "bg-[#ECEFF1] dark:bg-slate-800/70 text-[#263238] dark:text-slate-100 border-b border-[#CFD8DC] dark:border-slate-700",
                         sub: "text-[#455A64] dark:text-slate-300",
                         pill: "bg-white dark:bg-slate-900 border border-[#CFD8DC] text-[#263238] dark:text-slate-200",
@@ -354,7 +354,7 @@ function ExamsContent() {
       ) : (
         <form
           onSubmit={startCustom}
-          className="rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[#B2DFDB] dark:border-teal-800 border-t-4 border-t-[#00796B] shadow-xs"
+          className="rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[#B2DFDB] dark:border-teal-800 border-t-2 border-t-[#00796B] shadow-xs"
         >
           <div className="px-6 py-4 bg-[#E0F2F1] dark:bg-teal-950/50 text-[#004D40] dark:text-teal-100 border-b border-[#B2DFDB] dark:border-teal-900 flex items-center gap-2.5">
             <AutoAwesomeIcon fontSize="small" />

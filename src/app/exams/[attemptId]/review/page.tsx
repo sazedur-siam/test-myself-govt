@@ -154,7 +154,7 @@ export default function ExamReviewPage() {
           </div>
 
           <div
-            className={`rounded-xl overflow-hidden bg-[var(--bg-card)] border border-t-4 ${
+            className={`rounded-xl overflow-hidden bg-[var(--bg-card)] border border-t-2 ${
               summary.passed
                 ? "border-[#C8E6C9] border-t-[#2E7D32] dark:border-emerald-800"
                 : "border-rose-200 border-t-[#C62828] dark:border-rose-900"

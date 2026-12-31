@@ -288,7 +288,7 @@ export default function SuperAdminPage() {
     <AppShell>
       <div className="space-y-6">
         {/* Demo D Soft Blue Grey Super Admin Hero Banner */}
-        <div className="rounded-xl bg-[#ECEFF1] dark:bg-slate-800/70 text-[#263238] dark:text-slate-100 border border-[#CFD8DC] dark:border-slate-700 border-t-4 border-t-[#455A64] p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div className="rounded-xl bg-[#ECEFF1] dark:bg-slate-800/70 text-[#263238] dark:text-slate-100 border border-[#CFD8DC] dark:border-slate-700 border-t-2 border-t-[#455A64] p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
             <div className="text-[11px] font-bold uppercase tracking-wider text-[#455A64] dark:text-slate-300">
               Platform Governance &amp; QA Control
@@ -360,7 +360,7 @@ export default function SuperAdminPage() {
             {/* Create User/Admin Card */}
             <form
               onSubmit={handleCreateUser}
-              className="m-card rounded-xl border-t-4 border-t-[#455A64] p-5 space-y-4"
+              className="m-card rounded-xl border-t-2 border-t-[#455A64] p-5 space-y-4"
             >
               <div className="font-bold text-sm flex items-center gap-1.5">
                 <PersonAddIcon sx={{ fontSize: 18 }} className="text-[#455A64]" />
@@ -675,7 +675,7 @@ export default function SuperAdminPage() {
       {/* Password Reset Modal */}
       {resetTarget && (
         <div className="fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-4">
-          <div className="m-card w-full max-w-sm rounded-xl border-t-4 border-t-[#00796B] p-6 space-y-4">
+          <div className="m-card w-full max-w-sm rounded-xl border-t-2 border-t-[#00796B] p-6 space-y-4">
             <h2 className="font-bold text-base">
               Reset Password — {resetTarget.name}
             </h2>
@@ -720,7 +720,7 @@ export default function SuperAdminPage() {
         <div className="fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-4 overflow-y-auto">
           <form
             onSubmit={applyQuestionFix}
-            className="m-card w-full max-w-2xl rounded-xl border-t-4 border-t-amber-600 p-6 space-y-4 my-8"
+            className="m-card w-full max-w-2xl rounded-xl border-t-2 border-t-amber-600 p-6 space-y-4 my-8"
           >
             <h2 className="font-bold text-base">Fix Wrong Question &amp; Resolve Report</h2>
             <textarea
@@ -791,7 +791,7 @@ export default function SuperAdminPage() {
         <div className="fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-4">
           <form
             onSubmit={saveModelTest}
-            className="m-card w-full max-w-md rounded-xl border-t-4 border-t-[#00796B] p-6 space-y-4"
+            className="m-card w-full max-w-md rounded-xl border-t-2 border-t-[#00796B] p-6 space-y-4"
           >
             <h2 className="font-bold text-base">Edit Model Test</h2>
             <div>
