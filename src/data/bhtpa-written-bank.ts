@@ -317,4 +317,392 @@ Looking ahead, Bangladesh must align university training with emerging fields su
 > ১. ব্যবস্থাপনা পরিচালক মহোদয়ের একান্ত সচিব, বাহাটেপাক।  
 > ২. সংশ্লিষ্ট নথি।`,
   },
+
+  // --- Researched BUET / MIST / BPSC Grade-9 AP Written Pattern Pack (W15–W30) ---
+
+  {
+    id: "sql-er-university",
+    category: "SQL & DBMS",
+    marksHint: "6–8 Marks",
+    question:
+      "Design a normalized **relational schema** (with DDL \`CREATE TABLE\` constraints: \`PK\`, \`FK\`, \`UNIQUE\`, \`CHECK\`) for a **Hi-Tech Park Tenant & Space Allocation System** covering parks, companies, and lease agreements.",
+    modelAnswer: `### Entities & Relationships
+- \`Park (1) ── (N) SpaceUnit\` (each park contains multiple office/floor units)
+- \`Company (1) ── (N) Lease\` and \`SpaceUnit (1) ── (N) Lease\` (resolves M:N lease history)
+
+\`\`\`sql
+CREATE TABLE parks (
+    park_id     INT PRIMARY KEY,
+    park_name   VARCHAR(100) NOT NULL UNIQUE,
+    location    VARCHAR(100) NOT NULL,
+    area_acres  DECIMAL(8,2) CHECK (area_acres > 0)
+);
+
+CREATE TABLE companies (
+    company_id   INT PRIMARY KEY,
+    name         VARCHAR(150) NOT NULL UNIQUE,
+    reg_no       VARCHAR(50)  NOT NULL UNIQUE,
+    sector       VARCHAR(60)  NOT NULL
+);
+
+CREATE TABLE leases (
+    lease_id     INT PRIMARY KEY,
+    park_id      INT NOT NULL,
+    company_id   INT NOT NULL,
+    unit_code    VARCHAR(20) NOT NULL,
+    start_date   DATE NOT NULL,
+    end_date     DATE NOT NULL,
+    monthly_rent DECIMAL(12,2) CHECK (monthly_rent >= 0),
+    FOREIGN KEY (park_id) REFERENCES parks(park_id),
+    FOREIGN KEY (company_id) REFERENCES companies(company_id),
+    CHECK (end_date > start_date)
+);
+\`\`\`
+*Exam tip:* Mentioning **\`CHECK\`**, **\`UNIQUE\`**, **\`NOT NULL\`**, and resolving M:N via a junction table (\`leases\`) secures full marks.`,
+  },
+  {
+    id: "sql-join-subquery-dept-avg",
+    category: "SQL & DBMS",
+    marksHint: "6–8 Marks",
+    question:
+      "Given \`departments(dept_id, dept_name)\` and \`employees(emp_id, name, dept_id, salary)\`, write **3 SQL queries**: (a) employees earning **more than their department average**, (b) departments with **zero employees**, and (c) departments having **at least 3 employees** with average salary.",
+    modelAnswer: `\`\`\`sql
+-- (a) Employees earning more than their own department's average (correlated subquery)
+SELECT e.emp_id, e.name, e.dept_id, e.salary
+FROM employees e
+WHERE e.salary > (
+    SELECT AVG(e2.salary)
+    FROM employees e2
+    WHERE e2.dept_id = e.dept_id
+);
+
+-- (b) Departments with zero employees (LEFT JOIN anti-join)
+SELECT d.dept_id, d.dept_name
+FROM departments d
+LEFT JOIN employees e ON d.dept_id = e.dept_id
+WHERE e.emp_id IS NULL;
+
+-- (c) Departments with >= 3 employees and their average salary
+SELECT d.dept_name, COUNT(e.emp_id) AS emp_count, ROUND(AVG(e.salary), 2) AS avg_salary
+FROM departments d
+INNER JOIN employees e ON d.dept_id = e.dept_id
+GROUP BY d.dept_id, d.dept_name
+HAVING COUNT(e.emp_id) >= 3;
+\`\`\``,
+  },
+  {
+    id: "dbms-trigger-index",
+    category: "SQL & DBMS",
+    marksHint: "5 Marks",
+    question:
+      "Write a **SQL Trigger** to automatically log salary updates into \`salary_audit(emp_id, old_sal, new_sal, changed_at)\`. Also state **when an index improves vs hurts** database performance.",
+    modelAnswer: `\`\`\`sql
+CREATE TRIGGER trg_salary_audit
+AFTER UPDATE OF salary ON employees
+FOR EACH ROW
+WHEN (OLD.salary <> NEW.salary)
+BEGIN
+    INSERT INTO salary_audit (emp_id, old_sal, new_sal, changed_at)
+    VALUES (OLD.emp_id, OLD.salary, NEW.salary, CURRENT_TIMESTAMP);
+END;
+\`\`\`
+*(Note: MySQL uses \`IF OLD.salary <> NEW.salary THEN ... END IF;\` inside \`BEGIN...END\`.)*
+
+### Index Trade-offs (B+ Tree vs Hash)
+- **Improves performance:** Read-heavy queries using \`WHERE\`, \`JOIN\`, \`ORDER BY\`, \`GROUP BY\`, and range scans (**B+ Tree** supports ranges; **Hash** supports equality \`=\` only).
+- **Hurts performance:** Write-heavy tables (\`INSERT\`, \`UPDATE\`, \`DELETE\`) because **every index must be updated** on modification, plus extra disk/memory overhead. Avoid indexing tiny or low-cardinality columns (e.g., boolean flags).`,
+  },
+  {
+    id: "oop-pillars-cpp",
+    category: "Coding & DSA",
+    marksHint: "6–8 Marks",
+    question:
+      "Write a short **C++ program** demonstrating **Encapsulation, Inheritance, Constructor/Destructor, and Runtime Polymorphism** using a \`virtual\` function.",
+    modelAnswer: `\`\`\`cpp
+#include <iostream>
+using namespace std;
+
+class Employee {
+protected:
+    string name; // Encapsulation via protected/private access
+    double baseSalary;
+public:
+    Employee(string n, double s) : name(n), baseSalary(s) {}
+    virtual double calculatePay() const { return baseSalary; } // virtual => runtime polymorphism
+    virtual ~Employee() { /* clean up derived objects safely */ }
+};
+
+class AssistantProgrammer : public Employee { // Inheritance
+    double techAllowance;
+public:
+    AssistantProgrammer(string n, double s, double a)
+        : Employee(n, s), techAllowance(a) {}
+    double calculatePay() const override { return baseSalary + techAllowance; }
+};
+
+int main() {
+    Employee* ptr = new AssistantProgrammer("Siam", 22000, 5000);
+    cout << ptr->calculatePay() << endl; // Outputs: 27000 (dynamic dispatch)
+    delete ptr;
+    return 0;
+}
+\`\`\`
+- **Key exam point:** Making the base destructor \`virtual\` prevents **memory leaks** when deleting a derived object through a base pointer.`,
+  },
+  {
+    id: "c-output-tracing",
+    category: "Coding & DSA",
+    marksHint: "5 Marks",
+    question:
+      "Trace the **exact output** of the following **C program** (classic BUET/MIST AP written question) and briefly justify each line.",
+    modelAnswer: `\`\`\`c
+#include <stdio.h>
+int fun(int x) {
+    static int c = 0; // retains value across calls
+    c += x;
+    return c;
+}
+int main() {
+    int a = 5, *p = &a;
+    *p = *p + 3;
+    printf("%d %d\\n", a, fun(2));
+    printf("%d %d\\n", fun(3), fun(1));
+    return 0;
+}
+\`\`\`
+### Dry-Run Step by Step
+1. \`*p = *p + 3;\` modifies \`a\` directly via pointer → \`a = 8\`.
+2. \`fun(2)\`: static \`c\` starts at \`0\` → \`c = 0 + 2 = 2\`, returns \`2\`.
+3. \`printf("%d %d\\n", a, fun(2));\` prints **\`8 2\`**.
+4. Next call \`fun(3)\`: \`c = 2 + 3 = 5\`; \`fun(1)\`: \`c = 5 + 1 = 6\`.
+   - **Important C caveat:** Function argument evaluation order in \`printf\` is **unspecified** in C — right-to-left gives \`6 5\`, left-to-right gives \`5 6\`. Writing this caveat in the exam shows deep C mastery (standard left-to-right expectation: \`5 6\`).`,
+  },
+  {
+    id: "c-prime-fibonacci-recursion",
+    category: "Coding & DSA",
+    marksHint: "5 Marks",
+    question:
+      "Write an efficient **C function to check if a number is Prime** ($O(\\sqrt{n})$) and compare **recursive vs iterative Fibonacci** in time and space complexity.",
+    modelAnswer: `\`\`\`c
+#include <stdbool.h>
+bool isPrime(int n) {
+    if (n <= 1) return false;
+    if (n <= 3) return true;
+    if (n % 2 == 0 || n % 3 == 0) return false;
+    for (int i = 5; i * i <= n; i += 6) { // checks 6k ± 1
+        if (n % i == 0 || n % (i + 2) == 0) return false;
+    }
+    return true;
+}
+\`\`\`
+### Recursive vs Iterative Fibonacci
+| Approach | Time Complexity | Space Complexity | Note |
+| :--- | :---: | :---: | :--- |
+| **Naive Recursion** | $O(2^n)$ | $O(n)$ (call stack) | Recomputes subproblems |
+| **Memoization (Top-Down DP)** | $O(n)$ | $O(n)$ | Caches results |
+| **Iterative (2 variables)** | **$O(n)$** | **$O(1)$** | Optimal for interviews/exams |`,
+  },
+  {
+    id: "dsa-bst-traversals-stack-queue",
+    category: "Coding & DSA",
+    marksHint: "5–6 Marks",
+    question:
+      "Insert **`50, 30, 70, 20, 40, 60, 80`** into an initially empty **Binary Search Tree (BST)**. Write its **Inorder, Preorder, and Postorder** traversals, and briefly explain **BFS vs DFS**.",
+    modelAnswer: `### Resulting Balanced BST
+- Root: \`50\`
+- Left subtree of \`50\`: \`30\` (left: \`20\`, right: \`40\`)
+- Right subtree of \`50\`: \`70\` (left: \`60\`, right: \`80\`)
+
+### Traversals
+- **Inorder (L → Root → R) [Always Sorted!]:** \`20 30 40 50 60 70 80\`
+- **Preorder (Root → L → R):** \`50 30 20 40 70 60 80\`
+- **Postorder (L → R → Root):** \`20 40 30 60 80 70 50\`
+
+### BFS vs DFS
+| Feature | BFS | DFS |
+| :--- | :--- | :--- |
+| **Data Structure** | **Queue** (FIFO) | **Stack** / Recursion (LIFO) |
+| **Shortest Path (unweighted)** | **Guaranteed** | Not guaranteed |
+| **Time Complexity** | $O(V + E)$ | $O(V + E)$ |`,
+  },
+  {
+    id: "net-tcp-vs-udp-handshake",
+    category: "Networks & OS",
+    marksHint: "5 Marks",
+    question:
+      "Compare **TCP and UDP** with real-world protocol examples, and draw the **TCP 3-Way Handshake** used to establish a connection.",
+    modelAnswer: `| Feature | TCP | UDP |
+| :--- | :--- | :--- |
+| **Connection** | Connection-oriented | Connectionless |
+| **Reliability** | Guaranteed (ACK, retransmission, ordering) | Best-effort (no ACK/ordering) |
+| **Header Size** | 20–60 bytes | **8 bytes** |
+| **Speed / Overhead** | Slower, higher overhead | **Faster, low latency** |
+| **Examples** | HTTP/HTTPS, SSH, FTP, SMTP | DNS, DHCP, VoIP, Video Streaming |
+
+### TCP 3-Way Handshake
+\`\`\`text
+Client                              Server
+  | ---- SYN (seq = x) -------------> |
+  | <--- SYN-ACK (seq = y, ack = x+1) |
+  | ---- ACK (ack = y+1) -----------> |
+  [ Connection ESTABLISHED ]
+\`\`\`
+*Note:* Closing a connection normally takes a **4-way handshake** (\`FIN → ACK → FIN → ACK\`).`,
+  },
+  {
+    id: "net-osi-protocols-devices",
+    category: "Networks & OS",
+    marksHint: "6 Marks",
+    question:
+      "List the **7 layers of the OSI model** with their **PDU, network devices, and example protocols**. Also distinguish **Static vs Dynamic Routing**.",
+    modelAnswer: `| # | Layer | PDU | Devices | Protocols |
+| :-: | :--- | :--- | :--- | :--- |
+| 7 | Application | Data | Gateway / Proxy | HTTP, DNS, DHCP, SMTP, SSH |
+| 6 | Presentation | Data | — | TLS/SSL, JPEG, ASCII |
+| 5 | Session | Data | — | NetBIOS, RPC, Sockets |
+| 4 | Transport | **Segment** | Firewall (L4) | TCP, UDP |
+| 3 | Network | **Packet** | **Router** | IPv4/IPv6, ICMP, OSPF, BGP |
+| 2 | Data Link | **Frame** | **Switch, Bridge** | Ethernet, ARP, VLAN (802.1Q) |
+| 1 | Physical | **Bit** | Hub, Repeater, Cable | Fiber, Twisted Pair, Wi-Fi PHY |
+
+- **Static Routing:** Manually configured routes; zero bandwidth overhead & predictable, best for small stub networks, but **cannot adapt** to link failures.
+- **Dynamic Routing:** Routers automatically exchange topology info via protocols (**OSPF, RIP, EIGRP, BGP**); adapts quickly to failures & scales to large networks.`,
+  },
+  {
+    id: "os-paging-lru-faults",
+    category: "Networks & OS",
+    marksHint: "5–6 Marks",
+    question:
+      "Given the reference string **\`7, 0, 1, 2, 0, 3, 0, 4, 2, 3\`** and **3 page frames** (initially empty), calculate the number of **page faults** using **LRU (Least Recently Used)** and **FIFO**.",
+    modelAnswer: `### LRU (Least Recently Used) — 3 Frames
+| Ref | 7 | 0 | 1 | 2 | 0 | 3 | 0 | 4 | 2 | 3 |
+| :--- | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
+| F1 | 7 | 7 | 7 | 2 | 2 | 2 | 2 | 4 | 4 | 4 |
+| F2 | | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 |
+| F3 | | | 1 | 1 | 1 | 3 | 3 | 3 | 2 | 2 |
+| **F/H** | **F** | **F** | **F** | **F** | H | **F** | H | **F** | **F** | **F** |
+
+- **LRU Page Faults = \`8\`** (Hits = \`2\`, Hit Ratio = \`20%\`).
+  *(Eviction checks: \`2\` replaces \`7\`; \`3\` replaces \`1\`; \`4\` replaces \`2\`; \`2\` replaces \`3\`; \`3\` replaces \`0\`.)*
+
+### FIFO (First-In, First-Out) — 3 Frames
+- Sequence of faults: \`7(F), 0(F), 1(F), 2(F replaces 7), 0(H), 3(F replaces 0), 0(F replaces 1), 4(F replaces 2), 2(F replaces 3), 3(F replaces 0)\`.
+- **FIFO Page Faults = \`9\`** (Hits = \`1\`, Hit Ratio = \`10%\`).
+- *Bonus:* **FIFO** can suffer from **Belady's Anomaly** (more frames → more faults); **LRU** never does.`,
+  },
+  {
+    id: "linux-cli-permissions",
+    category: "Networks & OS",
+    marksHint: "5 Marks",
+    question:
+      "Answer briefly for **Linux Server Administration**: (a) Meaning of **\`chmod 750 app.sh\`**, (b) Default file & directory permissions with **\`umask 022\`**, (c) **Hard link vs Soft (Symbolic) link**, and (d) A **cron** expression running daily at **02:30 AM**.",
+    modelAnswer: `- **(a) \`chmod 750 app.sh\`:**
+  - Owner (\`7\` = \`4+2+1\`): \`rwx\` (read, write, execute)
+  - Group (\`5\` = \`4+0+1\`): \`r-x\` (read, execute)
+  - Others (\`0\`): \`---\` (no access)
+- **(b) \`umask 022\`:** Subtract from base permissions:
+  - New **directory**: \`777 - 022 = 755\` (\`rwxr-xr-x\`)
+  - New **file**: \`666 - 022 = 644\` (\`rw-r--r--\`, no execute bit by default)
+- **(c) Hard vs Soft Link:**
+  - **Hard link** shares the **same inode** & data blocks; survives if the original filename is deleted; cannot cross filesystems or link directories.
+  - **Soft (symbolic) link** stores a **path pointer** with its own inode; becomes a **dangling/broken link** if the target is deleted; works across filesystems & directories.
+- **(d) Cron (daily at 02:30 AM):** \`30 2 * * * /usr/local/bin/backup.sh\``,
+  },
+  {
+    id: "sec-symmetric-asymmetric-tls",
+    category: "Security & System Design",
+    marksHint: "5–6 Marks",
+    question:
+      "Compare **Symmetric** and **Asymmetric** cryptography, define a **Digital Signature**, and explain how **HTTPS (TLS 1.3)** uses both together.",
+    modelAnswer: `| Feature | Symmetric (AES, ChaCha20) | Asymmetric (RSA, ECC/ECDSA) |
+| :--- | :--- | :--- |
+| **Keys** | Single shared secret key | Key pair: **Public** + **Private** |
+| **Speed** | **Very fast** (bulk data) | Much slower |
+| **Key Exchange** | Hard (needs secure channel) | Easy (share public key) |
+| **Use Case** | Encrypting traffic & disks | Key exchange & digital signatures |
+
+- **Digital Signature:** Sender computes a cryptographic **hash** of the message and signs it with their **private key**. Receiver verifies with the sender's **public key** — ensuring **Authenticity, Integrity, and Non-repudiation**.
+- **How HTTPS / TLS 1.3 Combines Both:**
+  1. Server proves identity using an X.509 **certificate** (asymmetric signature verified via CA).
+  2. Client & server derive a shared ephemeral session key via **ECDHE** (asymmetric key agreement with Forward Secrecy).
+  3. All HTTP payload data is encrypted rapidly using **AES-GCM / ChaCha20-Poly1305** (symmetric).`,
+  },
+  {
+    id: "se-sdlc-agile-testing",
+    category: "Security & System Design",
+    marksHint: "5 Marks",
+    question:
+      "Compare **Waterfall vs Agile (Scrum)**, **Black-box vs White-box Testing**, and explain **Idempotency** in REST APIs with HTTP method examples.",
+    modelAnswer: `### Waterfall vs Agile
+- **Waterfall:** Linear sequential phases (Req → Design → Code → Test → Deploy); rigid against requirement changes; delivery only at the end.
+- **Agile (Scrum):** Iterative **1–4 week sprints** delivering working increments; welcomes changing requirements; daily standups, sprint reviews & continuous feedback.
+
+### Black-box vs White-box Testing
+- **Black-box:** Tests functional behavior against specs **without seeing internal code** (e.g., equivalence partitioning, boundary value analysis).
+- **White-box:** Tests internal logic, branches & paths **with full code visibility** (e.g., statement/branch coverage, unit tests).
+
+### REST API Idempotency
+An operation is **idempotent** if calling it **once or multiple times produces the same server state**:
+- **Idempotent:** \`GET\`, \`PUT\`, \`DELETE\`, \`HEAD\`, \`OPTIONS\`
+- **NOT Idempotent:** \`POST\` (repeating \`POST /orders\` creates duplicate orders).`,
+  },
+  {
+    id: "math-analytical-ap",
+    category: "BHTPA & Non-Tech",
+    marksHint: "6–9 Marks",
+    question:
+      "Solve 3 recurring **Grade-9 AP Written Math** problems: **(a)** If a salary rises by **20%** and later drops by **20%**, find the net % change. **(b)** **A** finishes a task in **12 days** and **B** in **18 days**; how long together? **(c)** Probability of getting **at least one Head** in **3 fair coin tosses**.",
+    modelAnswer: `### (a) Successive Percentage Change
+Let initial salary $= 100$.
+- After $+20\\%$: $100 \\times 1.20 = 120$.
+- After $-20\\%$: $120 \\times 0.80 = 96$.
+- **Net change:** $96 - 100 =$ **\`4% decrease\`** *(Shortcut: $-x^2/100 = -400/100 = -4\\%$).*
+
+### (b) Work & Time
+- A's 1-day work $= \\frac{1}{12}$; B's 1-day work $= \\frac{1}{18}$.
+- Combined 1-day work $= \\frac{1}{12} + \\frac{1}{18} = \\frac{3 + 2}{36} = \\frac{5}{36}$.
+- Total time $= \\frac{36}{5} =$ **\`7.2 days\`** (or **7 days 4 hrs 48 min**).
+
+### (c) Probability (Complement Rule)
+- Total outcomes $= 2^3 = 8$.
+- $P(\\text{no Head}) = P(TTT) = \\frac{1}{8}$.
+- $P(\\text{at least one Head}) = 1 - \\frac{1}{8} =$ **\`7/8 (0.875)\`**.`,
+  },
+  {
+    id: "en-bn-translation-formal",
+    category: "BHTPA & Non-Tech",
+    marksHint: "5–10 Marks",
+    question:
+      "Practice **Translation (English → Bangla & Bangla → English)** on an official ICT & e-governance passage (recurring BPSC/Grade-9 AP written format).",
+    modelAnswer: `### 1. English → Bangla
+**Passage:** *"Cyber security is no longer just a technical concern; it is a pillar of national sovereignty and citizen trust. Every government portal must adopt secure coding, strong authentication, and regular security audits to protect sensitive data."*
+
+**Model Bangla Translation:**  
+*সাইবার নিরাপত্তা এখন আর কেবল একটি কারিগরি বিষয় নয়; এটি জাতীয় সার্বভৌমত্ব ও নাগরিক আস্থার অন্যতম ভিত্তি। সংবেদনশীল তথ্য সুরক্ষায় প্রতিটি সরকারি পোর্টালে নিরাপদ কোডিং, শক্তিশালী অথেনটিকেশন এবং নিয়মিত নিরাপত্তা অডিট নিশ্চিত করা অপরিহার্য।*
+
+### 2. Bangla → English
+**অনুচ্ছেদ:** *"দক্ষ মানবসম্পদ ও আধুনিক তথ্যপ্রযুক্তি অবকাঠামোর সমন্বয়ে বাংলাদেশ একটি জ্ঞানভিত্তিক অর্থনীতির দিকে এগিয়ে যাচ্ছে। তরুণদের উদ্ভাবনী শক্তিকে কাজে লাগাতে স্টার্টআপ সহায়তা ও গবেষণা খাতে বিনিয়োগ বৃদ্ধি করা প্রয়োজন।"*
+
+**Model English Translation:**  
+*Through the combination of skilled human resources and modern ICT infrastructure, Bangladesh is moving toward a knowledge-based economy. To harness the innovative potential of youth, investment in startup support and research must be increased.*`,
+  },
+  {
+    id: "ict-tier-iv-cloud-backup",
+    category: "BHTPA & Non-Tech",
+    marksHint: "5 Marks",
+    question:
+      "Write crisp short notes comparing: **(a) Data Center Tier-IV vs Tier-III**, **(b) IaaS vs PaaS vs SaaS**, **(c) SAN vs NAS vs DAS**, and **(d) the 3-2-1 Backup Rule**.",
+    modelAnswer: `- **(a) Tier-III vs Tier-IV Data Center:**
+  - **Tier-III (99.982% uptime, ~1.6 hr/yr downtime):** Concurrently maintainable ($N+1$ redundancy).
+  - **Tier-IV (99.995% uptime, ~26 min/yr downtime):** **Fault-tolerant** ($2N$ / $2(N+1)$ completely independent power & cooling paths — e.g., Kaliakoir National Data Center).
+- **(b) Cloud Service Models:**
+  - **IaaS:** Rent VMs/storage/networks (AWS EC2, Azure VM) — you manage OS & apps.
+  - **PaaS:** Rent runtime/platform (Heroku, App Engine) — you manage code & data only.
+  - **SaaS:** Use finished software (Gmail, Microsoft 365) — vendor manages everything.
+- **(c) Storage Architectures:**
+  - **DAS:** Directly attached to a server (SATA/NVMe).
+  - **NAS:** File-level access over LAN (NFS/SMB).
+  - **SAN:** High-speed dedicated **block-level** network (Fibre Channel/iSCSI) for databases.
+- **(d) 3-2-1 Backup Rule:** Keep **3** copies of data, on **2** different media types, with **1** copy stored **off-site/air-gapped** (protects against ransomware & disasters).`,
+  },
 ];

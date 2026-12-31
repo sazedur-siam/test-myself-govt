@@ -42,7 +42,7 @@ const UPCOMING_EXAMS: UpcomingExamEntry[] = [
     memoLabel: "Circular: 26-150 • Notice: 26-265",
     highlights: [
       "BHTPA Act 2010 & 2026 Status",
-      "14 Written Model Answers",
+      "30 Written Model Answers",
       "4 Full & Drill Mock Tests",
       "Parks, STPs & 148 OSS Services",
     ],
