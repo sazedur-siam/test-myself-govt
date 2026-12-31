@@ -249,7 +249,7 @@ export default function ExamHallPage() {
   const renderOmrPanel = (isMobileDrawer = false) => (
     <div
       className={`rounded-xl overflow-hidden bg-[var(--bg-card)] border border-[#B2DFDB] dark:border-teal-800 border-t-4 border-t-[#00796B] shadow-xs flex flex-col ${
-        isMobileDrawer ? "h-full rounded-none border-0" : "sticky top-20 max-h-[calc(100vh-6rem)]"
+        isMobileDrawer ? "h-full rounded-none border-0" : "max-h-[calc(100vh-6rem)]"
       }`}
     >
       {/* Demo D Soft Teal OMR Header */}
@@ -320,7 +320,7 @@ export default function ExamHallPage() {
       </div>
 
       {/* Scrollable OMR Bubble Rows */}
-      <div className="flex-1 overflow-y-auto divide-y divide-[var(--border-subtle)] px-3 py-1">
+      <div className="flex-1 min-h-0 overflow-y-auto divide-y divide-[var(--border-subtle)] px-3 py-1">
         {omrRows.length === 0 ? (
           <div className="py-10 text-center text-xs text-[var(--text-muted)]">
             No {omrFilter} questions!
@@ -647,7 +647,9 @@ export default function ExamHallPage() {
         </div>
 
         {/* RIGHT SIDE (Desktop): Sticky Virtual OMR Sheet */}
-        <aside className="hidden lg:block">{renderOmrPanel(false)}</aside>
+        <aside className="hidden lg:block sticky top-20 self-start">
+          {renderOmrPanel(false)}
+        </aside>
       </div>
 
       {/* Mobile Floating Bottom Bar to Open OMR Sheet Drawer */}
