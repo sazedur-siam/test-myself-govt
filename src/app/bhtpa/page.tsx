@@ -27,7 +27,7 @@ import {
 } from "@/data/bhtpa-written-bank";
 
 interface ModelTestItem {
-  _id: string;
+  id: string;
   slug: string;
   title: string;
   titleBn?: string;
@@ -438,7 +438,7 @@ export default function BhtpaSpecialPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {tests.map((t) => (
                   <div
-                    key={t._id}
+                    key={t.id}
                     className="rounded-xl border border-[#C8E6C9] dark:border-emerald-900 bg-[var(--bg-card)] p-5 flex flex-col justify-between gap-4"
                   >
                     <div>
@@ -472,16 +472,16 @@ export default function BhtpaSpecialPage() {
                     <div className="flex items-center gap-2 pt-2 border-t border-[var(--border-subtle)]">
                       <button
                         type="button"
-                        onClick={() => startTest(t._id, "exam")}
+                        onClick={() => startTest(t.id, "exam")}
                         disabled={startingId !== null}
                         className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[#2E7D32] hover:bg-[#1B5E20] text-white text-xs font-bold transition-colors disabled:opacity-60 cursor-pointer"
                       >
                         <PlayArrowIcon sx={{ fontSize: 16 }} />
-                        {startingId === `${t._id}:exam` ? "Starting..." : "Start Main Exam"}
+                        {startingId === `${t.id}:exam` ? "Starting..." : "Start Main Exam"}
                       </button>
                       <button
                         type="button"
-                        onClick={() => startTest(t._id, "practice")}
+                        onClick={() => startTest(t.id, "practice")}
                         disabled={startingId !== null}
                         className="inline-flex items-center justify-center gap-1 px-3 py-2 rounded-lg border border-[#A5D6A7] dark:border-emerald-800 text-[#1B5E20] dark:text-emerald-200 hover:bg-[#E8F5E9] dark:hover:bg-emerald-950/50 text-xs font-semibold transition-colors disabled:opacity-60 cursor-pointer"
                       >
