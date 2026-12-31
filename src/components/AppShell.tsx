@@ -75,7 +75,7 @@ export function AppShell({ children, user: initialUser }: AppShellProps) {
 
   const navItems = [
     { href: "/dashboard", label: "Dashboard", Icon: DashboardIcon },
-    { href: "/bhtpa", label: "BHTPA AP Special", Icon: TrackChangesIcon },
+    { href: "/upcoming", label: "Upcoming Exam Prep", Icon: TrackChangesIcon },
     { href: "/topics", label: "Topics", Icon: CategoryIcon },
     { href: "/exams", label: "Model Tests", Icon: AssignmentIcon },
     { href: "/analytics", label: "Exam Analytics", Icon: InsightsIcon },
@@ -83,6 +83,11 @@ export function AppShell({ children, user: initialUser }: AppShellProps) {
     { href: "/mistakes", label: "Mistake Bank", Icon: ErrorOutlineIcon },
     { href: "/typing", label: "Typing Test", Icon: KeyboardIcon },
   ];
+
+  const isNavActive = (href: string) =>
+    pathname === href ||
+    pathname.startsWith(`${href}/`) ||
+    (href === "/upcoming" && pathname.startsWith("/bhtpa"));
 
   const isAdmin = user?.role === "admin" || user?.role === "super_admin";
   const isSuperAdmin = user?.role === "super_admin";
@@ -125,7 +130,7 @@ export function AppShell({ children, user: initialUser }: AppShellProps) {
             Study &amp; Exams
           </div>
           {navItems.map(({ href, label, Icon }) => {
-            const active = pathname === href || pathname.startsWith(`${href}/`);
+            const active = isNavActive(href);
             return (
               <Link
                 key={href}
@@ -252,7 +257,7 @@ export function AppShell({ children, user: initialUser }: AppShellProps) {
       {mobileMenuOpen && (
         <div className="lg:hidden border-b border-[#B2DFDB] dark:border-slate-800 bg-[var(--bg-card)] px-4 py-3 space-y-1">
           {[...navItems, ...adminItems].map(({ href, label, Icon }) => {
-            const active = pathname === href || pathname.startsWith(`${href}/`);
+            const active = isNavActive(href);
             return (
               <Link
                 key={href}

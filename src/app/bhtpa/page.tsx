@@ -212,6 +212,13 @@ export default function BhtpaSpecialPage() {
   return (
     <AppShell>
       <div className="space-y-6 max-w-6xl mx-auto">
+        <Link
+          href="/upcoming"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#00695C] dark:text-teal-300 hover:underline"
+        >
+          ← Back to Upcoming Exam Prep
+        </Link>
+
         {/* Hero Banner (Demo D Soft Teal Header) */}
         <section className="rounded-xl border border-[#B2DFDB] dark:border-teal-800 border-t-2 border-t-[#00796B] bg-[#E0F2F1] dark:bg-teal-950/40 p-6 sm:p-7">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
