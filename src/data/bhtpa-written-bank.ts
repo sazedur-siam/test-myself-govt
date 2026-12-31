@@ -243,25 +243,78 @@ Dijkstra greedily settles \`A\` first at distance \`4\`. Later it settles \`B\` 
     category: "BHTPA & Non-Tech",
     marksHint: "10–15 Marks",
     question:
-      "List a high-scoring **structure & outline** for an English descriptive essay/paragraph on **'Role of Hi-Tech Parks & Cyber Security in Bangladesh's Digital Economy'**.",
-    modelAnswer: `### 4-Part High-Scoring Essay Structure
+      "Write a descriptive essay on **'Role of Hi-Tech Parks & Cyber Security in Bangladesh's Digital Economy'** (with high-scoring **structure & outline guideline**).",
+    modelAnswer: `### Guideline: 4-Part High-Scoring Essay Structure
 1. **Introduction (3–4 lines):** Define the shift from labor-intensive exports to knowledge-based ICT/ITES growth; mention BHTPA (Act 2010) and Tier-IV National Data Center.
 2. **Economic & Innovation Impact (5–6 lines):** Job creation, FDI attraction, 148-service OSS, Kaliakoir/Jashore/Chattogram parks, DEIEDP startup incubation, and university labs (CUET, KUET).
 3. **Key Challenges & Cyber Security (5–6 lines):** Regional park occupancy gaps, skill mismatch, OWASP/ransomware threats to public portals, need for Zero Trust, ISO 27001, and regular SAST/DAST audits.
-4. **Way Forward & Conclusion (3–4 lines):** Industry–academia alignment, streamlined national single-window OSS integration (Sec. 50), and resilient cloud-native e-governance.`,
+4. **Way Forward & Conclusion (3–4 lines):** Industry–academia alignment, streamlined national single-window OSS integration (Sec. 50), and resilient cloud-native e-governance.
+
+---
+
+### Model Answer: Role of Hi-Tech Parks & Cyber Security in Bangladesh's Digital Economy
+
+Bangladesh is gradually transitioning from a labor-intensive, RMG-dependent economy toward a knowledge-based digital economy driven by ICT, software exports, and e-governance. At the center of this transformation stands the **Bangladesh Hi-Tech Park Authority (BHTPA)**, established under the **BHTPA Act, 2010 (Act No. 8 of 2010)**, alongside critical national infrastructure such as the **Tier-IV National Data Center** at Kaliakoir. Together, these initiatives provide the physical foundation for technology-led growth.
+
+Hi-Tech Parks and Software Technology Parks (STPs) generate high-value employment, attract foreign direct investment (FDI), and foster domestic hardware and software innovation. Flagship hubs such as **Kaliakoir Hi-Tech City**, **Jashore STP**, **Chattogram STP**, and **Sylhet Hi-Tech Park** offer plug-and-play facilities, tax and VAT exemptions, duty-free capital equipment imports, and a **148-service One Stop Service (OSS)** portal (\`ossbhtpa.gov.bd\`). Through **DEIEDP** and university-based incubation centers (such as CUET and KUET), young entrepreneurs receive workspace, mentorship, and seed support to build globally competitive startups.
+
+However, realizing this potential requires overcoming both structural and security challenges. Underutilization of several regional parks, skill mismatches between academic curricula and industry needs, and limited R&D investment slow down export growth. At the same time, rapid digitization exposes public portals, financial gateways, and citizen databases to **ransomware, phishing, API abuse, and OWASP Top 10 vulnerabilities**. Without strong cyber security, digital trust collapses. Adopting **Zero Trust architecture**, **ISO 27001** compliance, continuous **SAST/DAST** security testing, and 24/7 SOC monitoring is therefore essential.
+
+Looking ahead, Bangladesh must align university training with emerging fields such as AI, cloud computing, and cybersecurity, improve occupancy in regional parks through targeted incentives, and integrate its OSS with the national single-window framework (Sec. 50 of the Invest Bangladesh Act, 2026). By pairing resilient Hi-Tech infrastructure with security-by-design e-governance, Bangladesh can build a sustainable, inclusive, and globally trusted digital economy.`,
   },
   {
     id: "bangla-written-checklist",
     category: "BHTPA & Non-Tech",
     marksHint: "10–15 Marks",
     question:
-      "বিসিএস/সরকারি লিখিত পরীক্ষার জন্য **বাংলা অংশের** (প্রবন্ধ, দাপ্তরিক পত্র, ভাব-সম্প্রসারণ) **শেষ মুহূর্তের প্রস্তুতি চেকলিস্ট** লিখুন।",
-    modelAnswer: `### বাংলা লিখিত অংশের ৩টি মূল প্রস্তুতি পয়েন্ট
+      "বিসিএস/সরকারি লিখিত পরীক্ষার জন্য **বাংলা অংশের** (প্রবন্ধ, দাপ্তরিক পত্র, ভাব-সম্প্রসারণ) **শেষ মুহূর্তের প্রস্তুতি চেকলিস্ট** এবং **নমুনা পূর্ণাঙ্গ উত্তর** (প্রবন্ধ ও দাপ্তরিক পত্র) লিখুন।",
+    modelAnswer: `### গাইডলাইন: বাংলা লিখিত অংশের ৩টি মূল প্রস্তুতি পয়েন্ট
 1. **সম্ভাব্য প্রবন্ধ / অনুচ্ছেদ:**
    - তথ্যপ্রযুক্তি ও হাই-টেক পার্ক: কর্মসংস্থান ও ডিজিটাল অর্থনীতি
    - সাইবার নিরাপত্তা ও সরকারি ই-সেবার সুরক্ষা
    - কৃত্রিম বুদ্ধিমত্তা (AI) ও দক্ষ মানবসম্পদ উন্নয়ন
 2. **দাপ্তরিক পত্র (Official Letter) ফরম্যাট:** স্মারক নং, তারিখ, প্রাপক (পদবি ও ঠিকানা), **বিষয়**, সূত্র (প্রয়োজনে), মূল বক্তব্য (সংক্ষিপ্ত ও প্রাঞ্জল), বিনীত/আপনার বিশ্বস্ত, স্বাক্ষর ও অনুলিপি।
-3. **ব্যাকরণ ও বানান সতর্কতা:** প্রমিত বাংলা বানান (*মুমূর্ষু, আকাঙ্ক্ষা, সমীচীন, সান্ত্বনা, মুহূর্ত, বিভীষিকা*), সাধু-চলিত মিশ্রণ পরিহার, এবং বাক্যে স্পষ্ট তথ্য/পরিসংখ্যান যুক্ত করা।`,
+3. **ব্যাকরণ ও বানান সতর্কতা:** প্রমিত বাংলা বানান (*মুমূর্ষু, আকাঙ্ক্ষা, সমীচীন, সান্ত্বনা, মুহূর্ত, বিভীষিকা*), সাধু-চলিত মিশ্রণ পরিহার, এবং বাক্যে স্পষ্ট তথ্য/পরিসংখ্যান যুক্ত করা।
+
+---
+
+### নমুনা উত্তর ১ (প্রবন্ধ/অনুচ্ছেদ): তথ্যপ্রযুক্তি ও হাই-টেক পার্ক: কর্মসংস্থান ও ডিজিটাল অর্থনীতি
+
+**ভূমিকা:** একবিংশ শতাব্দীর বিশ্ব অর্থনীতি ক্রমশ জ্ঞান ও প্রযুক্তিনির্ভর হয়ে উঠছে। শ্রমঘন শিল্পের পাশাপাশি তথ্যপ্রযুক্তি ও সফটওয়্যার খাতকে এগিয়ে নিতে বাংলাদেশ সরকার ২০১০ সালে **বাংলাদেশ হাই-টেক পার্ক কর্তৃপক্ষ আইন (২০১০ সালের ৮ নং আইন)** প্রণয়ন করে। এর মাধ্যমে দেশে প্রযুক্তিনির্ভর কর্মসংস্থান ও ডিজিটাল অর্থনীতির নতুন দিগন্ত উন্মোচিত হয়েছে।
+
+**অর্থনৈতিক ও কর্মসংস্থান প্রভাব:** কালিয়াকৈর হাই-টেক সিটি, যশোর, চট্টগ্রাম ও জনতা টাওয়ার সফটওয়্যার টেকনোলজি পার্ক এবং বিভিন্ন বিশ্ববিদ্যালয়ের ইনকিউবেশন সেন্টার তরুণদের জন্য দক্ষ কর্মসংস্থান সৃষ্টি করছে। ওয়ান স্টপ সার্ভিস (OSS) পোর্টালের মাধ্যমে ১৪৮টি সেবা, কর ও ভ্যাট রেয়াত এবং মূলধনী যন্ত্রপাতি আমদানিতে শুল্কমুক্ত সুবিধা পাওয়ায় দেশি-বিদেশি বিনিয়োগকারীরা আকৃষ্ট হচ্ছেন। পাশাপাশি **DEIEDP** প্রকল্পের আওতায় স্টার্টআপ ও আইটি প্রশিক্ষণ নতুন উদ্যোক্তা তৈরিতে সহায়তা করছে।
+
+**চ্যালেঞ্জ ও সাইবার নিরাপত্তা:** সম্ভাবনার পাশাপাশি কিছু বাস্তব চ্যালেঞ্জও রয়েছে। কয়েকটি আঞ্চলিক পার্কে প্রত্যাশিত বিনিয়োগের ঘাটতি, শিল্পখাতের চাহিদার সঙ্গে শিক্ষাব্যবস্থার অসামঞ্জস্য এবং দ্রুত ডিজিটালাইজেশনের ফলে সরকারি ই-সেবা ও আর্থিক ব্যবস্থায় **সাইবার আক্রমণ, ফিশিং ও র‍্যানসমওয়্যার** ঝুঁকি বৃদ্ধি পেয়েছে। এ ঝুঁকি মোকাবিলায় নিয়মিত সিকিউরিটি অডিট, জিরো ট্রাস্ট আর্কিটেকচার এবং দক্ষ সাইবার নিরাপত্তা জনবল গড়ে তোলা অপরিহার্য।
+
+**করণীয় ও উপসংহার:** বিশ্ববিদ্যালয় ও শিল্পখাতের সমন্বয় জোরদার করা, আঞ্চলিক পার্কগুলোর অবকাঠামোগত ও ব্যবসায়িক সুবিধা বাড়ানো এবং প্রতিটি ডিজিটাল সেবায় নিরাপত্তা নিশ্চিত করা এখন সময়ের দাবি। পরিকল্পিত বাস্তবায়ন ও শক্তিশালী সাইবার নিরাপত্তার মাধ্যমেই হাই-টেক পার্কগুলো বাংলাদেশের টেকসই ডিজিটাল অর্থনীতির প্রধান চালিকাশক্তি হয়ে উঠতে পারে।
+
+---
+
+### নমুনা উত্তর ২ (দাপ্তরিক পত্রের ফরম্যাট)
+
+> **স্মারক নং:** ৫৬.০২.০০০০.০০০.১১.০০১.২৬-১২৫  
+> **তারিখ:** ৩১ ডিসেম্বর ২০২৬  
+>  
+> **বরাবর,**  
+> পরিচালক (প্রশাসন)  
+> বাংলাদেশ হাই-টেক পার্ক কর্তৃপক্ষ  
+> আইসিটি টাওয়ার, আগারগাঁও, ঢাকা-১২০৭।  
+>  
+> **বিষয়:** দপ্তরের ওয়েব পোর্টালের নিয়মিত সাইবার নিরাপত্তা অডিট পরিচালনার অনুমোদন প্রসঙ্গে।  
+> **সূত্র:** (প্রয়োজনে পূর্ববর্তী স্মারক নম্বর ও তারিখ উল্লেখ করুন।)  
+>  
+> **মহোদয়,**  
+> বিনীত নিবেদন এই যে, অত্র দপ্তরের অধীন অনলাইন সেবাসমূহের নিরবচ্ছিন্ন ও নিরাপদ কার্যক্রম নিশ্চিত করতে নিয়মিত সাইবার নিরাপত্তা মূল্যায়ন (VAPT ও সিকিউরিটি অডিট) পরিচালনা করা অত্যন্ত জরুরি। সাম্প্রতিক সময়ে সরকারি ওয়েব পোর্টালসমূহে সাইবার ঝুঁকি বৃদ্ধি পাওয়ায় আগামী জানুয়ারির মধ্যে একটি অভ্যন্তরীণ অডিট সম্পন্ন করা প্রয়োজন বলে মনে করা হচ্ছে।  
+>  
+> অতএব, জনস্বার্থে ও দাপ্তরিক তথ্যের সুরক্ষায় উক্ত সাইবার নিরাপত্তা অডিট পরিচালনার প্রয়োজনীয় অনুমোদন প্রদানের জন্য বিনীত অনুরোধ জানাচ্ছি।  
+>  
+> **বিনীত,**  
+> (স্বাক্ষর)  
+> সহকারী প্রোগ্রামার  
+> বাংলাদেশ হাই-টেক পার্ক কর্তৃপক্ষ  
+>  
+> **অনুলিপি (সদয় অবগতি ও প্রয়োজনীয় ব্যবস্থা গ্রহণের জন্য):**  
+> ১. ব্যবস্থাপনা পরিচালক মহোদয়ের একান্ত সচিব, বাহাটেপাক।  
+> ২. সংশ্লিষ্ট নথি।`,
   },
 ];
