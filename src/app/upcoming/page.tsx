@@ -44,8 +44,8 @@ const UPCOMING_EXAMS: UpcomingExamEntry[] = [
     examType: "MCQ + Written + Session Prep",
     memoLabel: "Circular: 05.01.2672...26.1286 (15 Oct 2026)",
     highlights: [
+      "13 Interactive In-App Lessons",
       "Clause (খ): IT + Research + Session",
-      "Rector Md. Ashraful Islam & Act 64/2018",
       "2026 Cyber/Data Triad (CSA, PDPA, NDMA)",
       "17 Worked SQL, C, VLSM, RSA & Proposals",
       "100-Mark Prelim + 50-MCQ Special Mocks",

@@ -20,6 +20,11 @@ import {
 } from "@/components/Icons";
 import { MarkdownRenderer } from "@/components/MarkdownRenderer";
 import {
+  BPATC_LEARNED_STORAGE_KEY,
+  BPATC_LESSON_TIERS,
+  BPATC_STUDY_LESSONS,
+} from "@/data/bpatc-study-lessons";
+import {
   BPATC_BENCHMARK_MATRIX,
   BPATC_SPRINT_PLAN,
   BPATC_WRITTEN_CATEGORIES,
@@ -76,52 +81,6 @@ const QUICK_FACTS = [
     label: "Admit & Hall Rules",
     value: "Roll 12001205 • HKGJ359P",
     sub: "Color Admit + NID + Black Pen • No Calc",
-  },
-];
-
-const PRIORITY_TIERS = [
-  {
-    tier: "Tier 1 — Core CSE Must-Masters (~55–65%)",
-    headerBg: "bg-[#E8F5E9] dark:bg-emerald-950/40 border-[#C8E6C9] dark:border-emerald-900",
-    titleColor: "text-[#1B5E20] dark:text-emerald-100",
-    badge: "Highest Weight",
-    badgeCls:
-      "bg-white dark:bg-slate-900 border-[#A5D6A7] dark:border-emerald-800 text-[#2E7D32] dark:text-emerald-200",
-    topics: [
-      "DBMS & SQL: 1NF–BCNF, Super/Candidate/FK keys, ACID, B+ vs Hash index, Self-Join, LEFT JOIN NULL, HAVING, DENSE_RANK()",
-      "Networks & Security: Equal Subnetting (/16→/19), VLSM (/22), Delay & BDP math, OSI/TCP-IP, RSA walkthrough, Stored XSS + CSP, MAC Flooding",
-      "DSA: Custom BST traversals (R→L→Root), Linear Probing (mod 13), BFS/DFS, Queue via 2 Stacks, Sorting table, Bellman-Ford",
-      "Programming & OOP: C pointers, overflow-safe my_atoi, O(N) i/i! series, static recursion, OOP pillars, friend fn, Java equals/hashCode, Python",
-      "OS & Linux: 4 Coffman Deadlock conditions, Banker's safe state, Belady's Anomaly, PermitRootLogin no, sudo audit & rsync crontab",
-    ],
-  },
-  {
-    tier: "Tier 2 — BPATC Clause (খ) Differentiators (~20–25%)",
-    headerBg: "bg-[#E0F2F1] dark:bg-teal-950/40 border-[#B2DFDB] dark:border-teal-800",
-    titleColor: "text-[#004D40] dark:text-teal-100",
-    badge: "Outscore Edge",
-    badgeCls:
-      "bg-white dark:bg-slate-900 border-[#80CBC4] dark:border-teal-700 text-[#00695C] dark:text-teal-200",
-    topics: [
-      "Research Methodology: Quantitative vs Qualitative vs Mixed-Methods, Stratified vs Cluster sampling, H₀/H₁, Type-I (α) vs Type-II (β), Validity vs Reliability (Cronbach's α ≥ 0.70)",
-      "2026 Cyber & Data Triad: Cyber Security Act 2026 (Act 81, NCSA), Personal Data Protection Act 2026 (Act 63), National Data Management Act 2026 (Act 80, NRDEX APIs, max fine 25 lakh)",
-      "BPATC Profile (Jan 2027): Rector Md. Ashraful Islam (joined 31 Dec 2026), Act 64 of 2018, 6 MDS divisions, FTC (23 mod), ACAD (850 marks), SSC (750 marks, AI & Cyber), PPMC, 4+4 RPATCs",
-      "e-Governance & Focus Writing: d-Nothi (Doptor/OIDC), e-GP (BPPA / PPR 2026), GPMS, B↔E Admin/ICT Translation, 10-min Practical Micro-Session",
-    ],
-  },
-  {
-    tier: "Tier 3 — Breadth, Logic & 2026 GK (~15–20%)",
-    headerBg: "bg-[#E0F7FA] dark:bg-cyan-950/40 border-[#B2EBF2] dark:border-cyan-900",
-    titleColor: "text-[#006064] dark:text-cyan-100",
-    badge: "Speed & Accuracy",
-    badgeCls:
-      "bg-white dark:bg-slate-900 border-[#80DEEA] dark:border-cyan-800 text-[#00838F] dark:text-cyan-200",
-    topics: [
-      "Bangla (BPATC 2019 Pattern): খাঁটি বাংলা উপসর্গ ('আড়'), অন্তঃস্থ বর্ণ (য, র, ল, ব), ণ-ত্ব ও ষ-ত্ব বিধান (তৎসম), বানান ও বাক্যশুদ্ধি ('কঠোরতম')",
-      "English & Quantitative Math: SVA, Prepositions, Clauses, Pipes/Work, 9th Pay Scale 70% phased basic (BDT 37,400) & Bayes' Server Latency (4/7 ≈ 57.14%)",
-      "SE, Cloud & Architecture: Code Smells (Shotgun Surgery, Feature Envy), Horizontal vs Vertical scaling, Docker vs VM, 2's Comp (65₁₆ → 9B₁₆), EAT (20 ns), SRAM/DRAM, Online UPS (0 ms)",
-      "2026 Current Affairs: 9th Pay Scale (1:7.8, Gr-9 44k–105.9k), UNGA 81 (Dr. Khalilur Rahman), 2026 Nobels (Navi Pillay, Anne Carson, Francis Halzen), Liberation War classics",
-    ],
   },
 ];
 
@@ -195,6 +154,18 @@ export default function BpatcSpecialPage() {
   const [writtenFilter, setWrittenFilter] = useState<"All" | BpatcWrittenCategory>("All");
   const [revealedIds, setRevealedIds] = useState<Record<string, boolean>>({});
   const [guideOpenIds, setGuideOpenIds] = useState<Record<string, boolean>>({});
+  const [learnedSlugs, setLearnedSlugs] = useState<string[]>([]);
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(BPATC_LEARNED_STORAGE_KEY);
+      if (raw) setLearnedSlugs(JSON.parse(raw));
+    } catch {}
+  }, []);
+
+  const learnedCount = learnedSlugs.filter((s) =>
+    BPATC_STUDY_LESSONS.some((l) => l.slug === s)
+  ).length;
 
   const filteredWritten =
     writtenFilter === "All"
@@ -481,41 +452,84 @@ export default function BpatcSpecialPage() {
 
         {/* 3-Tier Study Priority Matrix + Benchmark Comparison */}
         <section className="rounded-xl border border-[#B2DFDB] dark:border-teal-800 border-t-2 border-t-[#00796B] bg-[var(--bg-card)] overflow-hidden">
-          <div className="px-6 py-4 bg-[#E0F2F1] dark:bg-teal-950/40 border-b border-[#B2DFDB] dark:border-teal-800 flex flex-wrap items-center justify-between gap-2">
+          <div className="px-6 py-4 bg-[#E0F2F1] dark:bg-teal-950/40 border-b border-[#B2DFDB] dark:border-teal-800 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
               <TrackChangesIcon className="text-[#004D40] dark:text-teal-200" fontSize="small" />
               <div>
                 <h2 className="text-base font-bold text-[#004D40] dark:text-teal-100">
-                  Inferred Syllabus Priority Matrix &amp; Bangladeshi AP Benchmarks
+                  Inferred Syllabus Priority Matrix &amp; Interactive Study Book
                 </h2>
                 <p className="text-xs text-[#00695C] dark:text-teal-300">
-                  Hedges both BUET/Bank Technical (75% CS) and BPSC Non-Cadre Balanced (30–40% CS + Clause খ Research/Language) boards
+                  Click any topic below to open its full in-app lesson (tables, formulas, code &amp; exam traps)
                 </p>
               </div>
             </div>
-            <span className="rounded-md bg-white dark:bg-slate-900 border border-[#80CBC4] dark:border-teal-700 px-2.5 py-1 text-[11px] font-bold font-mono-code text-[#004D40] dark:text-teal-200">
-              Clause (খ): IT + Research + Session
-            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="rounded-md bg-white dark:bg-slate-900 border border-[#80CBC4] dark:border-teal-700 px-2.5 py-1 text-[11px] font-bold font-mono-code text-[#004D40] dark:text-teal-200">
+                {learnedCount}/{BPATC_STUDY_LESSONS.length} Learned
+              </span>
+              <Link
+                href="/bpatc/learn"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#00796B] hover:bg-[#00695C] text-white px-3 py-1.5 text-xs font-bold transition-colors"
+              >
+                <AutoStoriesIcon sx={{ fontSize: 15 }} />
+                Open Study Book
+              </Link>
+            </div>
           </div>
 
           <div className="p-6 space-y-5">
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-              {PRIORITY_TIERS.map((item) => (
+              {BPATC_LESSON_TIERS.map((tier) => (
                 <div
-                  key={item.tier}
+                  key={tier.id}
                   className="rounded-xl border border-[var(--border-subtle)] overflow-hidden bg-[var(--bg-card)] flex flex-col"
                 >
-                  <div className={`px-4 py-3 border-b flex items-center justify-between gap-2 ${item.headerBg}`}>
-                    <h3 className={`text-xs sm:text-sm font-bold ${item.titleColor}`}>{item.tier}</h3>
-                    <span className={`shrink-0 rounded-md border px-2 py-0.5 text-[10px] font-bold ${item.badgeCls}`}>
-                      {item.badge}
+                  <div className={`px-4 py-3 border-b flex items-center justify-between gap-2 ${tier.headerBg}`}>
+                    <h3 className={`text-xs sm:text-sm font-bold ${tier.titleColor}`}>{tier.tierLabel}</h3>
+                    <span className={`shrink-0 rounded-md border px-2 py-0.5 text-[10px] font-bold ${tier.badgeCls}`}>
+                      {tier.badge}
                     </span>
                   </div>
-                  <ul className="p-4 space-y-2 text-xs text-[var(--text-main)] list-disc pl-7 font-bangla leading-relaxed">
-                    {item.topics.map((topic) => (
-                      <li key={topic}>{topic}</li>
-                    ))}
-                  </ul>
+                  <div className="p-3 space-y-2">
+                    {tier.lessons.map((lesson) => {
+                      const isDone = learnedSlugs.includes(lesson.slug);
+                      return (
+                        <Link
+                          key={lesson.slug}
+                          href={`/bpatc/learn/${lesson.slug}`}
+                          className={`group block rounded-lg border p-3 transition-colors ${
+                            isDone
+                              ? "border-[#A5D6A7] dark:border-emerald-800 bg-[#F4FBF5] dark:bg-emerald-950/20"
+                              : "border-[var(--border-subtle)] bg-[var(--bg-page)]/60 hover:bg-[#E0F2F1]/50 dark:hover:bg-teal-950/30 hover:border-[#80CBC4]"
+                          }`}
+                        >
+                          <div className="flex items-start justify-between gap-2">
+                            <span className="text-xs font-bold text-[var(--text-main)] group-hover:text-[#00695C] dark:group-hover:text-teal-200 leading-snug">
+                              {lesson.shortTitle}
+                            </span>
+                            {isDone ? (
+                              <span className="shrink-0 inline-flex items-center gap-0.5 rounded bg-[#E8F5E9] dark:bg-emerald-950 border border-[#A5D6A7] dark:border-emerald-800 px-1.5 py-0.5 text-[10px] font-bold text-[#1B5E20] dark:text-emerald-200">
+                                <CheckCircleIcon sx={{ fontSize: 11 }} />
+                                Done
+                              </span>
+                            ) : (
+                              <span className="shrink-0 inline-flex items-center gap-0.5 text-[10px] font-bold text-[#00796B] dark:text-teal-300 group-hover:translate-x-0.5 transition-transform">
+                                Learn →
+                              </span>
+                            )}
+                          </div>
+                          <p className="mt-1 text-[11px] text-[var(--text-muted)] font-bangla leading-relaxed">
+                            {lesson.summary}
+                          </p>
+                          <div className="mt-1.5 inline-flex items-center gap-1 text-[10px] font-mono-code text-[var(--text-muted)]">
+                            <AccessTimeIcon sx={{ fontSize: 11 }} />
+                            {lesson.readMinutes} min lesson
+                          </div>
+                        </Link>
+                      );
+                    })}
+                  </div>
                 </div>
               ))}
             </div>
