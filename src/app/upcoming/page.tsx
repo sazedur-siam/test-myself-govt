@@ -45,10 +45,10 @@ const UPCOMING_EXAMS: UpcomingExamEntry[] = [
     memoLabel: "Circular: 05.01.2672...26.1286 (15 Oct 2026)",
     highlights: [
       "13 Interactive In-App Lessons",
+      "11 Preset Mocks + Fresh Generator",
       "Clause (খ): IT + Research + Session",
       "2026 Cyber/Data Triad (CSA, PDPA, NDMA)",
       "17 Worked SQL, C, VLSM, RSA & Proposals",
-      "100-Mark Prelim + 50-MCQ Special Mocks",
     ],
   },
   {

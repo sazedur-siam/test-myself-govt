@@ -189,6 +189,13 @@ export default function BpatcLessonReaderPage() {
                     <ArrowForwardIcon sx={{ fontSize: 13 }} />
                   </Link>
                 ))}
+                <Link
+                  href="/bpatc#bpatc-mocks"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#2E7D32] hover:bg-[#1B5E20] text-white text-xs font-bold transition-colors"
+                >
+                  Take Paired Mock Test
+                  <ArrowForwardIcon sx={{ fontSize: 13 }} />
+                </Link>
               </div>
             </section>
 

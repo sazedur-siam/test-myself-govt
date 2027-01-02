@@ -8,6 +8,7 @@ import {
   AccessTimeIcon,
   ArrowForwardIcon,
   AssignmentIcon,
+  AutoAwesomeIcon,
   AutoStoriesIcon,
   CheckCircleIcon,
   EmojiEventsIcon,
@@ -52,6 +53,219 @@ interface ModelTestItem {
     passedOnce: boolean;
   } | null;
 }
+
+type MockCategory = "All" | "Full Mocks" | "Technical Drills" | "Clause (খ) & Non-Tech";
+
+const MOCK_CATEGORIES: MockCategory[] = [
+  "All",
+  "Full Mocks",
+  "Technical Drills",
+  "Clause (খ) & Non-Tech",
+];
+
+const BPATC_TEST_META: Record<
+  string,
+  {
+    category: Exclude<MockCategory, "All">;
+    guides: { label: string; slug: string }[];
+  }
+> = {
+  "bpatc-ap-prelim-100-simulation-2027": {
+    category: "Full Mocks",
+    guides: [
+      { label: "DBMS & SQL", slug: "dbms-sql-mastery" },
+      { label: "Research (Clause খ)", slug: "research-methodology" },
+    ],
+  },
+  "bpatc-buet-style-75-cs-mock-2027": {
+    category: "Full Mocks",
+    guides: [
+      { label: "Networks & Security", slug: "networks-security-mastery" },
+      { label: "DSA & Algorithms", slug: "dsa-mastery" },
+    ],
+  },
+  "bpatc-ap-technical-50-mock-2027": {
+    category: "Full Mocks",
+    guides: [
+      { label: "BPATC Profile", slug: "bpatc-profile-2027" },
+      { label: "2026 Cyber Laws", slug: "cyber-data-laws-2026" },
+    ],
+  },
+  "49th-bcs-special-cse-971": {
+    category: "Full Mocks",
+    guides: [
+      { label: "Programming & OOP", slug: "programming-oop-mastery" },
+      { label: "SE, Cloud & Arch", slug: "se-cloud-architecture" },
+    ],
+  },
+  "bpatc-dbms-sql-deep-drill": {
+    category: "Technical Drills",
+    guides: [{ label: "DBMS & SQL Lesson", slug: "dbms-sql-mastery" }],
+  },
+  "bpatc-networks-security-drill": {
+    category: "Technical Drills",
+    guides: [
+      { label: "Networks & Security", slug: "networks-security-mastery" },
+      { label: "2026 Cyber Laws", slug: "cyber-data-laws-2026" },
+    ],
+  },
+  "bpatc-dsa-programming-os-drill": {
+    category: "Technical Drills",
+    guides: [
+      { label: "DSA & Algorithms", slug: "dsa-mastery" },
+      { label: "OS & Linux", slug: "os-linux-mastery" },
+    ],
+  },
+  "bpatc-se-arch-dld-ai-drill": {
+    category: "Technical Drills",
+    guides: [{ label: "SE, Cloud & Arch", slug: "se-cloud-architecture" }],
+  },
+  "bpatc-agency-research-laws-drill": {
+    category: "Clause (খ) & Non-Tech",
+    guides: [
+      { label: "Research Methodology", slug: "research-methodology" },
+      { label: "BPATC Profile", slug: "bpatc-profile-2027" },
+      { label: "2026 Cyber Laws", slug: "cyber-data-laws-2026" },
+    ],
+  },
+  "bpatc-nontech-language-math-gk-01": {
+    category: "Clause (খ) & Non-Tech",
+    guides: [
+      { label: "Bangla Grammar", slug: "bangla-bpatc-grammar" },
+      { label: "English & Math", slug: "english-math-probability" },
+    ],
+  },
+  "bpatc-nontech-language-math-gk-02": {
+    category: "Clause (খ) & Non-Tech",
+    guides: [
+      { label: "2026 GK & Pay Scale", slug: "current-affairs-2026-gk" },
+      { label: "e-Gov & Session", slug: "egov-focus-session" },
+    ],
+  },
+};
+
+const BPATC_TEST_ORDER = Object.keys(BPATC_TEST_META);
+
+interface DynamicBlueprint {
+  id: string;
+  label: string;
+  description: string;
+  count: number;
+  durationMinutes: number;
+  negativeMarkPerWrong: number;
+  subjectSlugs: string[];
+  guideSlug: string;
+  guideLabel: string;
+}
+
+const DYNAMIC_BLUEPRINTS: DynamicBlueprint[] = [
+  {
+    id: "balanced-100",
+    label: "Balanced Prelim (100 Qs)",
+    description: "Smart mix of Core CSE, Bangla, English, Math, IQ & BD/Intl GK",
+    count: 100,
+    durationMinutes: 60,
+    negativeMarkPerWrong: 0.5,
+    subjectSlugs: [
+      "dbms-sql",
+      "computer-networking",
+      "dsa",
+      "programming-oop",
+      "operating-system",
+      "cyber-security",
+      "bangla",
+      "english",
+      "general-math",
+      "mental-ability",
+      "bangladesh-affairs",
+      "international-affairs",
+    ],
+    guideSlug: "research-methodology",
+    guideLabel: "Research Methodology (Clause খ)",
+  },
+  {
+    id: "buet-cse-60",
+    label: "BUET-Style CSE (60 Qs)",
+    description: "Pure applied CSE across DBMS, Networks, DSA, C/Java, OS, Arch, DLD & SE",
+    count: 60,
+    durationMinutes: 45,
+    negativeMarkPerWrong: 0.25,
+    subjectSlugs: [
+      "dbms-sql",
+      "computer-networking",
+      "data-communication",
+      "dsa",
+      "programming-oop",
+      "programming-java",
+      "operating-system",
+      "cyber-security",
+      "software-engineering",
+      "computer-architecture",
+      "digital-logic",
+      "web-technology",
+      "ai-cloud-iot",
+    ],
+    guideSlug: "dsa-mastery",
+    guideLabel: "DSA & Algorithms",
+  },
+  {
+    id: "dbms-net-sec-40",
+    label: "DBMS + Net + Security (40 Qs)",
+    description: "Fresh SQL, Normalization, Subnetting, Protocols & OWASP/Cyber Laws",
+    count: 40,
+    durationMinutes: 30,
+    negativeMarkPerWrong: 0.25,
+    subjectSlugs: ["dbms-sql", "computer-networking", "data-communication", "cyber-security"],
+    guideSlug: "dbms-sql-mastery",
+    guideLabel: "DBMS & SQL Mastery",
+  },
+  {
+    id: "dsa-code-os-40",
+    label: "DSA + Code + OS/Linux (40 Qs)",
+    description: "Fresh Trees, Graphs, C/Java OOP, Deadlocks, Paging & Linux Hardening",
+    count: 40,
+    durationMinutes: 30,
+    negativeMarkPerWrong: 0.25,
+    subjectSlugs: ["dsa", "programming-oop", "programming-java", "operating-system"],
+    guideSlug: "os-linux-mastery",
+    guideLabel: "OS & Linux Hardening",
+  },
+  {
+    id: "nontech-50",
+    label: "Bangla + Eng + Math + GK (50 Qs)",
+    description: "Fresh Grade-9 Non-Technical speed drill with -0.50 BPSC penalty",
+    count: 50,
+    durationMinutes: 35,
+    negativeMarkPerWrong: 0.5,
+    subjectSlugs: [
+      "bangla",
+      "english",
+      "general-math",
+      "mental-ability",
+      "bangladesh-affairs",
+      "international-affairs",
+    ],
+    guideSlug: "bangla-bpatc-grammar",
+    guideLabel: "Bangla Grammar (BPATC 2019)",
+  },
+  {
+    id: "se-arch-ai-35",
+    label: "SE + Arch + DLD + AI (35 Qs)",
+    description: "Fresh SDLC/Code Smells, Cache/EAT, Universal Gates, Cloud/ML & Web",
+    count: 35,
+    durationMinutes: 25,
+    negativeMarkPerWrong: 0.25,
+    subjectSlugs: [
+      "software-engineering",
+      "computer-architecture",
+      "digital-logic",
+      "ai-cloud-iot",
+      "web-technology",
+    ],
+    guideSlug: "se-cloud-architecture",
+    guideLabel: "SE, Cloud & Architecture",
+  },
+];
 
 const EXAM_DATE_ISO = "2027-01-09T10:00:00+06:00";
 const EXAM_END_ISO = "2027-01-09T12:00:00+06:00";
@@ -152,6 +366,8 @@ export default function BpatcSpecialPage() {
   const [error, setError] = useState("");
   const [countdown, setCountdown] = useState("");
   const [writtenFilter, setWrittenFilter] = useState<"All" | BpatcWrittenCategory>("All");
+  const [mockFilter, setMockFilter] = useState<MockCategory>("All");
+  const [selectedBlueprintId, setSelectedBlueprintId] = useState<string>(DYNAMIC_BLUEPRINTS[0].id);
   const [revealedIds, setRevealedIds] = useState<Record<string, boolean>>({});
   const [guideOpenIds, setGuideOpenIds] = useState<Record<string, boolean>>({});
   const [learnedSlugs, setLearnedSlugs] = useState<string[]>([]);
@@ -225,20 +441,57 @@ export default function BpatcSpecialPage() {
       .then((r) => (r.ok ? r.json() : { modelTests: [] }))
       .then((json) => {
         const list: ModelTestItem[] = json.modelTests || [];
-        const order = [
-          "bpatc-ap-prelim-100-simulation-2027",
-          "bpatc-ap-technical-50-mock-2027",
-          "bpatc-agency-research-laws-drill",
-          "49th-bcs-special-cse-971",
-        ];
         setTests(
           list
-            .filter((t) => order.includes(t.slug))
-            .sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug))
+            .filter((t) => BPATC_TEST_ORDER.includes(t.slug))
+            .sort(
+              (a, b) =>
+                BPATC_TEST_ORDER.indexOf(a.slug) - BPATC_TEST_ORDER.indexOf(b.slug)
+            )
         );
       })
       .finally(() => setLoading(false));
   }, []);
+
+  const selectedBlueprint =
+    DYNAMIC_BLUEPRINTS.find((b) => b.id === selectedBlueprintId) ??
+    DYNAMIC_BLUEPRINTS[0];
+
+  const filteredTests =
+    mockFilter === "All"
+      ? tests
+      : tests.filter((t) => BPATC_TEST_META[t.slug]?.category === mockFilter);
+
+  const startFreshDynamicMock = async (mode: "exam" | "practice") => {
+    setError("");
+    setStartingId(`dynamic:${selectedBlueprint.id}:${mode}`);
+    try {
+      const res = await fetch("/api/attempts/start", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          mode,
+          customConfig: {
+            title: `BPATC Fresh Mock — ${selectedBlueprint.label}`,
+            subjectSlugs: selectedBlueprint.subjectSlugs,
+            pool: "all",
+            count: selectedBlueprint.count,
+            durationMinutes: selectedBlueprint.durationMinutes,
+            negativeMarkPerWrong: selectedBlueprint.negativeMarkPerWrong,
+            passPercentage: 50,
+          },
+        }),
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        setError(json.error || "Could not generate fresh mock exam");
+        return;
+      }
+      router.push(`/exams/${json.attemptId}`);
+    } finally {
+      setStartingId(null);
+    }
+  };
 
   const startTest = async (modelTestId: string, mode: "exam" | "practice") => {
     setError("");
@@ -331,27 +584,143 @@ export default function BpatcSpecialPage() {
           </div>
         )}
 
-        {/* Dedicated BPATC Mock Tests */}
-        <section className="rounded-xl border border-[#C8E6C9] dark:border-emerald-900 border-t-2 border-t-[#2E7D32] bg-[var(--bg-card)] overflow-hidden">
+        {/* Dedicated BPATC Mock Tests + Dynamic Fresh Generator */}
+        <section
+          id="bpatc-mocks"
+          className="rounded-xl border border-[#C8E6C9] dark:border-emerald-900 border-t-2 border-t-[#2E7D32] bg-[var(--bg-card)] overflow-hidden scroll-mt-6"
+        >
           <div className="px-6 py-4 bg-[#E8F5E9] dark:bg-emerald-950/40 border-b border-[#C8E6C9] dark:border-emerald-900 flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2.5">
               <AssignmentIcon className="text-[#1B5E20] dark:text-emerald-200" fontSize="small" />
               <div>
                 <h2 className="text-base font-bold text-[#1B5E20] dark:text-emerald-100">
-                  BPATC Assistant Programmer Mock Tests (Full Paper + Right-Side OMR)
+                  BPATC Mock Tests ({tests.length} Preset Sets) &amp; Unlimited Fresh Generator
                 </h2>
                 <p className="text-xs text-[#2E7D32] dark:text-emerald-300">
-                  50 brand-new BPATC, Research Methodology, 2026 Cyber Law &amp; CSE MCQs • Strict timer • Zero spoilers before Submit
+                  Every exam links directly to its paired Study Book lesson • Strict timer • Zero spoilers before Submit
                 </p>
               </div>
             </div>
-            <Link
-              href="/questions?q=BPATC"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1B5E20] dark:text-emerald-200 hover:underline"
-            >
-              <MenuBookIcon sx={{ fontSize: 15 }} />
-              Browse all BPATC questions
-            </Link>
+            <div className="flex flex-wrap items-center gap-3">
+              <Link
+                href="/bpatc/learn"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1B5E20] dark:text-emerald-200 hover:underline"
+              >
+                <AutoStoriesIcon sx={{ fontSize: 15 }} />
+                Study Book (13 Lessons)
+              </Link>
+              <Link
+                href="/questions?q=BPATC"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1B5E20] dark:text-emerald-200 hover:underline"
+              >
+                <MenuBookIcon sx={{ fontSize: 15 }} />
+                Browse BPATC Qs
+              </Link>
+            </div>
+          </div>
+
+          {/* One-Click Dynamic Fresh Mock Launcher */}
+          <div className="p-5 sm:p-6 border-b border-[#C8E6C9] dark:border-emerald-900/70 bg-[#F4FBF5] dark:bg-emerald-950/20 space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <AutoAwesomeIcon className="text-[#2E7D32] dark:text-emerald-300" sx={{ fontSize: 18 }} />
+                <div>
+                  <h3 className="text-sm font-bold text-[#1B5E20] dark:text-emerald-100">
+                    One-Click Fresh Mock Generator (Anti-Repeat Engine)
+                  </h3>
+                  <p className="text-[11px] text-[#2E7D32] dark:text-emerald-300">
+                    Automatically pulls unseen &amp; least-attempted questions from all 1,771 DB items on every launch
+                  </p>
+                </div>
+              </div>
+              <Link
+                href={`/bpatc/learn/${selectedBlueprint.guideSlug}`}
+                className="shrink-0 inline-flex items-center gap-1 rounded-md bg-white dark:bg-slate-900 border border-[#80CBC4] dark:border-teal-700 px-2.5 py-1 text-[11px] font-bold text-[#00695C] dark:text-teal-200 hover:bg-[#E0F2F1] transition-colors"
+              >
+                <AutoStoriesIcon sx={{ fontSize: 13 }} />
+                Learn first: {selectedBlueprint.guideLabel} →
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+              {DYNAMIC_BLUEPRINTS.map((bp) => {
+                const active = bp.id === selectedBlueprintId;
+                return (
+                  <button
+                    key={bp.id}
+                    type="button"
+                    onClick={() => setSelectedBlueprintId(bp.id)}
+                    className={`rounded-lg border px-2.5 py-2 text-left transition-colors cursor-pointer ${
+                      active
+                        ? "bg-[#E8F5E9] border-[#2E7D32] text-[#1B5E20] dark:bg-emerald-950 dark:border-emerald-500 dark:text-emerald-100"
+                        : "bg-white dark:bg-slate-900 border-[var(--border-subtle)] text-[var(--text-muted)] hover:border-[#81C784]"
+                    }`}
+                  >
+                    <div className="text-[11px] font-bold leading-tight">{bp.label}</div>
+                    <div className="mt-0.5 text-[10px] font-mono-code opacity-80">
+                      {bp.durationMinutes}m • -{bp.negativeMarkPerWrong}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-lg border border-[#C8E6C9] dark:border-emerald-900 bg-white dark:bg-slate-900 px-4 py-3">
+              <div className="text-xs text-[var(--text-main)]">
+                <strong className="text-[#1B5E20] dark:text-emerald-200">
+                  {selectedBlueprint.label}:
+                </strong>{" "}
+                <span className="text-[var(--text-muted)]">
+                  {selectedBlueprint.description}
+                </span>
+              </div>
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => startFreshDynamicMock("exam")}
+                  disabled={startingId !== null}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#00796B] hover:bg-[#00695C] text-white text-xs font-bold transition-colors disabled:opacity-60 cursor-pointer"
+                >
+                  <PlayArrowIcon sx={{ fontSize: 16 }} />
+                  {startingId === `dynamic:${selectedBlueprint.id}:exam`
+                    ? "Generating..."
+                    : "Start Fresh Exam"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => startFreshDynamicMock("practice")}
+                  disabled={startingId !== null}
+                  className="inline-flex items-center gap-1 px-3 py-2 rounded-lg border border-[#80CBC4] text-[#00695C] dark:text-teal-200 hover:bg-[#E0F2F1] dark:hover:bg-teal-950/50 text-xs font-semibold transition-colors disabled:opacity-60 cursor-pointer"
+                >
+                  Practice
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Preset Filter Tabs */}
+          <div className="px-6 pt-4 pb-2 flex flex-wrap items-center gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-page)]">
+            {MOCK_CATEGORIES.map((cat) => {
+              const active = mockFilter === cat;
+              const count =
+                cat === "All"
+                  ? tests.length
+                  : tests.filter((t) => BPATC_TEST_META[t.slug]?.category === cat).length;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setMockFilter(cat)}
+                  className={`px-3 py-1.5 rounded-md text-xs font-semibold border transition-colors cursor-pointer ${
+                    active
+                      ? "bg-[#E8F5E9] border-[#2E7D32] text-[#1B5E20] dark:bg-emerald-950 dark:border-emerald-600 dark:text-emerald-100"
+                      : "bg-white dark:bg-slate-900 border-[var(--border-subtle)] text-[var(--text-muted)] hover:border-[#A5D6A7]"
+                  }`}
+                >
+                  {cat} ({count})
+                </button>
+              );
+            })}
           </div>
 
           <div className="p-6">
@@ -359,7 +728,9 @@ export default function BpatcSpecialPage() {
               <div className="text-sm text-[var(--text-muted)]">Loading BPATC mock tests...</div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {tests.map((t) => (
+                {filteredTests.map((t) => {
+                  const meta = BPATC_TEST_META[t.slug];
+                  return (
                   <div
                     key={t.id}
                     className="rounded-xl border border-[#C8E6C9] dark:border-emerald-900 bg-[var(--bg-card)] p-5 flex flex-col justify-between gap-4"
@@ -392,6 +763,24 @@ export default function BpatcSpecialPage() {
                         <span>•</span>
                         <span>Pass: 50%</span>
                       </div>
+
+                      {meta?.guides && meta.guides.length > 0 && (
+                        <div className="mt-3 flex flex-wrap items-center gap-1.5">
+                          <span className="text-[10px] font-bold uppercase tracking-wide text-[#00695C] dark:text-teal-300">
+                            Guided Learning:
+                          </span>
+                          {meta.guides.map((g) => (
+                            <Link
+                              key={g.slug}
+                              href={`/bpatc/learn/${g.slug}`}
+                              className="inline-flex items-center gap-1 rounded-md bg-[#E0F2F1] dark:bg-teal-950/60 border border-[#B2DFDB] dark:border-teal-800 px-2 py-0.5 text-[11px] font-semibold text-[#004D40] dark:text-teal-200 hover:border-[#00796B] transition-colors"
+                            >
+                              <AutoStoriesIcon sx={{ fontSize: 12 }} />
+                              {g.label}
+                            </Link>
+                          ))}
+                        </div>
+                      )}
 
                       {t.userStats && (
                         <div className="mt-3 rounded-lg border border-[#C8E6C9] dark:border-emerald-800 bg-[#E8F5E9]/70 dark:bg-emerald-950/40 px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -444,7 +833,8 @@ export default function BpatcSpecialPage() {
                       </button>
                     </div>
                   </div>
-                ))}
+                  );
+                })}
               </div>
             )}
           </div>
