@@ -48,6 +48,7 @@ interface ModelTestItem {
 }
 
 const EXAM_DATE_ISO = "2027-01-02T10:00:00+06:00";
+const EXAM_END_ISO = "2027-01-02T12:00:00+06:00";
 
 const PARK_GROUPS = [
   {
@@ -217,11 +218,18 @@ export default function BhtpaSpecialPage() {
 
   useEffect(() => {
     const updateCountdown = () => {
-      const diff = new Date(EXAM_DATE_ISO).getTime() - Date.now();
-      if (diff <= 0) {
-        setCountdown("Exam Day — Best of Luck!");
+      const now = Date.now();
+      const startMs = new Date(EXAM_DATE_ISO).getTime();
+      const endMs = new Date(EXAM_END_ISO).getTime();
+      if (now >= endMs) {
+        setCountdown("Exam Finished");
         return;
       }
+      if (now >= startMs) {
+        setCountdown("Exam in Progress — Best of Luck!");
+        return;
+      }
+      const diff = startMs - now;
       const days = Math.floor(diff / (1000 * 60 * 60 * 24));
       const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
       const mins = Math.floor((diff / (1000 * 60)) % 60);
@@ -301,8 +309,12 @@ export default function BhtpaSpecialPage() {
             </div>
             <div className="shrink-0 rounded-xl bg-white dark:bg-slate-900 border border-[#80CBC4] dark:border-teal-700 px-5 py-4 text-center">
               <div className="flex items-center justify-center gap-1.5 text-xs font-semibold text-[#00695C] dark:text-teal-300">
-                <AccessTimeIcon sx={{ fontSize: 15 }} />
-                Sat, 02 Jan 2027 • 10:00 AM
+                {countdown === "Exam Finished" ? (
+                  <CheckCircleIcon sx={{ fontSize: 15 }} />
+                ) : (
+                  <AccessTimeIcon sx={{ fontSize: 15 }} />
+                )}
+                Sat, 02 Jan 2027 • 10:00–12:00
               </div>
               <div className="mt-1 text-xl font-bold font-mono-code text-[#004D40] dark:text-teal-100">
                 {countdown || "Loading..."}

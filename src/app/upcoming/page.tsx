@@ -7,6 +7,7 @@ import {
   AccessTimeIcon,
   ArrowForwardIcon,
   AssignmentIcon,
+  CheckCircleIcon,
   TrackChangesIcon,
 } from "@/components/Icons";
 
@@ -20,6 +21,7 @@ interface UpcomingExamEntry {
   grade: string;
   postsCount: string;
   examDateIso: string;
+  examEndIso: string;
   examDateLabel: string;
   examType: string;
   memoLabel: string;
@@ -37,6 +39,7 @@ const UPCOMING_EXAMS: UpcomingExamEntry[] = [
     grade: "Grade-9",
     postsCount: "2 Posts",
     examDateIso: "2027-01-09T10:00:00+06:00",
+    examEndIso: "2027-01-09T12:00:00+06:00",
     examDateLabel: "Sat, 09 Jan 2027 • BPATC School & College, Savar",
     examType: "MCQ + Written + Session Prep",
     memoLabel: "Circular: 05.01.2672...26.1286 (15 Oct 2026)",
@@ -58,6 +61,7 @@ const UPCOMING_EXAMS: UpcomingExamEntry[] = [
     grade: "Grade-9",
     postsCount: "8 Posts",
     examDateIso: "2027-01-02T10:00:00+06:00",
+    examEndIso: "2027-01-02T12:00:00+06:00",
     examDateLabel: "Sat, 02 Jan 2027 • 10:00–12:00",
     examType: "2-hr Written + MCQ Prep",
     memoLabel: "Circular: 26-150 • Notice: 26-265",
@@ -71,23 +75,37 @@ const UPCOMING_EXAMS: UpcomingExamEntry[] = [
   },
 ];
 
-function formatCountdown(targetIso: string): string {
-  const diff = new Date(targetIso).getTime() - Date.now();
-  if (diff <= 0) return "Exam Day — Best of Luck!";
+type ExamTimeState = {
+  label: string;
+  status: "upcoming" | "in_progress" | "finished";
+};
+
+function getExamTimeState(startIso: string, endIso: string): ExamTimeState {
+  const now = Date.now();
+  const startMs = new Date(startIso).getTime();
+  const endMs = new Date(endIso).getTime();
+
+  if (now >= endMs) {
+    return { label: "Exam Finished", status: "finished" };
+  }
+  if (now >= startMs) {
+    return { label: "Exam in Progress — Best of Luck!", status: "in_progress" };
+  }
+  const diff = startMs - now;
   const days = Math.floor(diff / (1000 * 60 * 60 * 24));
   const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
   const mins = Math.floor((diff / (1000 * 60)) % 60);
-  return `${days}d ${hours}h ${mins}m left`;
+  return { label: `${days}d ${hours}h ${mins}m left`, status: "upcoming" };
 }
 
 export default function UpcomingExamsPage() {
-  const [countdowns, setCountdowns] = useState<Record<string, string>>({});
+  const [countdowns, setCountdowns] = useState<Record<string, ExamTimeState>>({});
 
   useEffect(() => {
     const tick = () => {
-      const next: Record<string, string> = {};
+      const next: Record<string, ExamTimeState> = {};
       for (const exam of UPCOMING_EXAMS) {
-        next[exam.slug] = formatCountdown(exam.examDateIso);
+        next[exam.slug] = getExamTimeState(exam.examDateIso, exam.examEndIso);
       }
       setCountdowns(next);
     };
@@ -129,10 +147,17 @@ export default function UpcomingExamsPage() {
                     <span className="px-2.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-[#80CBC4] dark:border-teal-700 text-[#00695C] dark:text-teal-200 text-[11px] font-bold">
                       {exam.agencyShort} • {exam.grade}
                     </span>
-                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-[#B2DFDB] dark:border-teal-800 text-[#004D40] dark:text-teal-100 text-[11px] font-mono-code font-bold">
-                      <AccessTimeIcon sx={{ fontSize: 13 }} />
-                      {countdowns[exam.slug] || "Loading..."}
-                    </span>
+                    {countdowns[exam.slug]?.status === "finished" ? (
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded bg-[#ECEFF1] dark:bg-slate-800 border border-[#CFD8DC] dark:border-slate-700 text-[#37474F] dark:text-slate-200 text-[11px] font-mono-code font-bold">
+                        <CheckCircleIcon sx={{ fontSize: 13 }} />
+                        Exam Finished
+                      </span>
+                    ) : (
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded bg-white dark:bg-slate-900 border border-[#B2DFDB] dark:border-teal-800 text-[#004D40] dark:text-teal-100 text-[11px] font-mono-code font-bold">
+                        <AccessTimeIcon sx={{ fontSize: 13 }} />
+                        {countdowns[exam.slug]?.label || "Loading..."}
+                      </span>
+                    )}
                   </div>
 
                   <h2 className="mt-3 text-lg font-bold text-[#004D40] dark:text-white group-hover:underline">
