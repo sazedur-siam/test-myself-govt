@@ -113,10 +113,12 @@ g:\Projects\test-myself-govt\
     │   ├── seed-questions-nondept-unique-part1.ts   # Unique 50 Bangla, BD Affairs (FY 26-27), Intl Affairs (2026) (150 Qs)
     │   ├── seed-questions-nondept-unique-part2.ts   # Unique 50 Math, English, GK/Science/Basic IT (150 Qs)
     │   ├── seed-questions-bhtpa-ap.ts               # BHTPA Assistant Programmer Special (12 agency/OSS + 16 AP CSE = 28 Qs)
+    │   ├── seed-questions-bpatc-ap.ts               # BPATC Assistant Programmer Special (18 BPATC/Laws/Research + 32 AP CSE = 50 Qs)
+    │   ├── bpatc-written-bank.ts                    # BPATC Worked Written, Coding, SQL, VLSM, RSA, d-Nothi Research & Micro-Session Bank
     │   ├── seed-questions-cse.ts          # Researched Track A CSE/IT (21 Qs)
     │   ├── seed-questions-ops.ts          # Researched Track B Computer Operator/Typist (12 Qs)
     │   ├── seed-questions-general.ts      # Researched Track C Strict Grade 9–11 General (23 Qs)
-    │   └── seed-runner.ts                 # Idempotent upserter (Admin/Super Admin + Subjects + 1,621 Qs + 19 Notes + 41 Preset Tests)
+    │   └── seed-runner.ts                 # Idempotent upserter (Admin/Super Admin + Subjects + 1,771 Qs + 20 Notes + 46 Preset Tests)
     ├── components/
     │   ├── AppShell.tsx                # Sidebar navigation, RBAC links, theme toggle
     │   ├── Icons.tsx                   # Central Material UI icon exports (subpath tree-shaken)
@@ -127,6 +129,8 @@ g:\Projects\test-myself-govt\
         ├── login/page.tsx              # Mobile + Password login & 6-digit PIN reset
         ├── register/page.tsx           # Registration + target track picker
         ├── dashboard/page.tsx          # Overview KPIs, track readiness, subject accuracy, recent exams
+        ├── upcoming/page.tsx           # Upcoming Exam Prep Hub directory (/bpatc, /bhtpa)
+        ├── bpatc/page.tsx              # Special BPATC Assistant Programmer Hub (09 Jan 2027, Clause খ Research, 2026 Laws, mocks)
         ├── bhtpa/page.tsx              # Special BHTPA Assistant Programmer Hub (countdown, circular, parks, OSS, mocks)
         ├── topics/page.tsx             # Topic-Wise Study & Exam Hub (25 syllabus topics, sub-topic chips, quick OMR launcher)
         ├── topics/[subjectSlug]/       # Dedicated Topic Room (sub-topic filters, Study Mode reveal-all, cheat sheets, OMR exam)
@@ -170,3 +174,20 @@ npm.cmd run seed
 # Extract JPEG page scans from a large scanned book PDF
 npm.cmd run extract-pdf -- "C:\path\to\Book.pdf" "extracted_pages/book_name"
 ```
+
+---
+
+## 6. BHTPA Actual Exam Recall (Sat, 02 Jan 2027)
+
+Recorded directly from candidate recall and displayed on `/bhtpa` ([src/app/bhtpa/page.tsx](./src/app/bhtpa/page.tsx)):
+
+- **Marks Distribution (Total: 170):** Bangla **45** + English **45** + GK **30** + ICT/Departmental **50** *(Non-Tech: 120 / 70.6% • Tech: 50 / 29.4%)*.
+- **Bangla (45):** প্রতিশব্দ (synonyms), English → Bengali translation, লেখক পরিচিতি (writers' information), বাক্য পরিবর্তন (sentence transformation).
+- **English (45):** 45 marks confirmed (specific topics not yet recorded).
+- **GK (30):** Bangladesh, Independence / Liberation War (মুক্তিযুদ্ধ), Liberation War Sectors (সেক্টরসমূহ), United Nations (জাতিসংঘ), Bangladesh–Myanmar relations, BHTPA-related information.
+- **ICT / Departmental (50):**
+  - SQL query to find employees & department from 2 tables with the same `dept_id` where one table has a `NULL` value
+  - Shortest path algorithm related questions
+  - C output tracing
+  - Binary Search Tree (BST): organize a given string/sequence of numbers into a BST
+  - Stack vs Queue

@@ -1,5 +1,6 @@
 import mongoose from "mongoose";
-import { scoreAttempt } from "@/lib/scoring";
+import { mapOriginalKeyToDisplayed } from "@/lib/question-shuffle";
+import { DEFAULT_PASS_PERCENTAGE, scoreAttempt } from "@/lib/scoring";
 import { Question } from "@/models/Question";
 import { Subject } from "@/models/Subject";
 import { TestAttempt, type ITestAttempt } from "@/models/TestAttempt";
@@ -24,18 +25,26 @@ export async function finalizeAttempt(
   const answerMap = new Map(
     attemptDoc.answers.map((a) => [a.questionId.toString(), a])
   );
+  const optionOrders = (attemptDoc.optionOrders ?? {}) as Record<
+    string,
+    ("A" | "B" | "C" | "D")[]
+  >;
 
   const scoreable = questionIds
     .map((qid) => {
       const q = questionMap.get(qid.toString());
       if (!q) return null;
       const ans = answerMap.get(qid.toString());
+      const displayedCorrectKey = mapOriginalKeyToDisplayed(
+        q.correctKey,
+        optionOrders[qid.toString()]
+      );
       return {
         questionId: q._id.toString(),
         subjectSlug: q.subjectSlug,
         subjectName: subjectMap.get(q.subjectSlug) ?? q.subjectSlug,
         selectedKey: ans?.selectedKey ?? null,
-        correctKey: q.correctKey,
+        correctKey: displayedCorrectKey,
       };
     })
     .filter((x): x is NonNullable<typeof x> => x !== null);
@@ -43,7 +52,7 @@ export async function finalizeAttempt(
   const summary = scoreAttempt(scoreable, {
     markPerQuestion: attemptDoc.markPerQuestion,
     negativeMarkPerWrong: attemptDoc.negativeMarkPerWrong,
-    passPercentage: attemptDoc.passPercentage,
+    passPercentage: DEFAULT_PASS_PERCENTAGE,
   });
 
   attemptDoc.status = reason;

@@ -61,7 +61,7 @@ export const SEED_TOP_50_MATH: SeedQuestionInput[] = [
   mk("general-math", "arithmetic", "What is the HCF (GCD) of 24, 36, and 60?", ["6", "8", "12", "18"], "C", "Top 50 Mathematics"),
   mk("general-math", "arithmetic", "What is the LCM of 12, 15, and 20?", ["30", "45", "60", "120"], "C", "Top 50 Mathematics"),
   mk("general-math", "arithmetic", "Which of the following is a prime number?", ["51", "57", "59", "63"], "C", "Top 50 Mathematics", "`51=3×17`, `57=3×19`, `63=9×7`; **`59`** is prime."),
-  mk("general-math", "algebra-geometry", "If $x + 1/x = 4$, what is the value of $x^2 + 1/x^2$?", ["12", "14", "16", "18"], "B", "Top 50 Mathematics", "$(x + 1/x)^2 - 2 = 16 - 2 = \\mathbf{14}$.", true),
+  mk("general-math", "algebra-geometry", "If $2x + 3y = 12$ and $2x - 3y = 4$, what is the value of $x$?", ["2", "3", "4", "6"], "C", "Top 50 Mathematics", "Adding both equations: $4x = 16 \\Rightarrow x = \\mathbf{4}$.", true),
   mk("general-math", "algebra-geometry", "If $a - b = 3$ and $ab = 10$, what is $a^2 + b^2$?", ["19", "23", "29", "39"], "C", "Top 50 Mathematics", "$(a - b)^2 + 2ab = 9 + 20 = \\mathbf{29}$.", true),
   mk("general-math", "algebra-geometry", "What are the roots of $x^2 - 7x + 12 = 0$?", ["2, 6", "3, 4", "−3, −4", "1, 12"], "B", "Top 50 Mathematics", "$(x - 3)(x - 4) = 0 \\Rightarrow x = 3, 4$.", true),
   mk("general-math", "algebra-geometry", "Solve for $x$: $3x - 5 = 2x + 7$.", ["2", "8", "10", "12"], "D", "Top 50 Mathematics", "$x = 12$.", true),

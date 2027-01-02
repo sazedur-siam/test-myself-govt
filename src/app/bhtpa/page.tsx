@@ -77,6 +77,63 @@ const PARK_GROUPS = [
   },
 ];
 
+const ACTUAL_EXAM_RECALL = [
+  {
+    section: "Bangla",
+    marks: 45,
+    share: "26.5%",
+    headerBg: "bg-[#E0F2F1] dark:bg-teal-950/40 border-[#B2DFDB] dark:border-teal-800",
+    titleColor: "text-[#004D40] dark:text-teal-100",
+    badgeClass: "bg-white dark:bg-slate-900 border-[#80CBC4] dark:border-teal-700 text-[#00695C] dark:text-teal-200",
+    topics: [
+      "প্রতিশব্দ (Synonyms)",
+      "English to Bengali translation",
+      "Writers' information (লেখক পরিচিতি)",
+      "বাক্য পরিবর্তন (Sentence transformation)",
+    ],
+  },
+  {
+    section: "English",
+    marks: 45,
+    share: "26.5%",
+    headerBg: "bg-[#ECEFF1] dark:bg-slate-900 border-[#CFD8DC] dark:border-slate-700",
+    titleColor: "text-[#263238] dark:text-slate-100",
+    badgeClass: "bg-white dark:bg-slate-900 border-[#B0BEC5] dark:border-slate-700 text-[#37474F] dark:text-slate-200",
+    topics: ["45 marks confirmed — add specific topics here if recalled later"],
+  },
+  {
+    section: "General Knowledge (GK)",
+    marks: 30,
+    share: "17.6%",
+    headerBg: "bg-[#E0F7FA] dark:bg-cyan-950/40 border-[#B2EBF2] dark:border-cyan-900",
+    titleColor: "text-[#006064] dark:text-cyan-100",
+    badgeClass: "bg-white dark:bg-slate-900 border-[#80DEEA] dark:border-cyan-800 text-[#00838F] dark:text-cyan-200",
+    topics: [
+      "Bangladesh",
+      "Independence / Liberation War (মুক্তিযুদ্ধ)",
+      "Liberation War Sectors (সেক্টরসমূহ)",
+      "United Nations (জাতিসংঘ)",
+      "Bangladesh–Myanmar relations",
+      "BHTPA related information",
+    ],
+  },
+  {
+    section: "ICT / Departmental",
+    marks: 50,
+    share: "29.4%",
+    headerBg: "bg-[#E8F5E9] dark:bg-emerald-950/40 border-[#C8E6C9] dark:border-emerald-900",
+    titleColor: "text-[#1B5E20] dark:text-emerald-100",
+    badgeClass: "bg-white dark:bg-slate-900 border-[#A5D6A7] dark:border-emerald-800 text-[#2E7D32] dark:text-emerald-200",
+    topics: [
+      "SQL query: employees & department from 2 tables (same dept_id, one table has NULL value)",
+      "Shortest path algorithm related questions",
+      "C output tracing",
+      "Binary Search Tree (BST): organize a given string/sequence of numbers into a BST",
+      "Stack vs Queue",
+    ],
+  },
+];
+
 const QUICK_FACTS = [
   { label: "Target Post", value: "Assistant Programmer (Gr-9)", sub: "8 Posts • Scale 22,000–53,060/-" },
   { label: "Circular Memo", value: "26-150 (29 Aug 2026)", sub: "42 total posts • 14 categories" },
@@ -127,11 +184,16 @@ export default function BhtpaSpecialPage() {
   const [countdown, setCountdown] = useState("");
   const [writtenFilter, setWrittenFilter] = useState<"All" | WrittenCategory>("All");
   const [revealedIds, setRevealedIds] = useState<Record<string, boolean>>({});
+  const [guideOpenIds, setGuideOpenIds] = useState<Record<string, boolean>>({});
 
   const filteredWritten =
     writtenFilter === "All"
       ? BHTPA_WRITTEN_QUESTIONS
       : BHTPA_WRITTEN_QUESTIONS.filter((q) => q.category === writtenFilter);
+
+  const toggleGuide = (id: string) => {
+    setGuideOpenIds((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
 
   const toggleReveal = (id: string) => {
     setRevealedIds((prev) => ({ ...prev, [id]: !prev[id] }));
@@ -272,6 +334,49 @@ export default function BhtpaSpecialPage() {
           </div>
         )}
 
+        {/* Actual Exam Topic Recall (02 Jan 2027) */}
+        <section className="rounded-xl border border-[#B2DFDB] dark:border-teal-800 border-t-2 border-t-[#00796B] bg-[var(--bg-card)] overflow-hidden">
+          <div className="px-6 py-4 bg-[#E0F2F1] dark:bg-teal-950/40 border-b border-[#B2DFDB] dark:border-teal-800 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2.5">
+              <AssignmentIcon className="text-[#004D40] dark:text-teal-200" fontSize="small" />
+              <div>
+                <h2 className="text-base font-bold text-[#004D40] dark:text-teal-100">
+                  Actual Exam Topic Recall — 02 Jan 2027 (170 Marks)
+                </h2>
+                <p className="text-xs text-[#00695C] dark:text-teal-300">
+                  Saved from candidate recall • Non-Tech: 120 marks (70.6%) • ICT/Departmental: 50 marks (29.4%)
+                </p>
+              </div>
+            </div>
+            <span className="rounded-md bg-white dark:bg-slate-900 border border-[#80CBC4] dark:border-teal-700 px-2.5 py-1 text-[11px] font-bold font-mono-code text-[#004D40] dark:text-teal-200">
+              45 + 45 + 30 + 50 = 170
+            </span>
+          </div>
+
+          <div className="p-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+            {ACTUAL_EXAM_RECALL.map((item) => (
+              <div
+                key={item.section}
+                className="rounded-xl border border-[var(--border-subtle)] overflow-hidden bg-[var(--bg-card)]"
+              >
+                <div className={`px-4 py-3 border-b flex items-center justify-between gap-2 ${item.headerBg}`}>
+                  <h3 className={`text-sm font-bold ${item.titleColor}`}>{item.section}</h3>
+                  <span className={`rounded-md border px-2 py-0.5 text-[11px] font-bold font-mono-code ${item.badgeClass}`}>
+                    {item.marks} marks ({item.share})
+                  </span>
+                </div>
+                <ul className="p-4 space-y-1.5 text-xs sm:text-sm text-[var(--text-main)] list-disc pl-8 font-bangla">
+                  {item.topics.map((topic) => (
+                    <li key={topic} className="leading-relaxed">
+                      {topic}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+
         {/* 120-Minute Written + MCQ Strategy Strip */}
         <section className="rounded-xl border border-[#B2EBF2] dark:border-cyan-900 border-t-2 border-t-[#00838F] bg-[var(--bg-card)] overflow-hidden">
           <div className="px-6 py-4 bg-[#E0F7FA] dark:bg-cyan-950/40 border-b border-[#B2EBF2] dark:border-cyan-900 flex flex-wrap items-center justify-between gap-2">
@@ -384,31 +489,61 @@ export default function BhtpaSpecialPage() {
                         <span className="text-[11px] font-mono-code text-[var(--text-muted)]">
                           ~{item.marksHint}
                         </span>
+                        {item.guide && (
+                          <span className="rounded bg-[#E0F7FA] dark:bg-cyan-950 border border-[#B2EBF2] dark:border-cyan-800 px-2 py-0.5 text-[11px] font-semibold text-[#006064] dark:text-cyan-200">
+                            With Guide
+                          </span>
+                        )}
                       </div>
                       <div className="text-sm font-medium text-[var(--text-main)] leading-relaxed">
                         <MarkdownRenderer content={item.question} />
                       </div>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => toggleReveal(item.id)}
-                      className={`shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
-                        isOpen
-                          ? "bg-[#ECEFF1] border-[#CFD8DC] text-[#263238] dark:bg-slate-800 dark:border-slate-700 dark:text-slate-100"
-                          : "bg-[#E8F5E9] border-[#A5D6A7] text-[#1B5E20] hover:bg-[#C8E6C9]/60 dark:bg-emerald-950 dark:border-emerald-800 dark:text-emerald-200"
-                      }`}
-                    >
-                      {isOpen ? (
-                        <>
-                          <VisibilityOffIcon sx={{ fontSize: 15 }} /> Hide Answer
-                        </>
-                      ) : (
-                        <>
-                          <VisibilityIcon sx={{ fontSize: 15 }} /> Model Answer
-                        </>
+                    <div className="shrink-0 flex flex-wrap items-center gap-2">
+                      {item.guide && (
+                        <button
+                          type="button"
+                          onClick={() => toggleGuide(item.id)}
+                          className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
+                            guideOpenIds[item.id]
+                              ? "bg-[#00838F] border-[#00838F] text-white"
+                              : "bg-[#E0F7FA] border-[#80DEEA] text-[#006064] hover:bg-[#B2EBF2]/70 dark:bg-cyan-950 dark:border-cyan-800 dark:text-cyan-200"
+                          }`}
+                        >
+                          <AutoStoriesIcon sx={{ fontSize: 15 }} />
+                          {guideOpenIds[item.id] ? "Hide Guide" : "Guide"}
+                        </button>
                       )}
-                    </button>
+                      <button
+                        type="button"
+                        onClick={() => toggleReveal(item.id)}
+                        className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
+                          isOpen
+                            ? "bg-[#ECEFF1] border-[#CFD8DC] text-[#263238] dark:bg-slate-800 dark:border-slate-700 dark:text-slate-100"
+                            : "bg-[#E8F5E9] border-[#A5D6A7] text-[#1B5E20] hover:bg-[#C8E6C9]/60 dark:bg-emerald-950 dark:border-emerald-800 dark:text-emerald-200"
+                        }`}
+                      >
+                        {isOpen ? (
+                          <>
+                            <VisibilityOffIcon sx={{ fontSize: 15 }} /> Hide Answer
+                          </>
+                        ) : (
+                          <>
+                            <VisibilityIcon sx={{ fontSize: 15 }} /> Model Answer
+                          </>
+                        )}
+                      </button>
+                    </div>
                   </div>
+
+                  {item.guide && (guideOpenIds[item.id] || isOpen) && (
+                    <div className="px-5 py-3.5 border-t border-[#B2EBF2] dark:border-cyan-900 bg-[#E0F7FA]/55 dark:bg-cyan-950/25 text-xs sm:text-sm text-[var(--text-main)] leading-relaxed">
+                      <div className="text-[11px] font-bold uppercase tracking-wider text-[#006064] dark:text-cyan-300 mb-1.5">
+                        Exam Writing Guide &amp; Rubric
+                      </div>
+                      <MarkdownRenderer content={item.guide} />
+                    </div>
+                  )}
 
                   {isOpen && (
                     <div className="px-5 py-4 border-t border-[#C8E6C9] dark:border-emerald-900 bg-[#F4FBF5] dark:bg-emerald-950/20 text-sm text-[var(--text-main)] leading-relaxed">
@@ -482,6 +617,8 @@ export default function BhtpaSpecialPage() {
                         <span>-{t.negativeMarkPerWrong} neg/wrong</span>
                         <span>•</span>
                         <span>{t.totalMarks} marks</span>
+                        <span>•</span>
+                        <span>Pass: 50%</span>
                       </div>
 
                       {t.userStats && (

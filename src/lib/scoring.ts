@@ -38,6 +38,9 @@ export interface AttemptScoreSummary {
   subjectBreakdown: SubjectBreakdownItem[];
 }
 
+/** Standard passing mark percentage enforced across all exams. */
+export const DEFAULT_PASS_PERCENTAGE = 50;
+
 function round2(n: number): number {
   return Math.round(n * 100) / 100;
 }
@@ -52,7 +55,7 @@ export function scoreAttempt(
 ): AttemptScoreSummary {
   const markPerQuestion = opts.markPerQuestion ?? 1;
   const negativeMarkPerWrong = opts.negativeMarkPerWrong ?? 0.25;
-  const passPercentage = opts.passPercentage ?? 50;
+  const passPercentage = opts.passPercentage ?? DEFAULT_PASS_PERCENTAGE;
 
   let attempted = 0;
   let correct = 0;

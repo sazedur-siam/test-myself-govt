@@ -10,6 +10,7 @@ export interface WrittenQuestionItem {
   category: WrittenCategory;
   marksHint: string;
   question: string;
+  guide?: string;
   modelAnswer: string;
 }
 
@@ -704,5 +705,383 @@ Let initial salary $= 100$.
   - **NAS:** File-level access over LAN (NFS/SMB).
   - **SAN:** High-speed dedicated **block-level** network (Fibre Channel/iSCSI) for databases.
 - **(d) 3-2-1 Backup Rule:** Keep **3** copies of data, on **2** different media types, with **1** copy stored **off-site/air-gapped** (protects against ransomware & disasters).`,
+  },
+
+  // --- BHTPA Assistant Programmer Written Deep-Prep Pack (W31–W42, with Writing Guides) ---
+
+  {
+    id: "sql-cte-window-dedupe",
+    category: "SQL & DBMS",
+    marksHint: "6–8 Marks",
+    question:
+      "Given `applicants(id, email, full_name, applied_at)`, write a SQL query using a **CTE + `ROW_NUMBER()`** to keep only the **latest submission per email** (removing duplicates). Also briefly contrast **`EXISTS` vs `IN`** (with the `NULL` trap) and **`UNION` vs `UNION ALL`**.",
+    guide: `**Time:** 5–6 min | **Key Scoring Points:**
+1. Partition by \`email\` and order by \`applied_at DESC, id DESC\` (tie-breaker matters!).
+2. Keep \`rn = 1\` to select latest rows (or delete \`rn > 1\`).
+3. Explicitly highlight why \`NOT IN\` breaks when a subquery returns any \`NULL\`.`,
+    modelAnswer: `\`\`\`sql
+-- Select latest application per email (tie-broken by highest id)
+WITH ranked_apps AS (
+    SELECT id, email, full_name, applied_at,
+           ROW_NUMBER() OVER (
+               PARTITION BY email
+               ORDER BY applied_at DESC, id DESC
+           ) AS rn
+    FROM applicants
+)
+SELECT id, email, full_name, applied_at
+FROM ranked_apps
+WHERE rn = 1;
+\`\`\`
+
+*(To delete duplicate rows directly in PostgreSQL / SQL Server / MySQL 8+: \`DELETE FROM applicants WHERE id IN (SELECT id FROM ranked_apps WHERE rn > 1);\`)*
+
+### \`EXISTS\` vs \`IN\` (and the \`NULL\` Trap)
+- **\`EXISTS\`** checks row existence using a **correlated boolean test** and **stops at the first match** (safe with \`NULL\`s; often faster on huge subqueries with indexes).
+- **\`NOT IN\` Trap:** If the subquery contains **even one \`NULL\`**, \`x NOT IN (1, 2, NULL)\` evaluates to **UNKNOWN** for every row and returns **0 rows**! Always prefer **\`NOT EXISTS\`**.
+
+### \`UNION\` vs \`UNION ALL\`
+- **\`UNION\`:** Removes duplicate rows (requires extra sorting/hashing → slower).
+- **\`UNION ALL\`:** Keeps all rows including duplicates (**faster**; use when datasets are disjoint or duplicates are wanted).`,
+  },
+  {
+    id: "dbms-isolation-mvcc",
+    category: "SQL & DBMS",
+    marksHint: "5–6 Marks",
+    question:
+      "List the **4 ANSI SQL Isolation Levels** in a comparison table showing which concurrency anomalies (**Dirty Read, Non-Repeatable Read, Phantom Read**) each prevents. Briefly explain how **MVCC** improves read concurrency.",
+    guide: `**Time:** 4–5 min | **Key Scoring Points:**
+1. Draw the clean 4×3 matrix (never mix up **Non-Repeatable Read** = updated row vs **Phantom Read** = newly inserted/deleted row).
+2. Mention PostgreSQL/Oracle default (**Read Committed**) vs MySQL InnoDB default (**Repeatable Read**).
+3. Define **MVCC** in 2 crisp lines: readers don't block writers, writers don't block readers.`,
+    modelAnswer: `### ANSI SQL Isolation Levels Matrix
+| Isolation Level | Dirty Read | Non-Repeatable Read | Phantom Read |
+| :--- | :---: | :---: | :---: |
+| **Read Uncommitted** | Allowed | Allowed | Allowed |
+| **Read Committed** *(PG/Oracle default)* | **Prevented** | Allowed | Allowed |
+| **Repeatable Read** *(MySQL InnoDB default)* | **Prevented** | **Prevented** | Allowed *(InnoDB prevents via gap locks)* |
+| **Serializable** | **Prevented** | **Prevented** | **Prevented** |
+
+### Anomaly Definitions (1-line each)
+- **Dirty Read:** Reading **uncommitted** changes from another transaction that may later roll back.
+- **Non-Repeatable Read:** Re-reading the **same row** yields different values because another transaction committed an \`UPDATE\`.
+- **Phantom Read:** Re-running a **range query** returns new/missing rows due to a committed \`INSERT\`/\`DELETE\`.
+
+### How MVCC (Multi-Version Concurrency Control) Helps
+Instead of overwriting rows in place and blocking readers with locks, MVCC keeps **timestamped/versioned snapshots** of rows. Each transaction reads a consistent snapshot as of its start/statement time — so **readers never block writers, and writers never block readers**, dramatically boosting OLTP throughput.`,
+  },
+  {
+    id: "dsa-linked-list-reverse",
+    category: "Coding & DSA",
+    marksHint: "6–8 Marks",
+    question:
+      "Write a C function to **(a) reverse a Singly Linked List iteratively** and **(b) detect a cycle** using **Floyd's Tortoise and Hare algorithm**. State time and space complexity for both.",
+    guide: `**Time:** 6–7 min | **Key Scoring Points:**
+1. Show the \`struct Node\` definition clearly.
+2. Track 3 pointers (\`prev\`, \`curr\`, \`next\`) and save \`next = curr->next\` **before** reversing the pointer!
+3. Check \`fast != NULL && fast->next != NULL\` to avoid null-dereference segfaults.`,
+    modelAnswer: `\`\`\`c
+#include <stdbool.h>
+#include <stddef.h>
+
+struct Node {
+    int data;
+    struct Node *next;
+};
+
+// (a) Iterative Reverse — Time: O(n), Space: O(1)
+struct Node* reverseList(struct Node* head) {
+    struct Node *prev = NULL, *curr = head, *next = NULL;
+    while (curr != NULL) {
+        next = curr->next;   // 1. save next node
+        curr->next = prev;   // 2. reverse link
+        prev = curr;         // 3. advance prev
+        curr = next;         // 4. advance curr
+    }
+    return prev;             // new head
+}
+
+// (b) Cycle Detection (Floyd's Algorithm) — Time: O(n), Space: O(1)
+bool hasCycle(struct Node* head) {
+    struct Node *slow = head, *fast = head;
+    while (fast != NULL && fast->next != NULL) {
+        slow = slow->next;          // moves 1 step
+        fast = fast->next->next;    // moves 2 steps
+        if (slow == fast) return true;
+    }
+    return false;
+}
+\`\`\`
+- **Why Floyd works:** If a cycle exists, \`fast\` closes the distance to \`slow\` by 1 node per iteration and is guaranteed to meet inside the loop.`,
+  },
+  {
+    id: "dsa-quicksort-mergesort-trace",
+    category: "Coding & DSA",
+    marksHint: "6 Marks",
+    question:
+      "Compare **Merge Sort** and **Quick Sort** (complexity, stability, space, cache locality). Trace the **first Lomuto partition pass** of Quick Sort on **`[10, 7, 8, 9, 1, 5]`** with the last element (`5`) as pivot.",
+    guide: `**Time:** 5–6 min | **Key Scoring Points:**
+1. Highlight why Quick Sort beats Merge Sort in practice (in-place + cache locality) despite $O(n^2)$ worst case.
+2. State **2 fixes** for Quick Sort worst case: randomized pivot & median-of-three.
+3. Show \`i\`, \`j\`, and each swap cleanly during the Lomuto partition.`,
+    modelAnswer: `### Comparison Table
+| Feature | Merge Sort | Quick Sort |
+| :--- | :---: | :---: |
+| **Best / Avg Time** | $O(n \\log n)$ | $O(n \\log n)$ |
+| **Worst Time** | **$O(n \\log n)$** | $O(n^2)$ *(sorted input, bad pivot)* |
+| **Aux Space** | $O(n)$ | **$O(\\log n)$** *(call stack)* |
+| **Stable?** | **Yes** | No |
+| **Cache Locality / In-place** | No (needs temp arrays) | **Yes (very fast in practice)** |
+
+*Worst-case fix for Quick Sort:* Use a **randomized pivot** or **median-of-three** (first, middle, last).
+
+### First Lomuto Partition Trace: \`[10, 7, 8, 9, 1, 5]\`, \`pivot = 5\`
+Initialize \`i = -1\`. Loop \`j = 0..4\`:
+- \`j=0 (10)\`: \`10 > 5\` → skip.
+- \`j=1 (7)\`: \`7 > 5\` → skip.
+- \`j=2 (8)\`: \`8 > 5\` → skip.
+- \`j=3 (9)\`: \`9 > 5\` → skip.
+- \`j=4 (1)\`: \`1 <= 5\` → \`i = 0\`, swap \`arr[0]\` & \`arr[4]\` → **\`[1, 7, 8, 9, 10, 5]\`**.
+- **Final pivot swap:** swap \`arr[i+1]\` (\`arr[1]=7\`) with \`pivot\` (\`arr[5]=5\`) → **\`[1, 5, 8, 9, 10, 7]\`**.
+- Pivot **\`5\`** is now locked at its final sorted index **\`1\`**.`,
+  },
+  {
+    id: "py-api-file-parsing",
+    category: "Coding & DSA",
+    marksHint: "6 Marks",
+    question:
+      "Write a clean **Python script** to parse web server log lines of the format **`<ip> <method> <path> <status>`** and print the **top 3 IPs generating HTTP 4xx/5xx errors** (descending by error count).",
+    guide: `**Time:** 5 min | **Key Scoring Points:**
+1. Validate malformed lines (\`len(parts) != 4\` / non-integer status) — shows production-grade thinking.
+2. Filter specifically for \`status >= 400\` (both 4xx & 5xx errors).
+3. Use \`collections.Counter.most_common(3)\` for clean $O(n + k \\log k)$ code.`,
+    modelAnswer: `\`\`\`python
+from collections import Counter
+
+def top_error_ips(lines: list[str], top_n: int = 3) -> list[tuple[str, int]]:
+    error_counts = Counter()
+    for line in lines:
+        parts = line.strip().split()
+        if len(parts) != 4:
+            continue  # skip malformed lines safely
+        ip, _method, _path, status_str = parts
+        try:
+            status = int(status_str)
+        except ValueError:
+            continue
+        if 400 <= status < 600:
+            error_counts[ip] += 1
+    return error_counts.most_common(top_n)
+
+# Example usage
+sample_logs = [
+    "10.0.0.1 GET /login 200",
+    "10.0.0.2 POST /api/pay 500",
+    "10.0.0.2 GET /admin 403",
+    "10.0.0.3 GET /missing 404",
+    "10.0.0.2 POST /api/pay 502",
+]
+for ip, count in top_error_ips(sample_logs):
+    print(f"{ip}: {count} errors")
+\`\`\`
+- **Expected Output:** \`10.0.0.2: 3 errors\`, \`10.0.0.3: 1 errors\`.
+- **Complexity:** $O(n + u \\log \\text{top\\_n})$ where $n$ = log lines, $u$ = unique offending IPs.`,
+  },
+  {
+    id: "os-round-robin-gantt",
+    category: "Networks & OS",
+    marksHint: "6–8 Marks",
+    question:
+      "Processes arrive as follows: **`P1(AT=0, BT=5)`**, **`P2(AT=1, BT=4)`**, **`P3(AT=2, BT=2)`**, **`P4(AT=4, BT=1)`**. Draw the **Round Robin (`quantum = 2 ms`)** Gantt chart and compute **Average Turnaround Time (TAT)** and **Average Waiting Time (WT)**.",
+    guide: `**Time:** 6–7 min | **Exam Trap Alert!**
+Always maintain the **Ready Queue carefully**: when a process finishes its quantum at time \`t\`, **enqueue newly arrived processes (AT ≤ t) FIRST**, and **then** re-enqueue the preempted process at the back!`,
+    modelAnswer: `### Step-by-Step Ready Queue Trace (\`q = 2\`)
+- \`t=0\`: Queue = \`[P1]\` → run **P1 (0–2)** (rem 3). Arrivals ≤2: \`P2(1), P3(2)\` → push \`P1\` → \`[P2, P3, P1]\`.
+- \`t=2\`: Run **P2 (2–4)** (rem 2). Arrival ≤4: \`P4(4)\` → push \`P2\` → \`[P3, P1, P4, P2]\`.
+- \`t=4\`: Run **P3 (4–6)** (**done!**). Queue = \`[P1, P4, P2]\`.
+- \`t=6\`: Run **P1 (6–8)** (rem 1). Push \`P1\` → \`[P4, P2, P1]\`.
+- \`t=8\`: Run **P4 (8–9)** (**done!**). Queue = \`[P2, P1]\`.
+- \`t=9\`: Run **P2 (9–11)** (**done!**). Queue = \`[P1]\`.
+- \`t=11\`: Run **P1 (11–12)** (**done!**).
+
+**Gantt Chart:** \`| P1(0-2) | P2(2-4) | P3(4-6) | P1(6-8) | P4(8-9) | P2(9-11) | P1(11-12) |\`
+
+| Process | AT | BT | CT | TAT = CT − AT | WT = TAT − BT |
+| :---: | :-: | :-: | :-: | :-: | :-: |
+| **P1** | 0 | 5 | 12 | 12 | 7 |
+| **P2** | 1 | 4 | 11 | 10 | 6 |
+| **P3** | 2 | 2 | 6 | 4 | 2 |
+| **P4** | 4 | 1 | 9 | 5 | 4 |
+
+- **Avg TAT** $= (12 + 10 + 4 + 5) / 4 = 31 / 4 =$ **\`7.75 ms\`**
+- **Avg WT** $= (7 + 6 + 2 + 4) / 4 = 19 / 4 =$ **\`4.75 ms\`**
+
+*Trade-off note:* Very small \`q\` increases **context-switch overhead**; very large \`q\` degrades Round Robin into **FCFS**.`,
+  },
+  {
+    id: "net-dns-http-flow",
+    category: "Networks & OS",
+    marksHint: "6–8 Marks",
+    question:
+      "Explain step-by-step **what happens under the hood** when a citizen types **`https://ossbhtpa.gov.bd`** in a browser and hits Enter (from DNS to rendered page).",
+    guide: `**Time:** 5–6 min | **Key Scoring Points:**
+Number **7–8 logical stages** in exact chronological order: Browser/OS Cache → DNS Hierarchy (Root → TLD → Auth) → ARP → TCP 3-Way Handshake → TLS 1.3 Handshake → HTTP Request → Reverse Proxy/App/DB → Render.`,
+    modelAnswer: `1. **URL Parse & Cache Check:** Browser parses scheme (\`https\`), host (\`ossbhtpa.gov.bd\`), port (\`443\`), and checks Browser / OS / Hosts / Router cache for the IP address.
+2. **Recursive DNS Resolution (UDP/53 or DoH):** Resolver queries **Root (\`.\`) → TLD (\`.bd\`, \`.gov.bd\`) → Authoritative DNS** server to get the **\`A\` / \`AAAA\` record** (IPv4/IPv6).
+3. **ARP & L2 Forwarding:** If the destination is outside the local subnet, host uses **ARP** to find the **default gateway's MAC address** and forwards packets via router hops.
+4. **TCP 3-Way Handshake:** Client ↔ Server establish a reliable byte stream (\`SYN → SYN-ACK → ACK\`) on port **443**.
+5. **TLS 1.3 Handshake:** Server sends its X.509 certificate (validated against CA trust store); both derive an encrypted symmetric session key via **ECDHE** (Forward Secrecy).
+6. **HTTP/2 or HTTP/3 Request:** Browser sends encrypted \`GET / HTTP/2\` with headers, cookies (\`HttpOnly/Secure/SameSite\`), and \`Host\`.
+7. **Backend Processing:** **WAF / Reverse Proxy (Nginx)** terminates TLS, routes to stateless app containers, hits **Redis cache / PostgreSQL**, and returns \`200 OK\` HTML/JSON.
+8. **Browser Rendering:** Parses HTML → **DOM**, CSS → **CSSOM**, builds Render Tree, fetches JS/assets, and paints the page.`,
+  },
+  {
+    id: "net-ipv4-vs-ipv6-nat",
+    category: "Networks & OS",
+    marksHint: "5 Marks",
+    question:
+      "Compare **IPv4 and IPv6** (address size, header, broadcast, security, config), explain **NAT/PAT**, and give **two reasons** why government portals should adopt **Dual-Stack IPv6**.",
+    guide: `**Time:** 4–5 min | **Key Scoring Points:**
+Use a clean comparison table (at least 5 rows). Mention **no broadcast in IPv6 (uses multicast)**, **fixed 40-byte header**, and **RFC 1918 private ranges** for NAT.`,
+    modelAnswer: `| Feature | IPv4 | IPv6 |
+| :--- | :--- | :--- |
+| **Address Size** | **32-bit** (~4.3 billion IPs) | **128-bit** (~$3.4 \\times 10^{38}$ IPs) |
+| **Notation** | Dotted decimal (\`192.168.1.1\`) | Colon hex (\`2001:db8::1\`) |
+| **Header Size** | 20–60 bytes (variable) | **40 bytes (fixed)** — faster routing |
+| **Broadcast** | Supported | **Removed** (uses **Multicast / Anycast**) |
+| **Fragmentation** | Routers & sender | **Sender only** |
+| **Auto-config** | DHCP | **SLAAC** (ICMPv6 NDP) + DHCPv6 |
+| **IPsec** | Optional | Built-in architecture support |
+
+- **NAT / PAT:** **NAT** translates private RFC 1918 IPs (\`10.0.0.0/8\`, \`172.16.0.0/12\`, \`192.168.0.0/16\`) to public IPs. **PAT (NAT Overload)** maps **many internal hosts to a single public IP** by tracking unique **TCP/UDP source ports**.
+- **Why Dual-Stack IPv6 for Govt Portals:** (1) Eliminates IPv4 exhaustion & CGNAT bottlenecks for millions of mobile citizens; (2) Enables direct end-to-end connectivity, simpler QoS, and readiness for nationwide IoT/Smart City sensors.`,
+  },
+  {
+    id: "sec-oauth2-jwt-rbac",
+    category: "Security & System Design",
+    marksHint: "6–8 Marks",
+    question:
+      "Explain **(a) JWT structure & 2 security pitfalls**, **(b) OAuth 2.0 Authorization Code + PKCE** flow, and **(c) RBAC vs ABAC** for a multi-agency portal.",
+    guide: `**Time:** 5–6 min | **Key Scoring Points:**
+1. Emphasize JWT payload is **Base64URL-encoded (NOT encrypted!)** — never put passwords/NIDs inside it.
+2. Explain **why PKCE** matters (stops authorization-code interception on SPAs & mobile apps).
+3. Contrast static roles (**RBAC**) vs context-aware policies (**ABAC**).`,
+    modelAnswer: `### (a) JWT Structure: \`Header.Payload.Signature\`
+- **Header:** Algorithm (\`RS256\` / \`HS256\`) & token type (\`JWT\`).
+- **Payload (Claims):** \`sub\`, \`role\`, \`iat\`, \`exp\`, \`iss\` — **Base64URL-encoded, NOT encrypted!**
+- **Signature:** Cryptographic signature proving tamper-evidence.
+- **2 Common Pitfalls:**
+  1. Storing JWTs in **\`localStorage\`** (vulnerable to XSS theft) → prefer **\`HttpOnly; Secure; SameSite=Lax\`** cookies.
+  2. Accepting **\`alg: "none"\`**, weak HMAC secrets, or missing \`exp\` validation → enforce strict algorithm allowlist & short TTL + refresh-token rotation.
+
+### (b) OAuth 2.0 Authorization Code + PKCE Flow
+1. Client creates random \`code_verifier\` & hashes it into \`code_challenge\` (SHA-256).
+2. Browser redirects user to Auth Server with \`code_challenge\`; user authenticates & consents.
+3. Auth Server returns short-lived \`authorization_code\`.
+4. Client exchanges \`code + code_verifier\` over backchannel for Access/ID tokens — preventing stolen-code replay.
+
+### (c) RBAC vs ABAC
+- **RBAC (Role-Based):** Permissions tied to roles (e.g., \`super_admin\`, \`officer\`, \`citizen\`). Simple to audit.
+- **ABAC (Attribute-Based):** Evaluates dynamic attributes (*user department, time of day, IP range, resource owner*). Fine-grained for multi-ministry workflows.`,
+  },
+  {
+    id: "sys-design-teletalk-portal",
+    category: "Security & System Design",
+    marksHint: "8–10 Marks",
+    question:
+      "Design a scalable **Online Govt Job Application & Admit Card Portal** (similar to \`bhtpa.teletalk.com.bd\`) capable of handling **100,000+ concurrent applicants** on deadline day without double-charging or crashing.",
+    guide: `**Time:** 7–8 min | **Key Scoring Points:**
+Organize into **5 clean blocks**: (1) Traffic/Photo Offload (CDN + Object Store), (2) Idempotent Payment Webhook (prevents double charge!), (3) Async Queue (SMS + PDF Admit Card), (4) DB Scaling (Indexes + Read Replicas + Unique constraint), (5) Rate Limiting & Monitoring.`,
+    modelAnswer: `### 1. Edge & Static Asset Offload
+- **CDN + Object Storage (S3/MinIO):** Serve applicant photos, signatures, circulars & static JS directly from CDN so app servers only process API JSON.
+- **WAF + Rate Limiter (Redis):** Block bots/DDoS and throttle excessive retries per IP/user.
+
+### 2. Stateless Application Tier
+- Horizontally auto-scaled API servers behind **L7 Load Balancer** (Kubernetes/Docker).
+- Use **Redis** for distributed sessions & hot read caches (exam schedules, district dropdowns).
+
+### 3. Safe Payment & Anti-Double-Charge Design
+- Add a **\`UNIQUE\` constraint** on \`(circular_id, nid_or_mobile)\` to block duplicate registrations.
+- Require an **\`Idempotency-Key\`** on payment submission APIs.
+- Handle gateway callbacks (**bKash/Teletalk/Nagad**) via **idempotent webhooks** updating \`payment_status\` inside a single ACID DB transaction.
+
+### 4. Asynchronous Background Processing
+- Push **SMS notifications** and **PDF Admit Card generation** to **Kafka / RabbitMQ** worker queues — keeping submit API latency under 200 ms even at deadline peaks.
+
+### 5. Database & Reliability
+- Primary relational DB (PostgreSQL/Oracle) with **read replicas** for admit-card downloads & status checks.
+- Observability via **Prometheus/Grafana + centralized logs**, plus automated nightly off-site backups.`,
+  },
+  {
+    id: "bhtpa-egov-memo-english",
+    category: "BHTPA & Non-Tech",
+    marksHint: "8–10 Marks",
+    question:
+      "Write a **formal English application / technical memo** (as an Assistant Programmer) to the **Managing Director, BHTPA**, proposing the adoption of **Automated CI/CD Security Scanning & Backup Drills** for park portals — plus a **Precis Writing guideline**.",
+    guide: `**Time:** 7–8 min | **Format Checklist:**
+1. Include **Date, To (designation + ICT Tower address), Subject (crisp 1 line), Salutation, 3 Short Paragraphs (Problem → Proposal → Request for Approval), Sign-off**.
+2. Keep tone **objective, concise, and official** (avoid emotional or slang words).
+3. For **Precis**: target **1/3 length**, third-person past/present tense, own words, add a short title.`,
+    modelAnswer: `### Model Official Memo / Application
+
+**Date:** 01 January 2027  
+
+**To**  
+The Managing Director  
+Bangladesh Hi-Tech Park Authority (BHTPA)  
+ICT Tower, Agargaon, Sher-e-Bangla Nagar, Dhaka-1207  
+
+**Subject:** Proposal for implementing automated CI/CD security scanning and quarterly disaster-recovery backup drills for BHTPA web portals.
+
+**Sir,**
+
+With due respect, I would like to highlight that BHTPA's public-facing digital services — including the One Stop Service (OSS) portal serving 148 investor services and recruitment microsites — handle critical citizen and enterprise data around the clock. As deployment frequency increases, manual security checks and unverified backup schedules create avoidable risks of configuration drift, OWASP vulnerabilities, and prolonged downtime.
+
+To strengthen operational resilience without interrupting ongoing service delivery, I propose introducing (1) automated **SAST/SCA dependency scanning** inside our CI/CD pipeline before every production release, (2) a **3-2-1 encrypted off-site backup policy** aligned with the Tier-IV National Data Center, and (3) **quarterly restore drills** validating measurable **RTO and RPO** targets.
+
+I therefore kindly request your approval to initiate a pilot implementation on one non-critical portal this quarter and submit a readiness report for Authority-wide rollout.
+
+**Sincerely,**  
+*(Signature)*  
+Assistant Programmer  
+Bangladesh Hi-Tech Park Authority
+
+---
+
+### Quick Guideline: Precis Writing (সারাংশ / সারমর্ম)
+- **Length:** Approximately **one-third** of the original passage.
+- **Title:** Always write a concise, central-theme title (3–6 words).
+- **Rules:** Write in your **own words**, omit examples/statistics/quotes, stay strictly in **third person**, and preserve the author's exact tone without adding personal opinion.`,
+  },
+  {
+    id: "math-profit-boat-algebra-set2",
+    category: "BHTPA & Non-Tech",
+    marksHint: "9 Marks",
+    question:
+      "Solve 3 fresh **Grade-9 AP Written Math** problems: **(a)** The difference between **Compound Interest** and **Simple Interest** on a sum at **10% p.a.** for **2 years** is **Tk 250**; find the principal. **(b)** A boat goes **30 km downstream in 2 hours** and returns **30 km upstream in 3 hours**; find the speed of the boat in still water and the stream. **(c)** A **45 L** milk–water mixture is in the ratio **5 : 4**; how much water must be added to make it **5 : 6**?",
+    guide: `**Time:** 7–8 min | **Presentation Rubric (Full Marks!):**
+1. Define variables clearly (*Let $P$ be the principal...*).
+2. Show the clean algebraic steps — never skip directly to shortcut numbers.
+3. **Box or bold** the final answer with proper **units** (\`Tk\`, \`km/h\`, \`liters\`).`,
+    modelAnswer: `### (a) Compound Interest vs Simple Interest (2 Years)
+Let principal $= P$, rate $r = 10\\%$, time $n = 2$.
+- $\\text{CI} - \\text{SI} = P\\left(\\frac{r}{100}\\right)^2$
+- $250 = P\\left(\\frac{10}{100}\\right)^2 = P \\times \\frac{1}{100}$
+- **$P =$ \`Tk 25,000\`**
+
+*(Verification: SI $= 5,000$; CI $= 25000(1.1^2 - 1) = 5,250$; diff $= 250$.)*
+
+### (b) Boat & Stream
+- Downstream speed: $u + v = \\frac{30}{2} = 15\\text{ km/h}$
+- Upstream speed: $u - v = \\frac{30}{3} = 10\\text{ km/h}$
+- Adding both: $2u = 25 \\implies$ **Boat speed ($u$) = \`12.5 km/h\`**
+- Subtracting: $2v = 5 \\implies$ **Stream speed ($v$) = \`2.5 km/h\`**
+
+### (c) Mixture & Ratio
+- Total parts $= 5 + 4 = 9$.
+- Milk $= \\frac{5}{9} \\times 45 = 25\\text{ L}$; Water $= \\frac{4}{9} \\times 45 = 20\\text{ L}$.
+- Let $w$ liters of water be added so that:
+  $$\\frac{25}{20 + w} = \\frac{5}{6} \\implies 150 = 100 + 5w \\implies 5w = 50 \\implies w = 10$$
+- **Water to add = \`10 liters\`** *(check: $25 : 30 = 5 : 6$)*.`,
   },
 ];

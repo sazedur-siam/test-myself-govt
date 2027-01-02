@@ -377,7 +377,7 @@ function TopicDetailContent() {
               }
               className="w-full px-2.5 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-xs"
             >
-              <option value="all">All Questions</option>
+              <option value="all">All Questions (Unseen First)</option>
               <option value="unseen">Unseen Only</option>
               <option value="previous_year">Previous Year Only</option>
               <option value="mistakes">My Mistakes Only</option>

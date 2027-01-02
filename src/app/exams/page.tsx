@@ -292,6 +292,8 @@ function ExamsContent() {
                             </span>
                             <span>•</span>
                             <span>Neg -{t.negativeMarkPerWrong}</span>
+                            <span>•</span>
+                            <span>Pass 50%</span>
                           </div>
                         </div>
 
@@ -418,7 +420,7 @@ function ExamsContent() {
                 }
                 className="w-full px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-sm"
               >
-                <option value="all">All Published Questions</option>
+                <option value="all">All Questions (Unseen First, Auto-Shuffled)</option>
                 <option value="unseen">Only Unseen Questions</option>
                 <option value="mistakes">Only My Mistake Bank</option>
                 <option value="bookmarked">Only Bookmarked Questions</option>

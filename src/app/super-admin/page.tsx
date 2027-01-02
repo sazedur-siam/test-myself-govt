@@ -838,18 +838,13 @@ export default function SuperAdminPage() {
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-semibold mb-1">Pass %</label>
+                <label className="block text-xs font-semibold mb-1">Pass % (Locked)</label>
                 <input
                   type="number"
-                  min={10}
-                  max={100}
-                  value={editingTest.passPercentage}
-                  onChange={(e) =>
-                    setEditingTest((p) =>
-                      p ? { ...p, passPercentage: Number(e.target.value) } : p
-                    )
-                  }
-                  className="w-full px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] text-sm font-mono-code"
+                  value={50}
+                  disabled
+                  readOnly
+                  className="w-full px-3 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-sm font-mono-code opacity-80 cursor-not-allowed"
                 />
               </div>
             </div>

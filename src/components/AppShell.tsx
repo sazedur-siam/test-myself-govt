@@ -87,7 +87,8 @@ export function AppShell({ children, user: initialUser }: AppShellProps) {
   const isNavActive = (href: string) =>
     pathname === href ||
     pathname.startsWith(`${href}/`) ||
-    (href === "/upcoming" && pathname.startsWith("/bhtpa"));
+    (href === "/upcoming" &&
+      (pathname.startsWith("/bhtpa") || pathname.startsWith("/bpatc")));
 
   const isAdmin = user?.role === "admin" || user?.role === "super_admin";
   const isSuperAdmin = user?.role === "super_admin";

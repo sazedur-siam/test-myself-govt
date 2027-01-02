@@ -2,19 +2,35 @@ import { NextRequest, NextResponse } from "next/server";
 import mongoose from "mongoose";
 import { connectDB } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
+import {
+  buildOptionOrder,
+  shuffleArray,
+  type OptionKey,
+} from "@/lib/question-shuffle";
+import { DEFAULT_PASS_PERCENTAGE } from "@/lib/scoring";
 import { startAttemptSchema } from "@/lib/validators";
 import { ModelTest } from "@/models/ModelTest";
 import { Question } from "@/models/Question";
 import { TestAttempt } from "@/models/TestAttempt";
 import { UserQuestionProgress } from "@/models/UserQuestionProgress";
 
-function shuffleArray<T>(arr: T[]): T[] {
-  const copy = [...arr];
-  for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
+function normalizeStemKey(markdown: string): string {
+  return markdown
+    .toLowerCase()
+    .replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, "$1/$2")
+    .replace(/[^\p{L}\p{N}\s/]/gu, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function buildOptionOrdersMap(
+  docs: { _id: mongoose.Types.ObjectId; options: { key: OptionKey; markdown: string }[] }[]
+): Record<string, OptionKey[]> {
+  const map: Record<string, OptionKey[]> = {};
+  for (const doc of docs) {
+    map[doc._id.toString()] = buildOptionOrder(doc.options);
   }
-  return copy;
+  return map;
 }
 
 export async function POST(req: NextRequest) {
@@ -44,9 +60,18 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ error: "Model test not found" }, { status: 404 });
       }
 
-      let questionIds = modelTest.sections.flatMap((s) => s.questionIds);
-      if (modelTest.shuffleQuestions) {
-        questionIds = shuffleArray(questionIds);
+      // Shuffle questions within each section so section grouping stays clear
+      // while question order varies on every attempt/retake.
+      const seenInTest = new Set<string>();
+      const questionIds: mongoose.Types.ObjectId[] = [];
+      for (const sec of modelTest.sections) {
+        const shuffledSec = shuffleArray(sec.questionIds);
+        for (const qid of shuffledSec) {
+          const idStr = qid.toString();
+          if (seenInTest.has(idStr)) continue;
+          seenInTest.add(idStr);
+          questionIds.push(qid);
+        }
       }
 
       if (questionIds.length === 0) {
@@ -55,6 +80,11 @@ export async function POST(req: NextRequest) {
           { status: 400 }
         );
       }
+
+      const qDocs = await Question.find({ _id: { $in: questionIds } })
+        .select("_id options")
+        .lean();
+      const optionOrders = buildOptionOrdersMap(qDocs);
 
       const startedAt = new Date();
       const expiresAt = new Date(startedAt.getTime() + modelTest.durationMinutes * 60_000);
@@ -67,9 +97,10 @@ export async function POST(req: NextRequest) {
         mode,
         markPerQuestion: modelTest.markPerQuestion,
         negativeMarkPerWrong: modelTest.negativeMarkPerWrong,
-        passPercentage: modelTest.passPercentage,
+        passPercentage: DEFAULT_PASS_PERCENTAGE,
         durationMinutes: modelTest.durationMinutes,
         questionOrder: questionIds,
+        optionOrders,
         answers: questionIds.map((qid) => ({
           questionId: qid,
           selectedKey: null,
@@ -123,15 +154,29 @@ export async function POST(req: NextRequest) {
         .lean();
       qFilter._id = { $in: bookmarks.map((b) => b.questionId) };
     } else if (customConfig.pool === "unseen") {
-      const seen = await UserQuestionProgress.find({ userId: user._id })
-        .select("questionId")
-        .lean();
-      if (seen.length > 0) {
-        qFilter._id = { $nin: seen.map((s) => s.questionId) };
+      const [seenProgress, recentAttempts] = await Promise.all([
+        UserQuestionProgress.find({ userId: user._id }).select("questionId").lean(),
+        TestAttempt.find({ userId: user._id })
+          .sort({ createdAt: -1 })
+          .limit(30)
+          .select("questionOrder")
+          .lean(),
+      ]);
+      const excludeIds = new Set<string>();
+      for (const s of seenProgress) excludeIds.add(s.questionId.toString());
+      for (const a of recentAttempts) {
+        for (const qid of a.questionOrder) excludeIds.add(qid.toString());
+      }
+      if (excludeIds.size > 0) {
+        qFilter._id = {
+          $nin: [...excludeIds].map((id) => new mongoose.Types.ObjectId(id)),
+        };
       }
     }
 
-    const candidates = await Question.find(qFilter).select("_id").lean();
+    const candidates = await Question.find(qFilter)
+      .select("_id options stem.markdown stem.code")
+      .lean();
     if (candidates.length === 0) {
       return NextResponse.json(
         {
@@ -142,10 +187,97 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const chosenIds = shuffleArray(candidates.map((c) => c._id)).slice(
-      0,
-      Math.min(customConfig.count, candidates.length)
-    );
+    // Smart anti-repeat selection:
+    // For pool === "all", prioritize truly unseen questions first, then
+    // least-recently / least-frequently seen questions so every new exam feels fresh.
+    let orderedCandidates = shuffleArray(candidates);
+
+    if (customConfig.pool === "all") {
+      const [progressDocs, recentAttempts] = await Promise.all([
+        UserQuestionProgress.find({ userId: user._id })
+          .select("questionId timesAttempted lastAttemptedAt")
+          .lean(),
+        TestAttempt.find({ userId: user._id })
+          .sort({ createdAt: -1 })
+          .limit(20)
+          .select("questionOrder createdAt")
+          .lean(),
+      ]);
+
+      const exposureMap = new Map<
+        string,
+        { count: number; lastSeenMs: number }
+      >();
+
+      for (const p of progressDocs) {
+        exposureMap.set(p.questionId.toString(), {
+          count: Math.max(1, p.timesAttempted || 0),
+          lastSeenMs: p.lastAttemptedAt ? new Date(p.lastAttemptedAt).getTime() : 0,
+        });
+      }
+
+      for (const a of recentAttempts) {
+        const ts = a.createdAt ? new Date(a.createdAt).getTime() : 0;
+        for (const qid of a.questionOrder) {
+          const key = qid.toString();
+          const prev = exposureMap.get(key);
+          if (!prev) {
+            exposureMap.set(key, { count: 1, lastSeenMs: ts });
+          } else {
+            prev.count += 1;
+            if (ts > prev.lastSeenMs) prev.lastSeenMs = ts;
+          }
+        }
+      }
+
+      // Shuffle first for tie-breaking, then bucket by exposure count and recency
+      orderedCandidates = shuffleArray(candidates).sort((a, b) => {
+        const expA = exposureMap.get(a._id.toString());
+        const expB = exposureMap.get(b._id.toString());
+        const countA = expA?.count ?? 0;
+        const countB = expB?.count ?? 0;
+        if (countA !== countB) return countA - countB;
+        const lastA = expA?.lastSeenMs ?? 0;
+        const lastB = expB?.lastSeenMs ?? 0;
+        // Bucket recency to 1-hour windows so ties stay randomized
+        const bucketA = Math.floor(lastA / 3_600_000);
+        const bucketB = Math.floor(lastB / 3_600_000);
+        return bucketA - bucketB;
+      });
+    }
+
+    // Avoid putting two near-identical text stems (without code blocks) into the same test
+    const targetCount = Math.min(customConfig.count, orderedCandidates.length);
+    const chosenDocs: typeof candidates = [];
+    const seenStems = new Set<string>();
+    const skippedDocs: typeof candidates = [];
+
+    for (const doc of orderedCandidates) {
+      if (chosenDocs.length >= targetCount) break;
+      const hasCode = Boolean(doc.stem.code && doc.stem.code.trim().length > 0);
+      if (hasCode) {
+        chosenDocs.push(doc);
+        continue;
+      }
+      const normKey = normalizeStemKey(doc.stem.markdown);
+      // Generic stems like "choose the correctly spelt word" are distinct by options, so only dedupe specific stems (>= 28 chars)
+      if (normKey.length >= 28 && seenStems.has(normKey)) {
+        skippedDocs.push(doc);
+        continue;
+      }
+      if (normKey.length >= 28) seenStems.add(normKey);
+      chosenDocs.push(doc);
+    }
+
+    // Fill any shortfall if user asked for more than unique stems
+    for (const doc of skippedDocs) {
+      if (chosenDocs.length >= targetCount) break;
+      chosenDocs.push(doc);
+    }
+
+    const finalChosen = shuffleArray(chosenDocs);
+    const chosenIds = finalChosen.map((c) => c._id);
+    const optionOrders = buildOptionOrdersMap(finalChosen);
 
     const startedAt = new Date();
     const expiresAt = new Date(
@@ -169,9 +301,10 @@ export async function POST(req: NextRequest) {
       mode,
       markPerQuestion: 1,
       negativeMarkPerWrong: customConfig.negativeMarkPerWrong,
-      passPercentage: customConfig.passPercentage,
+      passPercentage: DEFAULT_PASS_PERCENTAGE,
       durationMinutes: customConfig.durationMinutes,
       questionOrder: chosenIds,
+      optionOrders,
       answers: chosenIds.map((qid) => ({
         questionId: qid,
         selectedKey: null,

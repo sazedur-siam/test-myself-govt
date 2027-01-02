@@ -3,6 +3,13 @@ import mongoose from "mongoose";
 import { connectDB } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
 import { getAttemptOrExpire } from "@/lib/attempt-service";
+import {
+  applyOptionOrder,
+  mapOriginalKeyToDisplayed,
+  normalizeOptionOrder,
+  rewriteExplanationAnswerKey,
+  type OptionKey,
+} from "@/lib/question-shuffle";
 import { Question } from "@/models/Question";
 import { UserQuestionProgress } from "@/models/UserQuestionProgress";
 
@@ -42,6 +49,7 @@ export async function GET(
     );
 
     const isCompleted = attempt.status !== "in_progress";
+    const optionOrders = (attempt.optionOrders ?? {}) as Record<string, OptionKey[]>;
 
     const orderedQuestions = attempt.questionOrder
       .map((qid) => {
@@ -49,6 +57,9 @@ export async function GET(
         if (!q) return null;
         const ans = answerMap.get(qid.toString());
         const prog = progressMap.get(qid.toString());
+        const order = normalizeOptionOrder(optionOrders[qid.toString()]);
+        const displayedOptions = applyOptionOrder(q.options, order);
+        const displayedCorrectKey = mapOriginalKeyToDisplayed(q.correctKey, order);
 
         // Never reveal answers or explanations until Submit (for both Main and Practice modes)
         const revealSolution = isCompleted;
@@ -60,7 +71,7 @@ export async function GET(
           sourceCategory: q.sourceCategory,
           examPattern: q.examPattern,
           stem: q.stem,
-          options: q.options,
+          options: displayedOptions,
           subjectSlug: q.subjectSlug,
           topicSlugs: q.topicSlugs,
           difficulty: q.difficulty,
@@ -73,8 +84,15 @@ export async function GET(
           personalNote: prog?.personalNote ?? "",
           ...(revealSolution
             ? {
-                correctKey: q.correctKey,
-                explanation: q.explanation,
+                correctKey: displayedCorrectKey,
+                explanation: {
+                  ...q.explanation,
+                  markdown: rewriteExplanationAnswerKey(
+                    q.explanation?.markdown,
+                    q.correctKey,
+                    displayedCorrectKey
+                  ),
+                },
               }
             : {}),
         };

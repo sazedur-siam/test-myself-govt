@@ -455,6 +455,8 @@ export default function ExamHallPage() {
             </span>
             <span>Neg: -{attempt.negativeMarkPerWrong}</span>
             <span>•</span>
+            <span>Pass: 50%</span>
+            <span>•</span>
             <span className="font-mono-code font-bold">
               OMR: {stats.answered}/{questions.length}
             </span>

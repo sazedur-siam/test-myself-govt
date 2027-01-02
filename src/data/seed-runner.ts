@@ -11,6 +11,7 @@ import { SEED_QUESTIONS_AI_ALL } from "./seed-questions-ai-book-researched";
 import { SEED_QUESTIONS_ARCH_ALL } from "./seed-questions-arch-book-researched";
 import { SEED_QUESTIONS_BCS_PRELIM_2026 } from "./seed-questions-bcs-prelim-2026";
 import { SEED_QUESTIONS_BHTPA_AP } from "./seed-questions-bhtpa-ap";
+import { SEED_QUESTIONS_BPATC_AP } from "./seed-questions-bpatc-ap";
 import { SEED_QUESTIONS_BP_BOOK } from "./seed-questions-bp-book";
 import { SEED_QUESTIONS_BPSC_49TH_SPECIAL } from "./seed-questions-bpsc-49th-special";
 import { SEED_QUESTIONS_BUET_PATTERN } from "./seed-questions-buet-pattern";
@@ -27,6 +28,7 @@ import {
   SEED_QUESTIONS_DATACENTER_EMERGING_ALL,
   SEED_QUESTIONS_FINTECH_CBDC_ALL,
 } from "./seed-questions-fintech-datacenter";
+import { SEED_QUESTIONS_FRESH_NONDEPT } from "./seed-questions-fresh-nondept";
 import { SEED_QUESTIONS_GENERAL } from "./seed-questions-general";
 import { SEED_QUESTIONS_IT_BOOK, type SeedQuestionInput } from "./seed-questions-it-book";
 import { SEED_QUESTIONS_IT_RESEARCHED } from "./seed-questions-it-researched";
@@ -118,6 +120,11 @@ export async function runSeed() {
     { "bookSource.bookTitle": /compact/i },
     { $set: { "bookSource.bookTitle": "Core IT Study Notes" } }
   );
+  // Remove redundant plain-text duplicate of the LaTeX x + 1/x = 4 math question
+  await Question.deleteMany({
+    subjectSlug: "general-math",
+    "stem.markdown": "If $x + 1/x = 4$, what is the value of $x^2 + 1/x^2$?",
+  });
 
   // 3. Upsert Questions idempotently via contentHash
   const allQuestions: SeedQuestionInput[] = [
@@ -164,7 +171,9 @@ export async function runSeed() {
     ...SEED_UNIQUE_50_MATH,
     ...SEED_UNIQUE_50_ENGLISH,
     ...SEED_UNIQUE_50_GK_BASIC_IT,
+    ...SEED_QUESTIONS_FRESH_NONDEPT,
     ...SEED_QUESTIONS_BHTPA_AP,
+    ...SEED_QUESTIONS_BPATC_AP,
     ...SEED_QUESTIONS_CSE,
     ...SEED_QUESTIONS_OPS,
     ...SEED_QUESTIONS_GENERAL,
@@ -370,18 +379,76 @@ export async function runSeed() {
         "### Key Facts to Memorize\n| Item | Official Detail |\n| :--- | :--- |\n| **Act & Ministry** | BHTPA Act, 2010 (Act No. 8) • ICT Division, MoPTIT |\n| **2026 Status** | **Independent** — NOT merged into Invest Bangladesh Authority |\n| **MD & HQ** | **Md. Masud Alam** (joined 07 Dec 2026) • ICT Tower, Agargaon, Dhaka-1207 |\n| **Flagship Parks** | Kaliakoir (355 acres), Sylhet (171.07 acres), Rajshahi • STPs: Janata Tower, Jashore (12.13 acres), Chattogram (89,000 sq ft) |\n| **OSS & Incentives** | `ossbhtpa.gov.bd` (**148 services**), 10–12 yr tax exemption, duty-free equipment, 50% ERQ, 1-yr free startup floor |\n| **Projects & Awards** | `DEIEDP` (PRIDE Comp. 4), `BDSET`, `BIFT` • Digital BD Award (2018), WITSA (2019), ISO 9001:2015 |\n| **Aug 2026 Circular** | Memo `26-150` • **Assistant Programmer (Gr-9, 8 posts)** • Scale `22,000–53,060/-` • **2019 Rules** • Exam: **02 Jan 2027** |",
       bookSource: { bookTitle: "BHTPA Circular & Public Briefing", page: 1 },
     },
+    {
+      slug: "bpatc-assistant-programmer-guide",
+      subjectSlug: "bangladesh-affairs",
+      title: "BPATC Assistant Programmer (09 Jan 2027) — Agency, 2026 Cyber Laws & Clause (খ) Guide",
+      markdown:
+        "### BPATC & 2026 Legal Quick Sheet\n| Item | Verified Detail (as of Jan 2027) |\n| :--- | :--- |\n| **Establishment & Law** | **28 April 1984** (merged BASC, NIPA, COTA, STI) • **BPATC Act, 2018 (Act No. 64)** • Under **MoPA** |\n| **Rector & Governance** | **Md. Ashraful Islam** (joined **31 Dec 2026**, BCS Admin 15th) • Board Chair: Govt-nominated Minister • **6 MDS Divisions** (`P&S, R&C, M&PA, D&E, M&D, P&D`) |\n| **Core Courses (2026–27)** | **FTC** (23 modules), **ACAD** (60d+10d overseas, **850 marks**), **SSC** (**750 marks**, final module: **AI & Cybersecurity**), **PPMC** |\n| **RPATCs & Journals** | Existing 4: **Dhaka, Chattogram, Rajshahi, Khulna** (Planned 4: Barishal, Sylhet, Rangpur, Mymensingh) • ***BJPA*** & ***লোকপ্রশাসন সাময়িকী*** |\n| **Oct 2026 Circular** | Memo `05.01.2672...1286` (15 Oct 2026) • **Sl. 2 Assistant Programmer (Gr-9, 2 posts)** • Scale **`44,000–105,900/-`** (9th Pay Scale `1:7.8`) • **Exam: Sat, 09 Jan 2027** at **BPATC School & College, Savar** |\n| **Clause (খ) Edge** | Tests **Bangla, English, IT, Research Methodology, Presentation & Communication** across Written, Viva & **Practical (Class/Session)** |\n| **2026 Cyber/Data Triad** | **CSA 2026 (Act 81, NCSA)** • **PDPA 2026 (Act 63)** • **NDMA 2026 (Act 80, NRDEX APIs, max fine 25 lakh)** |",
+      bookSource: { bookTitle: "BPATC Circular & 2027 Prep Briefing", page: 1 },
+    },
   ];
   for (const n of notes) {
     await StudyNote.findOneAndUpdate({ slug: n.slug }, { $set: n }, { upsert: true });
   }
 
   // 5. Build Preset Model Tests referencing seeded Question IDs
+  // Use a disjoint allocator for combined/full mock exams so Bangla, English,
+  // Math, GK, Science, Mental Ability, and Core CSE questions don't repeat across exams.
   const allDocs = await Question.find({ status: "published" })
     .select("_id subjectSlug sourceCategory applicableTracks examPattern bookSource")
     .lean();
 
   const pickBy = (fn: (q: (typeof allDocs)[number]) => boolean, max = 30) =>
     allDocs.filter(fn).slice(0, max).map((q) => q._id);
+
+  // Deterministic spread helper so disjoint picks also sample across diverse sources/sections
+  const usedInCombined = new Set<string>();
+  const spreadOrder = <T extends { _id: { toString(): string }; bookSource?: { section?: string } }>(
+    list: T[]
+  ): T[] => {
+    const bySection = new Map<string, T[]>();
+    for (const item of list) {
+      const sec = item.bookSource?.section || "_default";
+      if (!bySection.has(sec)) bySection.set(sec, []);
+      bySection.get(sec)!.push(item);
+    }
+    const buckets = Array.from(bySection.values());
+    const out: T[] = [];
+    let i = 0;
+    while (true) {
+      let added = false;
+      for (const b of buckets) {
+        if (i < b.length) {
+          out.push(b[i]);
+          added = true;
+        }
+      }
+      if (!added) break;
+      i++;
+    }
+    return out;
+  };
+
+  const pickUnique = (fn: (q: (typeof allDocs)[number]) => boolean, max = 30) => {
+    const matching = spreadOrder(allDocs.filter(fn));
+    const fresh = matching.filter((q) => !usedInCombined.has(q._id.toString()));
+    const picked = fresh.slice(0, max);
+    // Only fall back to already-used items if the entire subject pool is exhausted
+    if (picked.length < max) {
+      const pickedSet = new Set(picked.map((p) => p._id.toString()));
+      for (const q of matching) {
+        if (picked.length >= max) break;
+        const idStr = q._id.toString();
+        if (!pickedSet.has(idStr)) {
+          picked.push(q);
+          pickedSet.add(idStr);
+        }
+      }
+    }
+    for (const p of picked) usedInCombined.add(p._id.toString());
+    return picked.map((q) => q._id);
+  };
 
   const presetTests = [
     {
@@ -397,7 +464,7 @@ export async function runSeed() {
       markPerQuestion: 1,
       negativeMarkPerWrong: 0.25,
       passPercentage: 50,
-      shuffleQuestions: false,
+      shuffleQuestions: true,
       sections: [
         {
           title: "Computer Fundamentals & Hardware",
@@ -424,7 +491,7 @@ export async function runSeed() {
       markPerQuestion: 1,
       negativeMarkPerWrong: 0.25,
       passPercentage: 50,
-      shuffleQuestions: false,
+      shuffleQuestions: true,
       sections: [
         {
           title: "C/C++ Structured & OOP Programming",
@@ -449,7 +516,7 @@ export async function runSeed() {
       markPerQuestion: 1,
       negativeMarkPerWrong: 0.25,
       passPercentage: 50,
-      shuffleQuestions: false,
+      shuffleQuestions: true,
       sections: [
         {
           title: "Programming in Java (Core, Collections, JVM & Concurrency)",
@@ -474,7 +541,7 @@ export async function runSeed() {
       markPerQuestion: 1,
       negativeMarkPerWrong: 0.25,
       passPercentage: 50,
-      shuffleQuestions: false,
+      shuffleQuestions: true,
       sections: [
         {
           title: "Data Structures & Algorithms (Complexity, Trees, Graphs, Sorting & DP)",
@@ -499,7 +566,7 @@ export async function runSeed() {
       markPerQuestion: 1,
       negativeMarkPerWrong: 0.25,
       passPercentage: 50,
-      shuffleQuestions: false,
+      shuffleQuestions: true,
       sections: [
         {
           title: "DBMS Theory, Normalization, Transactions & SQL Queries",
@@ -524,7 +591,7 @@ export async function runSeed() {
       markPerQuestion: 1,
       negativeMarkPerWrong: 0.25,
       passPercentage: 50,
-      shuffleQuestions: false,
+      shuffleQuestions: true,
       sections: [
         {
           title: "Operating System Core & Basic Linux CLI",
@@ -549,7 +616,7 @@ export async function runSeed() {
       markPerQuestion: 1,
       negativeMarkPerWrong: 0.25,
       passPercentage: 50,
-      shuffleQuestions: false,
+      shuffleQuestions: true,
       sections: [
         {
           title: "Number Systems, Boolean Logic, Flip-Flops & Counters",
@@ -574,7 +641,7 @@ export async function runSeed() {
       markPerQuestion: 1,
       negativeMarkPerWrong: 0.25,
       passPercentage: 50,
-      shuffleQuestions: false,
+      shuffleQuestions: true,
       sections: [
         {
           title: "Data Communication, Media, Modulation & Error Control",
@@ -599,7 +666,7 @@ export async function runSeed() {
       markPerQuestion: 1,
       negativeMarkPerWrong: 0.25,
       passPercentage: 50,
-      shuffleQuestions: false,
+      shuffleQuestions: true,
       sections: [
         {
           title: "OSI/TCP-IP, Subnetting, Routing & Network Protocols",
@@ -624,7 +691,7 @@ export async function runSeed() {
       markPerQuestion: 1,
       negativeMarkPerWrong: 0.25,
       passPercentage: 50,
-      shuffleQuestions: false,
+      shuffleQuestions: true,
       sections: [
         {
           title: "Software Engineering, Architecture, Testing & Design Patterns",
@@ -649,7 +716,7 @@ export async function runSeed() {
       markPerQuestion: 1,
       negativeMarkPerWrong: 0.25,
       passPercentage: 50,
-      shuffleQuestions: false,
+      shuffleQuestions: true,
       sections: [
         {
           title: "Computer Architecture, Pipelining, Cache & 8086 Microprocessor",
@@ -674,7 +741,7 @@ export async function runSeed() {
       markPerQuestion: 1,
       negativeMarkPerWrong: 0.25,
       passPercentage: 50,
-      shuffleQuestions: false,
+      shuffleQuestions: true,
       sections: [
         {
           title: "AI, Machine Learning, Cloud Computing & IoT",
@@ -699,7 +766,7 @@ export async function runSeed() {
       markPerQuestion: 1,
       negativeMarkPerWrong: 0.25,
       passPercentage: 50,
-      shuffleQuestions: false,
+      shuffleQuestions: true,
       sections: [
         {
           title: "Discrete Math, Automata Theory, Compiler Design & Numerical Analysis",
@@ -724,7 +791,7 @@ export async function runSeed() {
       markPerQuestion: 1,
       negativeMarkPerWrong: 0.25,
       passPercentage: 50,
-      shuffleQuestions: false,
+      shuffleQuestions: true,
       sections: [
         {
           title: "Web Technology, Protocols, Frontend/Backend & Identity",
@@ -746,7 +813,7 @@ export async function runSeed() {
       markPerQuestion: 1,
       negativeMarkPerWrong: 0.25,
       passPercentage: 50,
-      shuffleQuestions: false,
+      shuffleQuestions: true,
       sections: [
         {
           title: "Cyber Security, OWASP Top 10:2025 & Network Defense",
@@ -768,7 +835,7 @@ export async function runSeed() {
       markPerQuestion: 1,
       negativeMarkPerWrong: 0.25,
       passPercentage: 50,
-      shuffleQuestions: false,
+      shuffleQuestions: true,
       sections: [
         {
           title: "FinTech, Payment Infrastructure, Banking & CBDC",
@@ -790,33 +857,33 @@ export async function runSeed() {
       markPerQuestion: 1,
       negativeMarkPerWrong: 0.25,
       passPercentage: 50,
-      shuffleQuestions: false,
+      shuffleQuestions: true,
       sections: [
         {
           title: "ICT Core: Web, OWASP 2025, Data Center, Networks & DBMS",
           subjectSlug: "web-technology",
           questionIds: [
-            ...pickBy((q) => q.subjectSlug === "web-technology", 8),
-            ...pickBy((q) => q.subjectSlug === "cyber-security", 8),
-            ...pickBy((q) => q.subjectSlug === "ai-cloud-iot", 8),
-            ...pickBy((q) => q.subjectSlug === "computer-networking", 6),
-            ...pickBy((q) => q.subjectSlug === "dbms-sql", 5),
+            ...pickUnique((q) => q.subjectSlug === "web-technology", 8),
+            ...pickUnique((q) => q.subjectSlug === "cyber-security", 8),
+            ...pickUnique((q) => q.subjectSlug === "ai-cloud-iot", 8),
+            ...pickUnique((q) => q.subjectSlug === "computer-networking", 6),
+            ...pickUnique((q) => q.subjectSlug === "dbms-sql", 5),
           ],
         },
         {
           title: "FinTech, BD Payment Systems, CBDC & Banking GK",
           subjectSlug: "banking-finance",
           questionIds: [
-            ...pickBy((q) => q.subjectSlug === "banking-finance", 7),
-            ...pickBy((q) => q.subjectSlug === "bangladesh-affairs", 3),
+            ...pickUnique((q) => q.subjectSlug === "banking-finance", 7),
+            ...pickUnique((q) => q.subjectSlug === "bangladesh-affairs", 3),
           ],
         },
         {
           title: "Quantitative Math & Analytical IQ",
           subjectSlug: "general-math",
           questionIds: [
-            ...pickBy((q) => q.subjectSlug === "general-math", 3),
-            ...pickBy((q) => q.subjectSlug === "mental-ability", 2),
+            ...pickUnique((q) => q.subjectSlug === "general-math", 3),
+            ...pickUnique((q) => q.subjectSlug === "mental-ability", 2),
           ],
         },
       ],
@@ -834,33 +901,33 @@ export async function runSeed() {
       markPerQuestion: 1,
       negativeMarkPerWrong: 0.25,
       passPercentage: 50,
-      shuffleQuestions: false,
+      shuffleQuestions: true,
       sections: [
         {
           title: "Technical CSE (Subnetting, Data Comm, DLD, DSA, Web & Security)",
           subjectSlug: "computer-networking",
           questionIds: [
-            ...pickBy(
+            ...pickUnique(
               (q) => q.subjectSlug === "computer-networking" && q.sourceCategory === "previous_year",
               6
             ),
-            ...pickBy(
+            ...pickUnique(
               (q) => q.subjectSlug === "data-communication" && q.sourceCategory === "previous_year",
               4
             ),
-            ...pickBy(
+            ...pickUnique(
               (q) => q.subjectSlug === "cyber-security" && q.sourceCategory === "previous_year",
               4
             ),
-            ...pickBy(
+            ...pickUnique(
               (q) => q.subjectSlug === "digital-logic" && q.sourceCategory === "previous_year",
               4
             ),
-            ...pickBy(
+            ...pickUnique(
               (q) => q.subjectSlug === "dsa" && q.sourceCategory === "previous_year",
               4
             ),
-            ...pickBy(
+            ...pickUnique(
               (q) => q.subjectSlug === "programming-oop" && q.sourceCategory === "previous_year",
               3
             ),
@@ -870,12 +937,12 @@ export async function runSeed() {
           title: "Non-Tech: Bangla, English, Math, Analytical, ICT GK & Science",
           subjectSlug: "bangla",
           questionIds: [
-            ...pickBy((q) => q.subjectSlug === "bangla", 6),
-            ...pickBy((q) => q.subjectSlug === "english", 6),
-            ...pickBy((q) => q.subjectSlug === "general-math", 5),
-            ...pickBy((q) => q.subjectSlug === "mental-ability", 3),
-            ...pickBy((q) => q.subjectSlug === "bangladesh-affairs", 3),
-            ...pickBy((q) => q.subjectSlug === "general-science", 2),
+            ...pickUnique((q) => q.subjectSlug === "bangla", 6),
+            ...pickUnique((q) => q.subjectSlug === "english", 6),
+            ...pickUnique((q) => q.subjectSlug === "general-math", 5),
+            ...pickUnique((q) => q.subjectSlug === "mental-ability", 3),
+            ...pickUnique((q) => q.subjectSlug === "bangladesh-affairs", 3),
+            ...pickUnique((q) => q.subjectSlug === "general-science", 2),
           ],
         },
       ],
@@ -893,7 +960,7 @@ export async function runSeed() {
       markPerQuestion: 1,
       negativeMarkPerWrong: 0.5,
       passPercentage: 50,
-      shuffleQuestions: false,
+      shuffleQuestions: true,
       sections: [
         {
           title: "49th BCS (Special) CSE-971 & BPSC Pattern MCQs",
@@ -933,7 +1000,7 @@ export async function runSeed() {
       markPerQuestion: 1,
       negativeMarkPerWrong: 0.5,
       passPercentage: 50,
-      shuffleQuestions: false,
+      shuffleQuestions: true,
       sections: [
         {
           title: "50th–40th BCS Preliminary ICT & Computer",
@@ -961,12 +1028,12 @@ export async function runSeed() {
       markPerQuestion: 1,
       negativeMarkPerWrong: 0.25,
       passPercentage: 50,
-      shuffleQuestions: false,
+      shuffleQuestions: true,
       sections: [
         {
           title: "BUET Technical CSE (C/C++, Networking, DLD, Arch & DSA)",
           subjectSlug: "programming-oop",
-          questionIds: pickBy(
+          questionIds: pickUnique(
             (q) =>
               q.examPattern === "buet" &&
               [
@@ -982,7 +1049,7 @@ export async function runSeed() {
         {
           title: "BUET Non-Tech Highlights (English, Math & BD Affairs)",
           subjectSlug: "english",
-          questionIds: pickBy(
+          questionIds: pickUnique(
             (q) =>
               q.examPattern === "buet" &&
               ["english", "general-math", "bangladesh-affairs"].includes(q.subjectSlug),
@@ -1004,7 +1071,7 @@ export async function runSeed() {
       markPerQuestion: 1,
       negativeMarkPerWrong: 0.25,
       passPercentage: 50,
-      shuffleQuestions: false,
+      shuffleQuestions: true,
       sections: [
         {
           title: "Core CSE & IT Full Mock Marathon (40 Verified MCQs)",
@@ -1026,17 +1093,17 @@ export async function runSeed() {
       markPerQuestion: 1,
       negativeMarkPerWrong: 0.25,
       passPercentage: 50,
-      shuffleQuestions: false,
+      shuffleQuestions: true,
       sections: [
         {
           title: "Bangla & English (26 MCQs)",
           subjectSlug: "bangla",
           questionIds: [
-            ...pickBy(
+            ...pickUnique(
               (q) => q.examPattern === "bank" && q.subjectSlug === "bangla",
               14
             ),
-            ...pickBy(
+            ...pickUnique(
               (q) => q.examPattern === "bank" && q.subjectSlug === "english",
               12
             ),
@@ -1046,7 +1113,7 @@ export async function runSeed() {
           title: "GK, International, Science & Mathematics (24 MCQs)",
           subjectSlug: "general-math",
           questionIds: [
-            ...pickBy(
+            ...pickUnique(
               (q) =>
                 q.examPattern === "bank" &&
                 ["bangladesh-affairs", "international-affairs", "general-science"].includes(
@@ -1054,7 +1121,7 @@ export async function runSeed() {
                 ),
               14
             ),
-            ...pickBy(
+            ...pickUnique(
               (q) => q.examPattern === "bank" && q.subjectSlug === "general-math",
               10
             ),
@@ -1074,8 +1141,8 @@ export async function runSeed() {
       markPerQuestion: 1,
       negativeMarkPerWrong: 0.25,
       passPercentage: 50,
-      shuffleQuestions: false,
-      sections: [{ title: "Bangla Grammar & Literature", subjectSlug: "bangla", questionIds: pickBy((q) => q.subjectSlug === "bangla", 50) }],
+      shuffleQuestions: true,
+      sections: [{ title: "Bangla Grammar & Literature", subjectSlug: "bangla", questionIds: pickBy((q) => q.bookSource?.section === "Top 50 Bangla", 50) }],
     },
     {
       slug: "top-50-bangladesh-affairs-test",
@@ -1089,8 +1156,8 @@ export async function runSeed() {
       markPerQuestion: 1,
       negativeMarkPerWrong: 0.25,
       passPercentage: 50,
-      shuffleQuestions: false,
-      sections: [{ title: "Bangladesh Affairs", subjectSlug: "bangladesh-affairs", questionIds: pickBy((q) => q.subjectSlug === "bangladesh-affairs", 50) }],
+      shuffleQuestions: true,
+      sections: [{ title: "Bangladesh Affairs", subjectSlug: "bangladesh-affairs", questionIds: pickBy((q) => q.bookSource?.section === "Top 50 Bangladesh Affairs", 50) }],
     },
     {
       slug: "top-50-international-affairs-test",
@@ -1104,8 +1171,8 @@ export async function runSeed() {
       markPerQuestion: 1,
       negativeMarkPerWrong: 0.25,
       passPercentage: 50,
-      shuffleQuestions: false,
-      sections: [{ title: "International Affairs", subjectSlug: "international-affairs", questionIds: pickBy((q) => q.subjectSlug === "international-affairs", 50) }],
+      shuffleQuestions: true,
+      sections: [{ title: "International Affairs", subjectSlug: "international-affairs", questionIds: pickBy((q) => q.bookSource?.section === "Top 50 International Affairs", 50) }],
     },
     {
       slug: "top-50-general-math-test",
@@ -1119,8 +1186,8 @@ export async function runSeed() {
       markPerQuestion: 1,
       negativeMarkPerWrong: 0.25,
       passPercentage: 50,
-      shuffleQuestions: false,
-      sections: [{ title: "General Mathematics", subjectSlug: "general-math", questionIds: pickBy((q) => q.subjectSlug === "general-math", 50) }],
+      shuffleQuestions: true,
+      sections: [{ title: "General Mathematics", subjectSlug: "general-math", questionIds: pickBy((q) => q.bookSource?.section === "Top 50 Mathematics", 50) }],
     },
     {
       slug: "top-50-english-test",
@@ -1134,8 +1201,8 @@ export async function runSeed() {
       markPerQuestion: 1,
       negativeMarkPerWrong: 0.25,
       passPercentage: 50,
-      shuffleQuestions: false,
-      sections: [{ title: "English Language & Grammar", subjectSlug: "english", questionIds: pickBy((q) => q.subjectSlug === "english", 50) }],
+      shuffleQuestions: true,
+      sections: [{ title: "English Language & Grammar", subjectSlug: "english", questionIds: pickBy((q) => q.bookSource?.section === "Top 50 English", 50) }],
     },
     {
       slug: "top-50-gk-basic-it-science-test",
@@ -1149,22 +1216,12 @@ export async function runSeed() {
       markPerQuestion: 1,
       negativeMarkPerWrong: 0.25,
       passPercentage: 50,
-      shuffleQuestions: false,
+      shuffleQuestions: true,
       sections: [
         {
           title: "Everyday Science & Basic IT",
           subjectSlug: "general-science",
-          questionIds: [
-            ...pickBy((q) => q.subjectSlug === "general-science", 25),
-            ...pickBy(
-              (q) =>
-                q.examPattern === "general_9_11" &&
-                ["computer-fundamentals", "ms-office-ict", "web-technology", "cyber-security"].includes(
-                  q.subjectSlug
-                ),
-              25
-            ),
-          ],
+          questionIds: pickBy((q) => q.bookSource?.section === "Top 50 GK & Basic IT", 50),
         },
       ],
     },
@@ -1180,7 +1237,7 @@ export async function runSeed() {
       markPerQuestion: 1,
       negativeMarkPerWrong: 0.25,
       passPercentage: 50,
-      shuffleQuestions: false,
+      shuffleQuestions: true,
       sections: [{ title: "Bangla Grammar & Literature (Set 2)", subjectSlug: "bangla", questionIds: pickBy((q) => q.bookSource?.section === "Unique 50 Bangla", 50) }],
     },
     {
@@ -1195,7 +1252,7 @@ export async function runSeed() {
       markPerQuestion: 1,
       negativeMarkPerWrong: 0.25,
       passPercentage: 50,
-      shuffleQuestions: false,
+      shuffleQuestions: true,
       sections: [{ title: "Bangladesh Affairs (Set 2)", subjectSlug: "bangladesh-affairs", questionIds: pickBy((q) => q.bookSource?.section === "Unique 50 Bangladesh Affairs", 50) }],
     },
     {
@@ -1210,7 +1267,7 @@ export async function runSeed() {
       markPerQuestion: 1,
       negativeMarkPerWrong: 0.25,
       passPercentage: 50,
-      shuffleQuestions: false,
+      shuffleQuestions: true,
       sections: [{ title: "International Affairs (Set 2)", subjectSlug: "international-affairs", questionIds: pickBy((q) => q.bookSource?.section === "Unique 50 International Affairs", 50) }],
     },
     {
@@ -1225,7 +1282,7 @@ export async function runSeed() {
       markPerQuestion: 1,
       negativeMarkPerWrong: 0.25,
       passPercentage: 50,
-      shuffleQuestions: false,
+      shuffleQuestions: true,
       sections: [{ title: "General Mathematics (Set 2)", subjectSlug: "general-math", questionIds: pickBy((q) => q.bookSource?.section === "Unique 50 Mathematics", 50) }],
     },
     {
@@ -1240,7 +1297,7 @@ export async function runSeed() {
       markPerQuestion: 1,
       negativeMarkPerWrong: 0.25,
       passPercentage: 50,
-      shuffleQuestions: false,
+      shuffleQuestions: true,
       sections: [{ title: "English Language & Grammar (Set 2)", subjectSlug: "english", questionIds: pickBy((q) => q.bookSource?.section === "Unique 50 English", 50) }],
     },
     {
@@ -1255,7 +1312,7 @@ export async function runSeed() {
       markPerQuestion: 1,
       negativeMarkPerWrong: 0.25,
       passPercentage: 50,
-      shuffleQuestions: false,
+      shuffleQuestions: true,
       sections: [{ title: "GK, Everyday Science & Basic IT (Set 2)", subjectSlug: "general-science", questionIds: pickBy((q) => q.bookSource?.section === "Unique 50 GK & Basic IT", 50) }],
     },
     {
@@ -1271,7 +1328,7 @@ export async function runSeed() {
       markPerQuestion: 1,
       negativeMarkPerWrong: 0.25,
       passPercentage: 50,
-      shuffleQuestions: false,
+      shuffleQuestions: true,
       sections: [
         {
           title: "BHTPA Institutional, Legal & Circular Knowledge",
@@ -1293,19 +1350,19 @@ export async function runSeed() {
       markPerQuestion: 1,
       negativeMarkPerWrong: 0.25,
       passPercentage: 50,
-      shuffleQuestions: false,
+      shuffleQuestions: true,
       sections: [
         {
           title: "BHTPA Agency, Act, Parks, OSS & 2026 Circular (12 MCQs)",
           subjectSlug: "bangladesh-affairs",
-          questionIds: pickBy((q) => q.bookSource?.section === "BHTPA Agency & OSS", 12),
+          questionIds: pickUnique((q) => q.bookSource?.section === "BHTPA Agency & OSS", 12),
         },
         {
           title: "Assistant Programmer Technical CSE (26 MCQs)",
           subjectSlug: "dbms-sql",
           questionIds: [
-            ...pickBy((q) => q.bookSource?.section === "BHTPA AP Technical", 16),
-            ...pickBy(
+            ...pickUnique((q) => q.bookSource?.section === "BHTPA AP Technical", 16),
+            ...pickUnique(
               (q) =>
                 q.examPattern === "buet" &&
                 ["computer-networking", "programming-oop", "dbms-sql", "dsa", "operating-system"].includes(
@@ -1319,9 +1376,9 @@ export async function runSeed() {
           title: "Non-Tech Rapid Check: Bangla, English & Math (12 MCQs)",
           subjectSlug: "bangla",
           questionIds: [
-            ...pickBy((q) => q.subjectSlug === "bangla", 4),
-            ...pickBy((q) => q.subjectSlug === "english", 4),
-            ...pickBy((q) => q.subjectSlug === "general-math", 4),
+            ...pickUnique((q) => q.subjectSlug === "bangla", 4),
+            ...pickUnique((q) => q.subjectSlug === "english", 4),
+            ...pickUnique((q) => q.subjectSlug === "general-math", 4),
           ],
         },
       ],
@@ -1339,12 +1396,12 @@ export async function runSeed() {
       markPerQuestion: 1,
       negativeMarkPerWrong: 0.25,
       passPercentage: 50,
-      shuffleQuestions: false,
+      shuffleQuestions: true,
       sections: [
         {
           title: "Core CSE (DBMS, DSA, OS, Networks, OOP)",
           subjectSlug: "dbms-sql",
-          questionIds: pickBy(
+          questionIds: pickUnique(
             (q) =>
               [
                 "dbms-sql",
@@ -1363,13 +1420,12 @@ export async function runSeed() {
         {
           title: "Computer Fundamentals & General/Math",
           subjectSlug: "computer-fundamentals",
-          questionIds: pickBy(
-            (q) =>
-              ["computer-fundamentals", "general-math", "english", "bangladesh-affairs"].includes(
-                q.subjectSlug
-              ) && q.applicableTracks.includes("technical-ict-8-10"),
-            10
-          ),
+          questionIds: [
+            ...pickUnique((q) => q.subjectSlug === "computer-fundamentals", 4),
+            ...pickUnique((q) => q.subjectSlug === "general-math", 2),
+            ...pickUnique((q) => q.subjectSlug === "english", 2),
+            ...pickUnique((q) => q.subjectSlug === "bangladesh-affairs", 2),
+          ],
         },
       ],
     },
@@ -1386,12 +1442,12 @@ export async function runSeed() {
       markPerQuestion: 1,
       negativeMarkPerWrong: 0.25,
       passPercentage: 50,
-      shuffleQuestions: false,
+      shuffleQuestions: true,
       sections: [
         {
           title: "BUET/MIST Core Engineering MCQs",
           subjectSlug: "dsa",
-          questionIds: pickBy(
+          questionIds: pickUnique(
             (q) =>
               q.applicableTracks.includes("technical-ict-8-10") &&
               [
@@ -1421,12 +1477,12 @@ export async function runSeed() {
       markPerQuestion: 1,
       negativeMarkPerWrong: 0.25,
       passPercentage: 50,
-      shuffleQuestions: false,
+      shuffleQuestions: true,
       sections: [
         {
           title: "MS Office, Typing Rules & Computer Basics",
           subjectSlug: "ms-office-ict",
-          questionIds: pickBy(
+          questionIds: pickUnique(
             (q) =>
               ["ms-office-ict", "acronyms-it", "computer-fundamentals"].includes(
                 q.subjectSlug
@@ -1437,13 +1493,12 @@ export async function runSeed() {
         {
           title: "Bangla, English, Math & GK",
           subjectSlug: "bangla",
-          questionIds: pickBy(
-            (q) =>
-              ["bangla", "english", "general-math", "bangladesh-affairs"].includes(
-                q.subjectSlug
-              ) && q.applicableTracks.includes("computer-ops-11-16"),
-            12
-          ),
+          questionIds: [
+            ...pickUnique((q) => q.subjectSlug === "bangla" && q.applicableTracks.includes("computer-ops-11-16"), 3),
+            ...pickUnique((q) => q.subjectSlug === "english" && q.applicableTracks.includes("computer-ops-11-16"), 3),
+            ...pickUnique((q) => q.subjectSlug === "general-math" && q.applicableTracks.includes("computer-ops-11-16"), 3),
+            ...pickUnique((q) => q.subjectSlug === "bangladesh-affairs" && q.applicableTracks.includes("computer-ops-11-16"), 3),
+          ],
         },
       ],
     },
@@ -1460,35 +1515,188 @@ export async function runSeed() {
       markPerQuestion: 1,
       negativeMarkPerWrong: 0.5,
       passPercentage: 50,
-      shuffleQuestions: false,
+      shuffleQuestions: true,
       sections: [
         {
           title: "Bangla & English",
           subjectSlug: "bangla",
-          questionIds: pickBy(
-            (q) =>
-              ["bangla", "english"].includes(q.subjectSlug) &&
-              q.applicableTracks.includes("general-9-11"),
-            10
-          ),
+          questionIds: [
+            ...pickUnique((q) => q.subjectSlug === "bangla" && q.applicableTracks.includes("general-9-11"), 5),
+            ...pickUnique((q) => q.subjectSlug === "english" && q.applicableTracks.includes("general-9-11"), 5),
+          ],
         },
         {
           title: "Math, Mental Ability, GK, Banking & ICT",
           subjectSlug: "general-math",
-          questionIds: pickBy(
-            (q) =>
-              [
-                "general-math",
-                "mental-ability",
-                "bangladesh-affairs",
-                "international-affairs",
-                "general-science",
-                "banking-finance",
-                "computer-fundamentals",
-              ].includes(q.subjectSlug) &&
-              q.applicableTracks.includes("general-9-11"),
-            16
-          ),
+          questionIds: [
+            ...pickUnique((q) => q.subjectSlug === "general-math" && q.applicableTracks.includes("general-9-11"), 4),
+            ...pickUnique((q) => q.subjectSlug === "mental-ability" && q.applicableTracks.includes("general-9-11"), 3),
+            ...pickUnique((q) => q.subjectSlug === "bangladesh-affairs" && q.applicableTracks.includes("general-9-11"), 3),
+            ...pickUnique((q) => q.subjectSlug === "international-affairs" && q.applicableTracks.includes("general-9-11"), 2),
+            ...pickUnique((q) => q.subjectSlug === "general-science" && q.applicableTracks.includes("general-9-11"), 2),
+            ...pickUnique((q) => q.subjectSlug === "banking-finance" && q.applicableTracks.includes("general-9-11"), 2),
+          ],
+        },
+      ],
+    },
+    {
+      slug: "fresh-rotation-general-9-11-02",
+      title: "Fresh Bangla, English, Math, GK & IQ — Model Test #02 (Zero-Repeat)",
+      titleBn: "নতুন বাংলা, ইংরেজি, গণিত, জিকে ও মানসিক দক্ষতা — মডেল টেস্ট ০২",
+      description:
+        "100 brand-new, non-repeating Grade 9–11 & Non-Tech IT questions covering Bangla, English, General Math, BD/Intl GK, Everyday Science & Analytical IQ.",
+      trackSlug: "general-9-11" as const,
+      examPattern: "general_9_11" as const,
+      examType: "preset_model_test" as const,
+      durationMinutes: 45,
+      markPerQuestion: 1,
+      negativeMarkPerWrong: 0.25,
+      passPercentage: 50,
+      shuffleQuestions: true,
+      sections: [
+        {
+          title: "Bangla & English (20 MCQs)",
+          subjectSlug: "bangla",
+          questionIds: [
+            ...pickUnique((q) => q.bookSource?.section === "Fresh Pack Bangla", 10),
+            ...pickUnique((q) => q.bookSource?.section === "Fresh Pack English", 10),
+          ],
+        },
+        {
+          title: "General Math & Analytical IQ (20 MCQs)",
+          subjectSlug: "general-math",
+          questionIds: [
+            ...pickUnique((q) => q.bookSource?.section === "Fresh Pack Math", 10),
+            ...pickUnique((q) => q.bookSource?.section === "Fresh Pack IQ", 10),
+          ],
+        },
+        {
+          title: "Bangladesh Affairs, Intl GK & Science (10 MCQs)",
+          subjectSlug: "bangladesh-affairs",
+          questionIds: [
+            ...pickUnique((q) => q.bookSource?.section === "Fresh Pack GK", 6),
+            ...pickUnique((q) => q.bookSource?.section === "Fresh Pack Science", 4),
+          ],
+        },
+      ],
+    },
+    {
+      slug: "mental-ability-iq-chapter-test",
+      title: "Mental Ability & Analytical IQ — Chapter Model Test",
+      titleBn: "মানসিক দক্ষতা ও বিশ্লেষণমূলক যুক্তি — অধ্যায়ভিত্তিক মডেল টেস্ট",
+      description:
+        "20 verified IQ & analytical reasoning questions covering number series, letter coding, clock angles, directions, calendars, blood relations, ranking & syllogisms.",
+      trackSlug: "general-9-11" as const,
+      examPattern: "general_9_11" as const,
+      examType: "chapter_model_test" as const,
+      durationMinutes: 20,
+      markPerQuestion: 1,
+      negativeMarkPerWrong: 0.25,
+      passPercentage: 50,
+      shuffleQuestions: true,
+      sections: [
+        {
+          title: "Mental Ability & Analytical Reasoning",
+          subjectSlug: "mental-ability",
+          questionIds: pickBy((q) => q.subjectSlug === "mental-ability", 25),
+        },
+      ],
+    },
+    {
+      slug: "bpatc-agency-research-laws-drill",
+      title: "BPATC Special — Profile, 2026 Cyber Laws & Research Methodology Drill",
+      titleBn: "BPATC স্পেশাল — প্রতিষ্ঠান পরিচিতি, ২০২৬ সাইবার/উপাত্ত আইন ও গবেষণা পদ্ধতি ড্রিল",
+      description:
+        "18 targeted MCQs on BPATC Act 2018, Rector Md. Ashraful Islam, 6 MDS divisions, FTC/ACAD(850)/SSC(750)/PPMC, RPATCs, Circular Clause (খ) Research Methodology, CSA/PDPA/NDMA 2026, 9th Pay Scale & BPATC past Bangla/GK.",
+      trackSlug: "technical-ict-8-10" as const,
+      examPattern: "bcs_bpsc" as const,
+      examType: "chapter_model_test" as const,
+      durationMinutes: 15,
+      markPerQuestion: 1,
+      negativeMarkPerWrong: 0.25,
+      passPercentage: 50,
+      shuffleQuestions: true,
+      sections: [
+        {
+          title: "BPATC Profile, 2026 Cyber/Data Triad & Research Methodology (Clause খ)",
+          subjectSlug: "bangladesh-affairs",
+          questionIds: pickBy((q) => q.bookSource?.section === "BPATC Agency & Research", 20),
+        },
+      ],
+    },
+    {
+      slug: "bpatc-ap-technical-50-mock-2027",
+      title: "BPATC Assistant Programmer (Gr-9) — High-Yield 50-MCQ Technical + Clause (খ) Mock",
+      titleBn: "BPATC সহকারী প্রোগ্রামার (গ্রেড-৯) — ৫০ প্রশ্নের স্পেশাল মডেল টেস্ট (০৯ জানুয়ারি ২০২৭)",
+      description:
+        "50 newly researched BPATC Assistant Programmer MCQs: 32 Technical CSE (SQL Self-Join/NULL, Subnetting, Delay Math, Linear Probing, BST, C/Python/Java, RSA, Code Smells, MAC Flooding, Linux) + 18 BPATC, 2026 Laws & Research Methodology.",
+      trackSlug: "technical-ict-8-10" as const,
+      examPattern: "bcs_bpsc" as const,
+      examType: "preset_model_test" as const,
+      durationMinutes: 35,
+      markPerQuestion: 1,
+      negativeMarkPerWrong: 0.25,
+      passPercentage: 50,
+      shuffleQuestions: true,
+      sections: [
+        {
+          title: "Core CSE & Applied Engineering (32 MCQs)",
+          subjectSlug: "dbms-sql",
+          questionIds: pickBy((q) => q.bookSource?.section === "BPATC AP Technical", 32),
+        },
+        {
+          title: "BPATC Profile, Research Methodology, 2026 Laws & Past Pattern (18 MCQs)",
+          subjectSlug: "bangladesh-affairs",
+          questionIds: pickBy((q) => q.bookSource?.section === "BPATC Agency & Research", 18),
+        },
+      ],
+    },
+    {
+      slug: "bpatc-ap-prelim-100-simulation-2027",
+      title: "BPATC Assistant Programmer — Full 100-Mark Preliminary Simulation (60 Min • -0.50 Neg)",
+      titleBn: "BPATC সহকারী প্রোগ্রামার — পূর্ণাঙ্গ ১০০ নম্বরের প্রিলিমিনারি সিমুলেশন (৬০ মিনিট)",
+      description:
+        "Full 1-hour (100-MCQ) exam-hall simulation hedging both BUET/Bank Technical & BPSC Non-Cadre patterns with strict -0.50 negative marking: 45 Core CSE/IT + 15 BPATC/2026 Laws/Research + 14 Bangla + 14 English + 12 Math/GK.",
+      trackSlug: "technical-ict-8-10" as const,
+      examPattern: "bcs_bpsc" as const,
+      examType: "preset_model_test" as const,
+      durationMinutes: 60,
+      markPerQuestion: 1,
+      negativeMarkPerWrong: 0.5,
+      passPercentage: 50,
+      shuffleQuestions: true,
+      sections: [
+        {
+          title: "Part A: Core CSE & Applied ICT (45 MCQs)",
+          subjectSlug: "dbms-sql",
+          questionIds: [
+            ...pickBy((q) => q.bookSource?.section === "BPATC AP Technical", 32),
+            ...pickUnique(
+              (q) =>
+                ["dbms-sql", "computer-networking", "dsa", "operating-system", "programming-oop", "cyber-security"].includes(
+                  q.subjectSlug
+                ),
+              13
+            ),
+          ],
+        },
+        {
+          title: "Part B: BPATC Profile, Research Methodology (Clause খ) & 2026 Cyber Laws (15 MCQs)",
+          subjectSlug: "bangladesh-affairs",
+          questionIds: pickBy((q) => q.bookSource?.section === "BPATC Agency & Research", 15),
+        },
+        {
+          title: "Part C: Bangla, English, Quantitative Math & Liberation War GK (40 MCQs)",
+          subjectSlug: "bangla",
+          questionIds: [
+            ...pickUnique((q) => q.subjectSlug === "bangla", 14),
+            ...pickUnique((q) => q.subjectSlug === "english", 14),
+            ...pickUnique((q) => q.subjectSlug === "general-math", 8),
+            ...pickUnique(
+              (q) => ["bangladesh-affairs", "international-affairs"].includes(q.subjectSlug),
+              4
+            ),
+          ],
         },
       ],
     },

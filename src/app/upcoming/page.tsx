@@ -28,6 +28,27 @@ interface UpcomingExamEntry {
 
 const UPCOMING_EXAMS: UpcomingExamEntry[] = [
   {
+    slug: "bpatc-ap-2027",
+    href: "/bpatc",
+    agency: "Bangladesh Public Administration Training Centre",
+    agencyShort: "BPATC",
+    postTitle: "Assistant Programmer",
+    postTitleBn: "সহকারী প্রোগ্রামার (গ্রেড-৯ম, ক্রমিক ২ • ০২টি পদ • স্কেল ৪৪,০০০–১,০৫,৯০০/-)",
+    grade: "Grade-9",
+    postsCount: "2 Posts",
+    examDateIso: "2027-01-09T10:00:00+06:00",
+    examDateLabel: "Sat, 09 Jan 2027 • BPATC School & College, Savar",
+    examType: "MCQ + Written + Session Prep",
+    memoLabel: "Circular: 05.01.2672...26.1286 (15 Oct 2026)",
+    highlights: [
+      "Clause (খ): IT + Research + Session",
+      "Rector Md. Ashraful Islam & Act 64/2018",
+      "2026 Cyber/Data Triad (CSA, PDPA, NDMA)",
+      "17 Worked SQL, C, VLSM, RSA & Proposals",
+      "100-Mark Prelim + 50-MCQ Special Mocks",
+    ],
+  },
+  {
     slug: "bhtpa-ap-2027",
     href: "/bhtpa",
     agency: "Bangladesh Hi-Tech Park Authority",
@@ -41,6 +62,7 @@ const UPCOMING_EXAMS: UpcomingExamEntry[] = [
     examType: "2-hr Written + MCQ Prep",
     memoLabel: "Circular: 26-150 • Notice: 26-265",
     highlights: [
+      "Actual Exam Recall (170 Marks)",
       "BHTPA Act 2010 & 2026 Status",
       "30 Written Model Answers",
       "4 Full & Drill Mock Tests",

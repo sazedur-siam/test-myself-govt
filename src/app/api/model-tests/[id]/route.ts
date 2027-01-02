@@ -3,6 +3,7 @@ import mongoose from "mongoose";
 import { z } from "zod";
 import { connectDB } from "@/lib/db";
 import { getCurrentUser, isAdminRole } from "@/lib/auth";
+import { DEFAULT_PASS_PERCENTAGE } from "@/lib/scoring";
 import { ModelTest } from "@/models/ModelTest";
 
 const patchModelTestSchema = z.object({
@@ -41,9 +42,15 @@ export async function PATCH(
     }
 
     await connectDB();
+    const updatePayload = {
+      ...parsed.data,
+      ...(parsed.data.passPercentage !== undefined
+        ? { passPercentage: DEFAULT_PASS_PERCENTAGE }
+        : {}),
+    };
     const updated = await ModelTest.findByIdAndUpdate(
       id,
-      { $set: parsed.data },
+      { $set: updatePayload },
       { new: true }
     ).lean();
     if (!updated) {

@@ -21,6 +21,7 @@ export interface ITestAttempt {
   passPercentage: number;
   durationMinutes: number;
   questionOrder: mongoose.Types.ObjectId[];
+  optionOrders?: Record<string, ("A" | "B" | "C" | "D")[]>;
   answers: IAttemptAnswer[];
   status: "in_progress" | "submitted" | "expired_auto_submitted";
   startedAt: Date;
@@ -57,6 +58,7 @@ const TestAttemptSchema = new Schema<ITestAttempt>(
     passPercentage: { type: Number, default: 50 },
     durationMinutes: { type: Number, required: true },
     questionOrder: [{ type: Schema.Types.ObjectId, ref: "Question" }],
+    optionOrders: { type: Schema.Types.Mixed, default: {} },
     answers: { type: [AttemptAnswerSchema], default: [] },
     status: {
       type: String,

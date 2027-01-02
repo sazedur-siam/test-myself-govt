@@ -177,7 +177,7 @@ export default function ExamReviewPage() {
                     {summary.passed ? "PASSED" : "NEEDS MORE PRACTICE"}
                   </span>
                   <span className="text-xs font-semibold opacity-85">
-                    Neg: -{summary.negativeMarkPerWrong} per wrong
+                    Neg: -{summary.negativeMarkPerWrong} per wrong • Pass: 50% ({Math.round(summary.maxScore * 0.5 * 100) / 100}/{summary.maxScore})
                   </span>
                 </div>
                 <h1 className="text-xl font-bold mt-2">{title}</h1>
